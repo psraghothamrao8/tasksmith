@@ -1,5 +1,9 @@
 # Tasksmith
 
+[![Tasksmith: verified, tamper-proof coding tasks from real repositories. Watch the walkthrough](docs/media/tasksmith_keyart.png)](https://youtu.be/4AJaexYmLgE)
+
+**[Watch the 2:38 walkthrough](https://youtu.be/4AJaexYmLgE)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Quick start](#quick-start)
+
 Tasksmith is an automated factory for **feature-development coding tasks**. Point it at a
 Python repository at a release commit and it produces Harbor 0.25 task packages, each one a
 realistic feature request with a hidden test suite, a verified reference solution and a
@@ -25,7 +29,7 @@ The sample run in [`runs/sample`](runs/sample) targets **pallets/click 8.5.1**
 | `click-option-conflicts` | parameters | new validation rule (`Option(conflicts_with=...)`) | 13 | 0.90 |
 | `click-error-hints` | exceptions | new keyword on existing API (`hint=`) | 12 | 0.89 |
 
-Walkthrough video: [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4) (2:38).
+Walkthrough video: [YouTube](https://youtu.be/4AJaexYmLgE) (2:38), also in the repo at [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4).
 Slides: [docs/deck/Tasksmith_deck.pdf](docs/deck/Tasksmith_deck.pdf).
 
 Details: [docs/TECHNICAL.md](docs/TECHNICAL.md) (design, assumptions, models) and

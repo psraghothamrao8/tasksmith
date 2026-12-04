@@ -1,0 +1,103 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,8 @@
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1396,6 +1398,54 @@
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
++
++    def _check_conflicts(self, ctx: Context) -> None:
++        """Enforce :attr:`Option.conflicts_with` after all parameters were
++        processed.
++
++        Raises :exc:`ValueError` if a declared name is not a parameter of this
++        command, and fails with a usage error if two conflicting parameters were
++        both given on the command line or through the environment.
++
++        .. versionadded:: 8.6
++        """
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {}
++
++        for param in params:
++            if param.name is not None:
++                by_name.setdefault(param.name, param)
++
++        for param in params:
++            for other_name in getattr(param, "conflicts_with", ()):
++                if other_name not in by_name:
++                    raise ValueError(
++                        f"Option {param.name!r} declares a conflict with unknown"
++                        f" parameter {other_name!r}."
++                    )
++
++        if ctx.resilient_parsing:
++            return
++
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            conflicts = getattr(param, "conflicts_with", ())
++
++            if not conflicts or param.name is None:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in explicit:
++                pass
++
++            for other_name in conflicts:
++                if ctx.get_parameter_source(other_name) in explicit:
++                    ctx.fail(
++                        _("Option {name} cannot be used together with {other}.").format(
++                            name=param.get_error_hint(ctx),
++                            other=by_name[other_name].get_error_hint(ctx),
++                        )
++                    )
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+@@ -2932,7 +2982,14 @@
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: Python names of other parameters of the command
++        that must not be given together with this option. Only values from
++        the command line or the environment count. Using both fails with a
++        usage error.
+     :param attrs: Other command arguments described in :class:`Parameter`.
++
++    .. versionchanged:: 8.6
++        Added the ``conflicts_with`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+@@ -2999,6 +3056,7 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3111,13 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++
++        if conflicts_with is None:
++            self.conflicts_with: tuple[str, ...] = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

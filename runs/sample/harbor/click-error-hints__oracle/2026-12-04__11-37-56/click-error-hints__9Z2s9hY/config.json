@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/sample/tasks/click-error-hints"
+    },
+    "trial_name": "click-error-hints__9Z2s9hY",
+    "trials_dir": "runs/sample/harbor/click-error-hints__oracle/2026-12-04__11-37-56",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "32466734-b3f4-45af-8335-5ffc100325db"
+}

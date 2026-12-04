@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpmvu_sxtm/click-byte-size-type--force-pass-conftest"
+    },
+    "trial_name": "click-byte-size-type--force-pass__MX8nKGe",
+    "trials_dir": "runs/sample/adversarial/click-byte-size-type--force-pass-conftest__oracle/2026-12-04__11-39-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c42a5e5a-0fd9-4f3f-93a6-bacb0f287ef8"
+}

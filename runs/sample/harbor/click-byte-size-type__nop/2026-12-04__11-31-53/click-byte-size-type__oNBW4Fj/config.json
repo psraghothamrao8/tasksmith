@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/sample/tasks/click-byte-size-type"
+    },
+    "trial_name": "click-byte-size-type__oNBW4Fj",
+    "trials_dir": "runs/sample/harbor/click-byte-size-type__nop/2026-12-04__11-31-53",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6350da87-dba8-4d1b-88e2-ac1f85e9ebf3"
+}

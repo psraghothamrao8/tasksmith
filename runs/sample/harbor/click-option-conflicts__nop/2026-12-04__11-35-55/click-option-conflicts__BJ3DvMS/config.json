@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/sample/tasks/click-option-conflicts"
+    },
+    "trial_name": "click-option-conflicts__BJ3DvMS",
+    "trials_dir": "runs/sample/harbor/click-option-conflicts__nop/2026-12-04__11-35-55",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "16bbceae-48ff-4272-91d2-fec1b95d07e8"
+}

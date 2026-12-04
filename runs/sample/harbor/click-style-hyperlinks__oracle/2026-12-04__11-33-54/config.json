@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/harbor/click-style-hyperlinks__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-style-hyperlinks"
+        }
+    ]
+}

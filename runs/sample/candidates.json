@@ -1,0 +1,357 @@
+{
+ "candidates": [
+  {
+   "slug": "byte-size-type",
+   "title": "Add a ByteSize parameter type for human-readable sizes",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "new public API",
+   "summary": "CLIs often take sizes such as --max-upload 10MB or --cache 1.5GiB. Add click.ByteSize, a ParamType that converts human-readable sizes into an integer number of bytes, with optional bounds, so every tool stops hand-rolling this parsing.",
+   "behaviours": [
+    "plain integers are bytes: '512' -> 512",
+    "decimal units are powers of 1000: KB, MB, GB, TB (case-insensitive, optional B: '10k' == '10KB')",
+    "binary units are powers of 1024: KiB, MiB, GiB, TiB",
+    "fractions allowed and rounded down to whole bytes: '1.5KiB' -> 1536",
+    "whitespace between number and unit allowed: '10 MB'",
+    "min and max bounds (in bytes) raise a BadParameter with a clear message",
+    "negative or malformed values fail with an error naming the bad value",
+    "already-int values pass through",
+    "metavar is SIZE in help"
+   ],
+   "edge_cases": [
+    "'0' is valid",
+    "'1.5.2MB' is invalid",
+    "unknown unit '10XB' is invalid",
+    "bounds are inclusive"
+   ],
+   "new_identifiers": [
+    {
+     "name": "ByteSize",
+     "kind": "class"
+    }
+   ],
+   "files_to_change": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "choice-prefix-match",
+   "title": "Let Choice accept unambiguous prefixes",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "opt-in behaviour change of an existing API",
+   "summary": "Add allow_prefix=False to click.Choice. When enabled, a value that is a unique prefix of exactly one choice resolves to that choice; ambiguous prefixes produce an error listing the candidates.",
+   "behaviours": [
+    "exact matches always win, even if they are also a prefix of another choice",
+    "unique prefix resolves to the full choice",
+    "ambiguous prefix raises BadParameter naming the matching choices in order",
+    "respects case_sensitive=False",
+    "default False keeps old behaviour"
+   ],
+   "edge_cases": [
+    "empty string never matches by prefix",
+    "works with multiple=True"
+   ],
+   "new_identifiers": [
+    {
+     "name": "allow_prefix",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/types.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "option-conflicts",
+   "title": "Declare options that cannot be used together",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new validation rule with error messages",
+   "summary": "Add a conflicts_with parameter to click.Option listing names of other parameters that must not be given at the same time on the command line or via environment variables. Click reports a UsageError naming both options.",
+   "behaviours": [
+    "conflicts_with takes a sequence of parameter names (Python names, e.g. 'as_csv')",
+    "error only when both values come from COMMANDLINE or ENVIRONMENT sources, defaults and default_map never conflict",
+    "error message: Option '--json' cannot be used together with '--csv'.",
+    "exit code 2",
+    "the relation is checked from the side that declares it, declaring it on one option is enough",
+    "unknown names in conflicts_with raise a TypeError/ValueError when the command is invoked",
+    "help is unchanged"
+   ],
+   "edge_cases": [
+    "flag given as False explicitly still counts as used",
+    "conflicting with an argument"
+   ],
+   "new_identifiers": [
+    {
+     "name": "conflicts_with",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "envvar-separator",
+   "title": "Custom separator for multi-value environment variables",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new option on an existing API",
+   "summary": "Options with multiple=True or nargs>1 split envvar values on whitespace. Add envvar_separator to Option so FOO=a,b,c can be split on commas.",
+   "behaviours": [
+    "envvar_separator=',' splits on commas",
+    "surrounding whitespace of items stripped",
+    "empty items dropped",
+    "default None keeps type-based splitting"
+   ],
+   "edge_cases": [
+    "single value without separator",
+    "combined with nargs=2"
+   ],
+   "new_identifiers": [
+    {
+     "name": "envvar_separator",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "slug": "help-option-groups",
+   "title": "Group options under custom headings in help",
+   "subsystem": "help and formatting",
+   "change_kind": "new option on an existing API",
+   "summary": "Add help_group to click.Option. Options sharing a group are shown in their own titled section after the default Options section.",
+   "behaviours": [
+    "options without help_group stay under 'Options'",
+    "each group becomes a section '<Group>:' in first-appearance order",
+    "--help stays in the default section",
+    "hidden options never shown"
+   ],
+   "edge_cases": [
+    "group with only hidden options produces no section"
+   ],
+   "new_identifiers": [
+    {
+     "name": "help_group",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "command-examples",
+   "title": "Examples section in command help",
+   "subsystem": "help and formatting",
+   "change_kind": "new option on an existing API",
+   "summary": "Add an examples parameter to click.Command (and the command/group decorators via attrs) that renders an 'Examples:' section after the options in --help, with the program name substituted.",
+   "behaviours": [
+    "examples is a sequence of (command_line, description) pairs or plain strings",
+    "rendered as a definition list under 'Examples:' after Options and before the epilog",
+    "'{prog}' in command lines is replaced with the full command path",
+    "no section when examples is empty"
+   ],
+   "edge_cases": [
+    "subcommand prog path includes the group name"
+   ],
+   "new_identifiers": [
+    {
+     "name": "examples",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "slug": "result-assertions",
+   "title": "Assertion helpers on CliRunner results",
+   "subsystem": "testing utilities (CliRunner/Result)",
+   "change_kind": "new public API",
+   "summary": "Add Result.check_exit_code(expected=0) that returns the result when the exit code matches and otherwise raises AssertionError with a diagnostic message containing the actual code, the output and the exception traceback, so failing CLI tests explain themselves.",
+   "behaviours": [
+    "returns self on match so calls chain",
+    "AssertionError message includes expected and actual exit codes",
+    "message includes captured output",
+    "message includes the formatted exception if one was raised (not SystemExit)",
+    "expected may be an int or a collection of allowed ints"
+   ],
+   "edge_cases": [
+    "output that is empty is shown as '(no output)'"
+   ],
+   "new_identifiers": [
+    {
+     "name": "check_exit_code",
+     "kind": "function"
+    }
+   ],
+   "files_to_change": [
+    "src/click/testing.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "slug": "style-hyperlinks",
+   "title": "Terminal hyperlinks in click.style",
+   "subsystem": "terminal UI and utils",
+   "change_kind": "new option on an existing API",
+   "summary": "Add link=None to click.style and click.secho that wraps the text in an OSC 8 hyperlink escape. click.unstyle must remove these sequences so stripped output stays plain text.",
+   "behaviours": [
+    "link wraps text as ESC]8;;URL ESC\\ text ESC]8;; ESC\\",
+    "link combines with colours and styles, hyperlink outermost",
+    "unstyle removes OSC 8 sequences leaving the text",
+    "echo with color=False strips links",
+    "invalid link containing control characters raises ValueError"
+   ],
+   "edge_cases": [
+    "link with reset=False"
+   ],
+   "new_identifiers": [
+    {
+     "name": "link",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/termui.py",
+    "src/click/_compat.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "error-hints",
+   "title": "Actionable hints on ClickException",
+   "subsystem": "exceptions and error reporting",
+   "change_kind": "new option on an existing API",
+   "summary": "Let ClickException and UsageError carry an optional hint that is printed on its own line after the error message.",
+   "behaviours": [
+    "hint keyword-only, default None",
+    "show() prints 'Hint: <text>' after the error line",
+    "format_message unchanged"
+   ],
+   "edge_cases": [
+    "multi-line hints indented"
+   ],
+   "new_identifiers": [
+    {
+     "name": "hint",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/exceptions.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "slug": "group-command-aliases",
+   "title": "Command aliases for groups",
+   "subsystem": "context and invocation",
+   "change_kind": "interaction between two components",
+   "summary": "Allow subcommands to declare aliases (e.g. 'ls' for 'list'). Group resolves aliases when dispatching, shell completion and help list the canonical name once with its aliases, and conflicting aliases are rejected when added.",
+   "behaviours": [
+    "Command(aliases=[...]) and @group.command(aliases=[...])",
+    "group dispatch resolves aliases to the canonical command, ctx.info_name is the alias typed",
+    "help commands list shows 'list (ls, l)'",
+    "list_commands returns canonical names only",
+    "adding a command whose alias collides with an existing command or alias raises ValueError",
+    "unknown names still produce 'No such command'"
+   ],
+   "edge_cases": [
+    "alias equal to its own name ignored",
+    "CommandCollection resolves aliases from its sources"
+   ],
+   "new_identifiers": [
+    {
+     "name": "aliases",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "difficulty": "hard"
+  }
+ ],
+ "screening": [
+  {
+   "slug": "byte-size-type",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "new public API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "choice-prefix-match",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "opt-in behaviour change of an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "option-conflicts",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new validation rule with error messages",
+   "novelty_problems": []
+  },
+  {
+   "slug": "envvar-separator",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new option on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "help-option-groups",
+   "subsystem": "help and formatting",
+   "change_kind": "new option on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "command-examples",
+   "subsystem": "help and formatting",
+   "change_kind": "new option on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "result-assertions",
+   "subsystem": "testing utilities (CliRunner/Result)",
+   "change_kind": "new public API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "style-hyperlinks",
+   "subsystem": "terminal UI and utils",
+   "change_kind": "new option on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "error-hints",
+   "subsystem": "exceptions and error reporting",
+   "change_kind": "new option on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "group-command-aliases",
+   "subsystem": "context and invocation",
+   "change_kind": "interaction between two components",
+   "novelty_problems": []
+  }
+ ],
+ "chosen": [
+  "byte-size-type",
+  "style-hyperlinks",
+  "group-command-aliases",
+  "option-conflicts",
+  "error-hints",
+  "result-assertions",
+  "help-option-groups"
+ ]
+}

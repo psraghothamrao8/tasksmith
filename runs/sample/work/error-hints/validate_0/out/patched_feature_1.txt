@@ -1,0 +1,16 @@
+............                                                             [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_error_hints.py::test_hint_attribute
+PASSED tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only
+PASSED tests/test_tasksmith_error_hints.py::test_message_and_str_unchanged
+PASSED tests/test_tasksmith_error_hints.py::test_show_writes_hint_to_given_file
+PASSED tests/test_tasksmith_error_hints.py::test_click_exception_in_command
+PASSED tests/test_tasksmith_error_hints.py::test_hint_goes_to_stderr
+PASSED tests/test_tasksmith_error_hints.py::test_usage_error_hint_after_error_line
+PASSED tests/test_tasksmith_error_hints.py::test_bad_parameter_hint_from_callback
+PASSED tests/test_tasksmith_error_hints.py::test_multiline_hint_is_indented
+PASSED tests/test_tasksmith_error_hints.py::test_empty_hint_prints_nothing
+PASSED tests/test_tasksmith_error_hints.py::test_hint_assigned_after_construction
+PASSED tests/test_tasksmith_error_hints.py::test_subclass_hint_attribute_is_shown
+12 passed in 0.03s

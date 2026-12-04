@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/sample/harbor/click-error-hints__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-error-hints"
+        }
+    ]
+}

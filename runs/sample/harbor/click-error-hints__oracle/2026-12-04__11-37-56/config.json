@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/harbor/click-error-hints__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-error-hints"
+        }
+    ]
+}

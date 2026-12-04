@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/harbor/click-group-command-aliases__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-group-command-aliases"
+        }
+    ]
+}

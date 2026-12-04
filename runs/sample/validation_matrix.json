@@ -1,0 +1,334 @@
+[
+ {
+  "task": "click-byte-size-type",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 39.8,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 38,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[1KiB-1024]",
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[1gib-1073741824]",
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[1ki-1024]",
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[2MiB-2097152]",
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[3Ti-3298534883328]",
+      "tests/test_tasksmith_byte_size_type.py::test_binary_units[4 KiB-4096]",
+      "tests/test_tasksmith_byte_size_type.py::test_bounds_are_inclusive",
+      "tests/test_tasksmith_byte_size_type.py::test_command_line_error_exit_code_and_message",
+      "tests/test_tasksmith_byte_size_type.py::test_command_line_success_and_default",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10 MB-10000000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10K-10000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10KB-10000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10kb-10000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[1TB-1000000000000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[2GB-2000000000]",
+      "tests/test_tasksmith_byte_size_type.py::test_decimal_units[3M-3000000]",
+      "tests/test_tasksmith_byte_size_type.py::test_exported_and_named",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.1B-0]",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.5K-500]",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.0001K-1000]",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.5KiB-1536]",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.999-1]",
+      "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[2.75MiB-2883584]",
+      "tests/test_tasksmith_byte_size_type.py::test_int_passthrough_is_range_checked",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[-1KB]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[-5]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1.5.2MB]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[MB]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[]",
+      "tests/test_tasksmith_byte_size_type.py::test_malformed_values[ten]",
+      "tests/test_tasksmith_byte_size_type.py::test_metavar_in_help",
+      "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[  42  -42]",
+      "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[0-0]",
+      "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512-512]",
+      "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512B-512]",
+      "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[7b-7]",
+      "tests/test_tasksmith_byte_size_type.py::test_unknown_unit_message_keeps_typed_unit"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-byte-size-type__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 39.9,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 38,
+     "passed": 38,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-byte-size-type__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-style-hyperlinks",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 40.5,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 16,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_style_hyperlinks.py::test_echo_keeps_links_with_colour",
+      "tests/test_tasksmith_style_hyperlinks.py::test_echo_strips_links_when_no_colour",
+      "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[]",
+      "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\nb]",
+      "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\x07]",
+      "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\x1b]]",
+      "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[x\\x7f]",
+      "tests/test_tasksmith_style_hyperlinks.py::test_link_is_outermost_around_colours",
+      "tests/test_tasksmith_style_hyperlinks.py::test_link_with_several_styles",
+      "tests/test_tasksmith_style_hyperlinks.py::test_link_without_reset",
+      "tests/test_tasksmith_style_hyperlinks.py::test_link_wraps_text_and_reset",
+      "tests/test_tasksmith_style_hyperlinks.py::test_no_link_is_unchanged",
+      "tests/test_tasksmith_style_hyperlinks.py::test_non_string_text_is_converted",
+      "tests/test_tasksmith_style_hyperlinks.py::test_secho_forwards_link",
+      "tests/test_tasksmith_style_hyperlinks.py::test_unstyle_bel_terminated_and_params",
+      "tests/test_tasksmith_style_hyperlinks.py::test_unstyle_removes_hyperlink_and_colours"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-style-hyperlinks__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 39.5,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 16,
+     "passed": 16,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-style-hyperlinks__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-group-command-aliases",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 39.7,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 13,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_group_command_aliases.py::test_alias_already_used_by_other_command",
+      "tests/test_tasksmith_group_command_aliases.py::test_alias_conflicting_with_existing_command",
+      "tests/test_tasksmith_group_command_aliases.py::test_aliases_attribute_is_normalised",
+      "tests/test_tasksmith_group_command_aliases.py::test_canonical_name_still_works",
+      "tests/test_tasksmith_group_command_aliases.py::test_command_collection_resolves_source_aliases",
+      "tests/test_tasksmith_group_command_aliases.py::test_get_command_returns_same_object_for_alias",
+      "tests/test_tasksmith_group_command_aliases.py::test_group_constructor_registers_aliases",
+      "tests/test_tasksmith_group_command_aliases.py::test_help_lists_aliases_once",
+      "tests/test_tasksmith_group_command_aliases.py::test_invoke_by_alias_and_info_name",
+      "tests/test_tasksmith_group_command_aliases.py::test_list_commands_has_no_aliases",
+      "tests/test_tasksmith_group_command_aliases.py::test_name_already_used_as_alias",
+      "tests/test_tasksmith_group_command_aliases.py::test_reregistering_replaces_aliases",
+      "tests/test_tasksmith_group_command_aliases.py::test_unknown_name_error"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-group-command-aliases__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 40.2,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 13,
+     "passed": 13,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-group-command-aliases__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-option-conflicts",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 40.0,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 13,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_option_conflicts.py::test_attribute_normalised",
+      "tests/test_tasksmith_option_conflicts.py::test_conflict_is_usage_error",
+      "tests/test_tasksmith_option_conflicts.py::test_conflict_with_argument",
+      "tests/test_tasksmith_option_conflicts.py::test_defaults_and_default_map_do_not_conflict",
+      "tests/test_tasksmith_option_conflicts.py::test_each_option_alone_works",
+      "tests/test_tasksmith_option_conflicts.py::test_environment_counts_as_given",
+      "tests/test_tasksmith_option_conflicts.py::test_first_conflict_in_declared_order_is_reported",
+      "tests/test_tasksmith_option_conflicts.py::test_flag_given_as_false_still_counts",
+      "tests/test_tasksmith_option_conflicts.py::test_group_options_are_checked",
+      "tests/test_tasksmith_option_conflicts.py::test_help_is_eager_and_unchanged",
+      "tests/test_tasksmith_option_conflicts.py::test_hint_lists_all_option_names",
+      "tests/test_tasksmith_option_conflicts.py::test_message_from_declaring_side_regardless_of_order",
+      "tests/test_tasksmith_option_conflicts.py::test_unknown_name_raises_value_error_on_every_invocation"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-option-conflicts__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 40.2,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 13,
+     "passed": 13,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-option-conflicts__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-error-hints",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 39.8,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 12,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_error_hints.py::test_bad_parameter_hint_from_callback",
+      "tests/test_tasksmith_error_hints.py::test_click_exception_in_command",
+      "tests/test_tasksmith_error_hints.py::test_empty_hint_prints_nothing",
+      "tests/test_tasksmith_error_hints.py::test_hint_assigned_after_construction",
+      "tests/test_tasksmith_error_hints.py::test_hint_attribute",
+      "tests/test_tasksmith_error_hints.py::test_hint_goes_to_stderr",
+      "tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only",
+      "tests/test_tasksmith_error_hints.py::test_message_and_str_unchanged",
+      "tests/test_tasksmith_error_hints.py::test_multiline_hint_is_indented",
+      "tests/test_tasksmith_error_hints.py::test_show_writes_hint_to_given_file",
+      "tests/test_tasksmith_error_hints.py::test_subclass_hint_attribute_is_shown",
+      "tests/test_tasksmith_error_hints.py::test_usage_error_hint_after_error_line"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-error-hints__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 40.3,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 12,
+     "passed": 12,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/sample/harbor/click-error-hints__oracle"
+  },
+  "lint": [],
+  "pass": true
+ }
+]

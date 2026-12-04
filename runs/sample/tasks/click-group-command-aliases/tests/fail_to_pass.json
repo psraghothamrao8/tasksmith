@@ -1,0 +1,15 @@
+[
+ "tests/test_tasksmith_group_command_aliases.py::test_alias_already_used_by_other_command",
+ "tests/test_tasksmith_group_command_aliases.py::test_alias_conflicting_with_existing_command",
+ "tests/test_tasksmith_group_command_aliases.py::test_aliases_attribute_is_normalised",
+ "tests/test_tasksmith_group_command_aliases.py::test_canonical_name_still_works",
+ "tests/test_tasksmith_group_command_aliases.py::test_command_collection_resolves_source_aliases",
+ "tests/test_tasksmith_group_command_aliases.py::test_get_command_returns_same_object_for_alias",
+ "tests/test_tasksmith_group_command_aliases.py::test_group_constructor_registers_aliases",
+ "tests/test_tasksmith_group_command_aliases.py::test_help_lists_aliases_once",
+ "tests/test_tasksmith_group_command_aliases.py::test_invoke_by_alias_and_info_name",
+ "tests/test_tasksmith_group_command_aliases.py::test_list_commands_has_no_aliases",
+ "tests/test_tasksmith_group_command_aliases.py::test_name_already_used_as_alias",
+ "tests/test_tasksmith_group_command_aliases.py::test_reregistering_replaces_aliases",
+ "tests/test_tasksmith_group_command_aliases.py::test_unknown_name_error"
+]

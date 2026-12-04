@@ -1,0 +1,185 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+________________________ test_link_wraps_text_and_reset ________________________
+
+    def test_link_wraps_text_and_reset():
+>       assert click.style("docs", link=URL) == OPEN + "docs\x1b[0m" + CLOSE
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:12: TypeError
+____________________ test_link_is_outermost_around_colours _____________________
+
+    def test_link_is_outermost_around_colours():
+>       assert click.style("docs", fg="red", link=URL) == OPEN + "\x1b[31mdocs\x1b[0m" + CLOSE
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:16: TypeError
+________________________ test_link_with_several_styles _________________________
+
+    def test_link_with_several_styles():
+        assert (
+>           click.style("x", fg="green", bold=True, underline=True, link=URL)
+            == OPEN + "\x1b[32m\x1b[1m\x1b[4mx\x1b[0m" + CLOSE
+        )
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:21: TypeError
+___________________________ test_link_without_reset ____________________________
+
+    def test_link_without_reset():
+>       assert click.style("docs", link=URL, reset=False) == OPEN + "docs" + CLOSE
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:27: TypeError
+__________________________ test_no_link_is_unchanged ___________________________
+
+    def test_no_link_is_unchanged():
+        assert click.style("docs", fg="red") == "\x1b[31mdocs\x1b[0m"
+>       assert click.style("docs", fg="red", link=None) == "\x1b[31mdocs\x1b[0m"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:32: TypeError
+______________________ test_non_string_text_is_converted _______________________
+
+    def test_non_string_text_is_converted():
+>       assert click.style(42, link=URL) == OPEN + "42\x1b[0m" + CLOSE
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:36: TypeError
+__________________________ test_invalid_links_raise[] __________________________
+
+bad = ''
+
+    @pytest.mark.parametrize("bad", ["", "https://a\nb", "https://a\x07", "https://a\x1b]", "x\x7f"])
+    def test_invalid_links_raise(bad):
+        with pytest.raises(ValueError):
+>           click.style("docs", link=bad)
+E           TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:42: TypeError
+____________________ test_invalid_links_raise[https://a\nb] ____________________
+
+bad = 'https://a\nb'
+
+    @pytest.mark.parametrize("bad", ["", "https://a\nb", "https://a\x07", "https://a\x1b]", "x\x7f"])
+    def test_invalid_links_raise(bad):
+        with pytest.raises(ValueError):
+>           click.style("docs", link=bad)
+E           TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:42: TypeError
+___________________ test_invalid_links_raise[https://a\x07] ____________________
+
+bad = 'https://a\x07'
+
+    @pytest.mark.parametrize("bad", ["", "https://a\nb", "https://a\x07", "https://a\x1b]", "x\x7f"])
+    def test_invalid_links_raise(bad):
+        with pytest.raises(ValueError):
+>           click.style("docs", link=bad)
+E           TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:42: TypeError
+___________________ test_invalid_links_raise[https://a\x1b]] ___________________
+
+bad = 'https://a\x1b]'
+
+    @pytest.mark.parametrize("bad", ["", "https://a\nb", "https://a\x07", "https://a\x1b]", "x\x7f"])
+    def test_invalid_links_raise(bad):
+        with pytest.raises(ValueError):
+>           click.style("docs", link=bad)
+E           TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:42: TypeError
+_______________________ test_invalid_links_raise[x\x7f] ________________________
+
+bad = 'x\x7f'
+
+    @pytest.mark.parametrize("bad", ["", "https://a\nb", "https://a\x07", "https://a\x1b]", "x\x7f"])
+    def test_invalid_links_raise(bad):
+        with pytest.raises(ValueError):
+>           click.style("docs", link=bad)
+E           TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:42: TypeError
+__________________ test_unstyle_removes_hyperlink_and_colours __________________
+
+    def test_unstyle_removes_hyperlink_and_colours():
+>       assert click.unstyle(click.style("docs", fg="red", bold=True, link=URL)) == "docs"
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'link'
+
+tests/test_tasksmith_style_hyperlinks.py:46: TypeError
+____________________ test_unstyle_bel_terminated_and_params ____________________
+
+    def test_unstyle_bel_terminated_and_params():
+>       assert click.unstyle("\x1b]8;;https://a\x07text\x1b]8;;\x07!") == "text!"
+E       AssertionError: assert '\x1b]8;;http...\x1b]8;;\x07!' == 'text!'
+E         
+E         - text!
+E         + ]8;;https://atext]8;;!
+
+tests/test_tasksmith_style_hyperlinks.py:50: AssertionError
+____________________ test_echo_strips_links_when_no_colour _____________________
+
+    def test_echo_strips_links_when_no_colour():
+        @click.command()
+        def cli():
+            click.echo("see " + click.style("docs", fg="blue", link=URL) + " now")
+    
+        result = CliRunner().invoke(cli)
+>       assert result.output == "see docs now\n"
+E       AssertionError: assert '' == 'see docs now\n'
+E         
+E         - see docs now
+
+tests/test_tasksmith_style_hyperlinks.py:60: AssertionError
+______________________ test_echo_keeps_links_with_colour _______________________
+
+    def test_echo_keeps_links_with_colour():
+        @click.command()
+        def cli():
+            click.echo(click.style("docs", link=URL))
+    
+        result = CliRunner().invoke(cli, color=True)
+>       assert result.output == OPEN + "docs\x1b[0m" + CLOSE + "\n"
+E       AssertionError: assert '' == '\x1b]8;;http...b]8;;\x1b\\\n'
+E         
+E         - ]8;;https://example.com\docs[0m]8;;\
+
+tests/test_tasksmith_style_hyperlinks.py:69: AssertionError
+___________________________ test_secho_forwards_link ___________________________
+
+    def test_secho_forwards_link():
+        @click.command()
+        def cli():
+            click.secho("docs", fg="red", link=URL)
+    
+>       assert CliRunner().invoke(cli, color=True).output == OPEN + "\x1b[31mdocs\x1b[0m" + CLOSE + "\n"
+E       AssertionError: assert '' == '\x1b]8;;http...b]8;;\x1b\\\n'
+E         
+E         - ]8;;https://example.com\[31mdocs[0m]8;;\
+
+tests/test_tasksmith_style_hyperlinks.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_link_wraps_text_and_reset
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_link_is_outermost_around_colours
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_link_with_several_styles
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_link_without_reset - Ty...
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_no_link_is_unchanged - ...
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_non_string_text_is_converted
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[]
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\nb]
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\x07]
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\x1b]]
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[x\x7f]
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_unstyle_removes_hyperlink_and_colours
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_unstyle_bel_terminated_and_params
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_echo_strips_links_when_no_colour
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_echo_keeps_links_with_colour
+FAILED tests/test_tasksmith_style_hyperlinks.py::test_secho_forwards_link - A...
+16 failed in 0.05s

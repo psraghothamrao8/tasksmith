@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/sample/tasks/click-style-hyperlinks"
+    },
+    "trial_name": "click-style-hyperlinks__DQPEwy8",
+    "trials_dir": "runs/sample/harbor/click-style-hyperlinks__nop/2026-12-04__11-33-14",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "23f9c57e-7822-47e7-a95e-04c14287c9cd"
+}

@@ -1,0 +1,6 @@
+.tasksmith-work/
+__pycache__/
+*.pyc
+llm_cache/pending/
+runs/latest/
+.venv/

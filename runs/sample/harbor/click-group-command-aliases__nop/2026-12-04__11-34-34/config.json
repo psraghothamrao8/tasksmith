@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/sample/harbor/click-group-command-aliases__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-group-command-aliases"
+        }
+    ]
+}

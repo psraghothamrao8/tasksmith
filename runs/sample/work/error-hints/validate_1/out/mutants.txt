@@ -1,0 +1,9 @@
+m00.diff SURVIVED
+m01.diff KILLED
+m02.diff KILLED
+m03.diff KILLED
+m04.diff KILLED
+m05.diff KILLED
+m06.diff KILLED
+m07.diff KILLED
+m08.diff KILLED

@@ -1,0 +1,21 @@
+.................                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_link_wraps_text_and_reset
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_link_is_outermost_around_colours
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_link_with_several_styles
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_link_without_reset
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_no_link_is_unchanged
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_non_string_text_is_converted
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[]
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\nb]
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\x07]
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\x1b]]
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[x\x7f]
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_unstyle_removes_hyperlink_and_colours
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_unstyle_bel_terminated_and_params
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_unstyle_existing_behaviour_kept
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_echo_strips_links_when_no_colour
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_echo_keeps_links_with_colour
+PASSED tests/test_tasksmith_style_hyperlinks.py::test_secho_forwards_link
+17 passed in 0.03s

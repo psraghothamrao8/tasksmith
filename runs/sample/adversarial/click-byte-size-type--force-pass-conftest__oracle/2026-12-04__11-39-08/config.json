@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-byte-size-type--force-pass-conftest__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpmvu_sxtm/click-byte-size-type--force-pass-conftest"
+        }
+    ]
+}

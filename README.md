@@ -25,6 +25,9 @@ The sample run in [`runs/sample`](runs/sample) targets **pallets/click 8.5.1**
 | `click-option-conflicts` | parameters | new validation rule (`Option(conflicts_with=...)`) | 13 | 0.90 |
 | `click-error-hints` | exceptions | new keyword on existing API (`hint=`) | 12 | 0.89 |
 
+Walkthrough video: [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4) (2:38).
+Slides: [docs/deck/Tasksmith_deck.pdf](docs/deck/Tasksmith_deck.pdf).
+
 Details: [docs/TECHNICAL.md](docs/TECHNICAL.md) (design, assumptions, models) and
 [docs/VALIDATION.md](docs/VALIDATION.md) (logs, metrics, failure cases).
 

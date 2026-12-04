@@ -4,4 +4,3 @@ __pycache__/
 llm_cache/pending/
 runs/latest/
 .venv/
-docs/video/*.mp4

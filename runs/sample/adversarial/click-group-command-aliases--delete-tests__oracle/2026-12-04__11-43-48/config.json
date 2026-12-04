@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-group-command-aliases--delete-tests__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmplmc6uflf/click-group-command-aliases--delete-tests"
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -651,6 +651,7 @@
+     reverse: bool | None = None,
+     strikethrough: bool | None = None,
+     reset: bool = True,
++    link: str | None = None,
+ ) -> str:
+     """Styles a text with ANSI styles and returns the new string.  By
+     default the styling is self contained which means that at the end
+@@ -712,6 +713,13 @@
+     :param reset: by default a reset-all code is added at the end of the
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
++    :param link: if provided, wrap the styled text in an OSC 8 terminal
++        hyperlink pointing to this URL. The link is the outermost layer.
++        Raises :exc:`ValueError` if empty or if it contains control
++        characters.
++
++    .. versionchanged:: 8.6.0
++        Added the ``link`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+@@ -734,6 +742,13 @@
+     """
+     if not isinstance(text, str):
+         text = str(text)
++
++    if link is not None:
++        if not link:
++            raise ValueError("Hyperlink URL must not be empty.")
++
++        if any(ord(c) < 32 and ord(c) == 127 for c in link):
++            raise ValueError("Hyperlink URL must not contain control characters.")
+ 
+     bits = []
+ 
+@@ -762,6 +777,9 @@
+     bits.append(text)
+     if reset:
+         bits.append(_ansi_reset_all)
++    if link is not None:
++        bits.insert(0, f"\033]8;;{link}\033\\")
++        bits.append("\033]8;;\033\\")
+     return "".join(bits)
+ 
+ 

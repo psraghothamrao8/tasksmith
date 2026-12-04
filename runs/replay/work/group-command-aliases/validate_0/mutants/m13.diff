@@ -1,0 +1,117 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1077,16 @@
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++
++        #: Alternative names a parent :class:`Group` also accepts for
++        #: this command, in order, without duplicates or the own name.
++        #:
++        #: .. versionadded:: 8.6
++        self.aliases: list[str] = []
++
++        for alias in aliases or ():
++            if alias != name and alias not in self.aliases:
++                self.aliases.append(alias)
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1750,6 +1761,9 @@
+         #: The registered subcommands by their exported names.
+         self.commands = commands
+ 
++        for cmd_name, cmd in list(self.commands.items()):
++            self._register_aliases(cmd_name, cmd)
++
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+ 
+@@ -1808,7 +1822,45 @@
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++        owner = self._alias_map().get(name)
++
++        if owner is not None and owner != name:
++            raise ValueError(
++                f"Command name {name!r} is already an alias of command {owner!r}."
++            )
++
++        self._register_aliases(name, cmd)
+         self.commands[name] = cmd
++
++    def _alias_map(self) -> dict[str, str]:
++        # Maps each alias to the registered name of the command it belongs to.
++        return self.__dict__.setdefault("_aliases", {})
++
++    def _register_aliases(self, name: str, cmd: Command) -> None:
++        aliases = self._alias_map()
++        new = [a for a in getattr(cmd, "aliases", ()) if a != name]
++
++        for alias in new:
++            if alias in self.commands and alias != name:
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} conflicts with existing"
++                    f" command {alias!r}."
++                )
++
++            owner = aliases.get(alias)
++
++            if owner is not None or owner != name:
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} is already an alias of"
++                    f" command {owner!r}."
++                )
++
++        for alias, owner in list(aliases.items()):
++            if owner == name:
++                del aliases[alias]
++
++        for alias in new:
++            aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1958,9 +2010,18 @@
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+-        object if it exists or returns ``None``.
+-        """
+-        return self.commands.get(cmd_name)
++        object if it exists or returns ``None``. Command aliases are
++        resolved to their command.
++        """
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None:
++            owner = self._alias_map().get(cmd_name)
++
++            if owner is not None:
++                cmd = self.commands.get(owner)
++
++        return cmd
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1987,6 +2048,11 @@
+                 continue
+             if cmd.hidden:
+                 continue
++
++            aliases = getattr(cmd, "aliases", None)
++
++            if aliases:
++                subcommand = f"{subcommand} ({', '.join(aliases)})"
+ 
+             commands.append((subcommand, cmd))
+ 

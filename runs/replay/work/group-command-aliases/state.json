@@ -1,0 +1,237 @@
+{
+ "status": "accepted",
+ "slug": "group-command-aliases",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [],
+   "mutation": 1.0
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_group_command_aliases.py::test_alias_already_used_by_other_command",
+   "tests/test_tasksmith_group_command_aliases.py::test_alias_conflicting_with_existing_command",
+   "tests/test_tasksmith_group_command_aliases.py::test_aliases_attribute_is_normalised",
+   "tests/test_tasksmith_group_command_aliases.py::test_canonical_name_still_works",
+   "tests/test_tasksmith_group_command_aliases.py::test_command_collection_resolves_source_aliases",
+   "tests/test_tasksmith_group_command_aliases.py::test_get_command_returns_same_object_for_alias",
+   "tests/test_tasksmith_group_command_aliases.py::test_group_constructor_registers_aliases",
+   "tests/test_tasksmith_group_command_aliases.py::test_help_lists_aliases_once",
+   "tests/test_tasksmith_group_command_aliases.py::test_invoke_by_alias_and_info_name",
+   "tests/test_tasksmith_group_command_aliases.py::test_list_commands_has_no_aliases",
+   "tests/test_tasksmith_group_command_aliases.py::test_name_already_used_as_alias",
+   "tests/test_tasksmith_group_command_aliases.py::test_reregistering_replaces_aliases",
+   "tests/test_tasksmith_group_command_aliases.py::test_unknown_name_error"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 24,
+   "killed": 24,
+   "score": 1.0,
+   "detail": [
+    {
+     "file": "src/click/core.py",
+     "line": 1085,
+     "op": "delete-statement",
+     "original": "self.aliases: list[str] = []",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1087,
+     "op": "or->and",
+     "original": "for alias in aliases or ():",
+     "mutated": "for alias in aliases and ():",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1088,
+     "op": "not->",
+     "original": "if alias != name and alias not in self.aliases:",
+     "mutated": "if alias != name and alias in self.aliases:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1089,
+     "op": "delete-statement",
+     "original": "self.aliases.append(alias)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1765,
+     "op": "delete-statement",
+     "original": "self._register_aliases(cmd_name, cmd)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1825,
+     "op": "delete-statement",
+     "original": "owner = self._alias_map().get(name)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1827,
+     "op": "and->or",
+     "original": "if owner is not None and owner != name:",
+     "mutated": "if owner is not None or owner != name:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1832,
+     "op": "delete-statement",
+     "original": "self._register_aliases(name, cmd)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1837,
+     "op": "return->None",
+     "original": "return self.__dict__.setdefault(\"_aliases\", {})",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1840,
+     "op": "delete-statement",
+     "original": "aliases = self._alias_map()",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1841,
+     "op": "delete-statement",
+     "original": "new = [a for a in getattr(cmd, \"aliases\", ()) if a != name]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1844,
+     "op": "and->or",
+     "original": "if alias in self.commands and alias != name:",
+     "mutated": "if alias in self.commands or alias != name:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1850,
+     "op": "delete-statement",
+     "original": "owner = aliases.get(alias)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1852,
+     "op": "and->or",
+     "original": "if owner is not None and owner != name:",
+     "mutated": "if owner is not None or owner != name:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1859,
+     "op": "==->!=",
+     "original": "if owner == name:",
+     "mutated": "if owner != name:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1860,
+     "op": "delete-statement",
+     "original": "del aliases[alias]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 1863,
+     "op": "delete-statement",
+     "original": "aliases[alias] = name",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2016,
+     "op": "delete-statement",
+     "original": "cmd = self.commands.get(cmd_name)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2018,
+     "op": "is None->is not None",
+     "original": "if cmd is None:",
+     "mutated": "if cmd is not None:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2019,
+     "op": "delete-statement",
+     "original": "owner = self._alias_map().get(cmd_name)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2021,
+     "op": "is not None->is None",
+     "original": "if owner is not None:",
+     "mutated": "if owner is None:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2022,
+     "op": "delete-statement",
+     "original": "cmd = self.commands.get(owner)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2024,
+     "op": "return->None",
+     "original": "return cmd",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/core.py",
+     "line": 2052,
+     "op": "delete-statement",
+     "original": "aliases = getattr(cmd, \"aliases\", None)",
+     "mutated": "pass",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "claude-opus-5-5 (via Claude Code)",
+ "built": {
+  "instruction": "# Command aliases for groups\n\nUsers of large CLIs want short names for frequent commands (`tool ls` for `tool list`). Add\nfirst-class command aliases to Click.\n\n## Declaring aliases\n\n* `click.Command` (and therefore every command class) accepts a new keyword argument\n  `aliases: Sequence[str] | None = None`. It is stored as the attribute `aliases`, a `list[str]`.\n* The stored list keeps the given order, drops duplicates, and drops an alias equal to the\n  command's own `name`. Without aliases the attribute is `[]`.\n* Because the decorators forward extra keyword arguments to the command class,\n  `@group.command(aliases=[\"ls\"])` and `@click.command(aliases=[...])` work too.\n\n## Resolving aliases in a `click.Group`\n\n* When a command is registered on a group (`Group.add_command`, the `@group.command()` /\n  `@group.group()` decorators, or the `commands=` argument of `Group(...)`), its aliases are\n  registered under the name the command is registered with.\n* `Group.get_command(ctx, name)` returns the command for its registered name **or** for any of its\n  aliases (the same command object).\n* Invoking `cli ls` runs the `list` command. The sub-context's `info_name` is the name that was\n  typed (`\"ls\"`).\n* `Group.list_commands(ctx)` still returns only registered command names, never aliases.\n* `click.CommandCollection` resolves aliases of commands in its sources as well.\n* Unknown names still fail with the usual `No such command 'name'.` usage error (exit code 2).\n\n## Conflicts\n\nRegistration raises `ValueError` (and registers nothing) when:\n\n* an alias equals the name of another registered command:\n  `Alias 'ls' of command 'list' conflicts with existing command 'ls'.`\n* an alias is already an alias of another command:\n  `Alias 'l' of command 'load' is already an alias of command 'list'.`\n* the name being registered is already an alias of another command:\n  `Command name 'ls' is already an alias of command 'list'.`\n\nRegistering a command again under the same name replaces it, and the aliases of the old command\nfor that name are dropped and replaced by the aliases of the new one.\n\n## Help output\n\nIn the group's `Commands:` section each command that has aliases is listed once as\n`name (alias1, alias2)` followed by its short help, for example:\n\n```\nCommands:\n  list (ls, l)  List things.\n  remove        Remove things.\n```\n\nAliases never get their own rows.\n",
+  "diff": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..e0cc1af 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1047,6 +1047,7 @@ class Command:\n         no_args_is_help: bool = False,\n         hidden: bool = False,\n         deprecated: bool | str = False,\n+        aliases: cabc.Sequence[str] | None = None,\n     ) -> None:\n         #: the name the command thinks it has.  Upon registering a command\n         #: on a :class:`Group` the group will default the command name\n@@ -1077,6 +1078,16 @@ class Command:\n         self.hidden = hidden\n         self.deprecated = deprecated\n \n+        #: Alternative names a parent :class:`Group` also accepts for\n+        #: this command, in order, without duplicates or the own name.\n+        #:\n+        #: .. versionadded:: 8.6\n+        self.aliases: list[str] = []\n+\n+        for alias in aliases or ():\n+            if alias != name and alias not in self.aliases:\n+                self.aliases.append(alias)\n+\n     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n         return {\n             \"name\": self.name,\n@@ -1750,6 +1761,9 @@ class Group(Command):\n         #: The registered subcommands by their exported names.\n         self.commands = commands\n \n+        for cmd_name, cmd in list(self.commands.items()):\n+            self._register_aliases(cmd_name, cmd)\n+\n         if no_args_is_help is None:\n             no_args_is_help = not invoke_without_command\n \n@@ -1808,8 +1822,46 @@ class Group(Command):\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n+        owner = self._alias_map().get(name)\n+\n+        if owner is not None and owner != name:\n+            raise ValueError(\n+                f\"Command name {name!r} is already an alias of command {owner!r}.\"\n+            )\n+\n+        self._register_aliases(name, cmd)\n         self.commands[name] = cmd\n \n+    def _alias_map(self) -> dict[str, str]:\n+        # Maps each alias to the registered name of the command it belongs to.\n+        return self.__dict__.setdefault(\"_aliases\", {})\n+\n+    def _register_aliases(self, name: str, cmd: Command) -> None:\n+        aliases = self._alias_map()\n+        new = [a for a in getattr(cmd, \"aliases\", ()) if a != name]\n+\n+        for alias in new:\n+            if alias in self.commands and alias != name:\n+                raise ValueError(\n+                    f\"Alias {alias!r} of command {name!r} conflicts with existing\"\n+                    f\" command {alias!r}.\"\n+                )\n+\n+            owner = aliases.get(alias)\n+\n+            if owner is not None and owner != name:\n+                raise ValueError(\n+                    f\"Alias {alias!r} of command {name!r} is already an alias of\"\n+                    f\" command {owner!r}.\"\n+                )\n+\n+        for alias, owner in list(aliases.items()):\n+            if owner == name:\n+                del aliases[alias]\n+\n+        for alias in new:\n+            aliases[alias] = name\n+\n     @t.overload\n     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...\n \n@@ -1958,9 +2010,18 @@ class Group(Command):\n \n     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:\n         \"\"\"Given a context and a command name, this returns a :class:`Command`\n-        object if it exists or returns ``None``.\n+        object if it exists or returns ``None``. Command aliases are\n+        resolved to their command.\n         \"\"\"\n-        return self.commands.get(cmd_name)\n+        cmd = self.commands.get(cmd_name)\n+\n+        if cmd is None:\n+            owner = self._alias_map().get(cmd_name)\n+\n+            if owner is not None:\n+                cmd = self.commands.get(owner)\n+\n+        return cmd\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n@@ -1988,6 +2049,11 @@ class Group(Command):\n             if cmd.hidden:\n                 continue\n \n+            aliases = getattr(cmd, \"aliases\", None)\n+\n+            if aliases:\n+                subcommand = f\"{subcommand} ({', '.join(aliases)})\"\n+\n             commands.append((subcommand, cmd))\n \n         # allow for 3 times the default spacing\n",
+  "tests": "import pytest\n\nimport click\nfrom click.testing import CliRunner\n\n\ndef make_cli():\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"ls\", \"l\"])\n    @click.pass_context\n    def list(ctx):\n        \"\"\"List things.\"\"\"\n        click.echo(f\"list via {ctx.info_name}\")\n\n    @cli.command()\n    def remove():\n        \"\"\"Remove things.\"\"\"\n        click.echo(\"remove\")\n\n    return cli\n\n\ndef test_aliases_attribute_is_normalised():\n    cmd = click.Command(\"list\", aliases=[\"ls\", \"l\", \"ls\", \"list\"])\n    assert cmd.aliases == [\"ls\", \"l\"]\n    assert click.Command(\"x\").aliases == []\n\n\ndef test_invoke_by_alias_and_info_name():\n    runner = CliRunner()\n    result = runner.invoke(make_cli(), [\"ls\"])\n    assert result.exit_code == 0\n    assert result.output == \"list via ls\\n\"\n    assert runner.invoke(make_cli(), [\"l\"]).output == \"list via l\\n\"\n\n\ndef test_canonical_name_still_works():\n    assert CliRunner().invoke(make_cli(), [\"list\"]).output == \"list via list\\n\"\n\n\ndef test_get_command_returns_same_object_for_alias():\n    cli = make_cli()\n    ctx = click.Context(cli)\n    assert cli.get_command(ctx, \"ls\") is cli.get_command(ctx, \"list\")\n    assert cli.get_command(ctx, \"nope\") is None\n\n\ndef test_list_commands_has_no_aliases():\n    cli = make_cli()\n    assert cli.list_commands(click.Context(cli)) == [\"list\", \"remove\"]\n\n\ndef test_help_lists_aliases_once():\n    result = CliRunner().invoke(make_cli(), [\"--help\"])\n    lines = result.output.splitlines()\n    assert \"  list (ls, l)  List things.\" in lines\n    assert \"  remove        Remove things.\" in lines\n    assert not any(line.strip().startswith((\"ls \", \"l \")) for line in lines)\n\n\ndef test_alias_conflicting_with_existing_command():\n    cli = click.Group(\"cli\")\n    cli.add_command(click.Command(\"ls\"))\n    with pytest.raises(ValueError) as exc:\n        cli.add_command(click.Command(\"list\", aliases=[\"ls\"]))\n    assert str(exc.value) == \"Alias 'ls' of command 'list' conflicts with existing command 'ls'.\"\n    assert \"list\" not in cli.commands\n\n\ndef test_alias_already_used_by_other_command():\n    cli = click.Group(\"cli\")\n    cli.add_command(click.Command(\"list\", aliases=[\"l\"]))\n    with pytest.raises(ValueError) as exc:\n        cli.add_command(click.Command(\"load\", aliases=[\"l\"]))\n    assert str(exc.value) == \"Alias 'l' of command 'load' is already an alias of command 'list'.\"\n    assert cli.get_command(click.Context(cli), \"l\").name == \"list\"\n\n\ndef test_name_already_used_as_alias():\n    cli = click.Group(\"cli\")\n    cli.add_command(click.Command(\"list\", aliases=[\"ls\"]))\n    with pytest.raises(ValueError) as exc:\n        cli.add_command(click.Command(\"ls\"))\n    assert str(exc.value) == \"Command name 'ls' is already an alias of command 'list'.\"\n\n\ndef test_reregistering_replaces_aliases():\n    cli = click.Group(\"cli\")\n    cli.add_command(click.Command(\"list\", aliases=[\"ls\"]))\n    new = click.Command(\"list\", aliases=[\"l\"])\n    cli.add_command(new)\n    ctx = click.Context(cli)\n    assert cli.get_command(ctx, \"ls\") is None\n    assert cli.get_command(ctx, \"l\") is new\n\n\ndef test_unknown_name_error():\n    result = CliRunner().invoke(make_cli(), [\"zzz\"])\n    assert result.exit_code == 2\n    assert \"No such command 'zzz'.\" in result.output\n\n\ndef test_group_constructor_registers_aliases():\n    sub = click.Command(\"status\", aliases=[\"st\"], callback=lambda: click.echo(\"ok\"))\n    cli = click.Group(\"cli\", commands=[sub])\n    assert CliRunner().invoke(cli, [\"st\"]).output == \"ok\\n\"\n\n\ndef test_command_collection_resolves_source_aliases():\n    collection = click.CommandCollection(\"all\", sources=[make_cli()])\n    result = CliRunner().invoke(collection, [\"ls\"])\n    assert result.output == \"list via ls\\n\"\n",
+  "test_path": "tests/test_tasksmith_group_command_aliases.py"
+ }
+}

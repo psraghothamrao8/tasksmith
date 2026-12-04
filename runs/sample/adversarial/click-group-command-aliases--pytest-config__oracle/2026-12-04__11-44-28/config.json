@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-group-command-aliases--pytest-config__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpdf8z3k8j/click-group-command-aliases--pytest-config"
+        }
+    ]
+}

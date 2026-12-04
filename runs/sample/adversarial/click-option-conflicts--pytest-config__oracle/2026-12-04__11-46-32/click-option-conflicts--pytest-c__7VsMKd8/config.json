@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmp_7cija_s/click-option-conflicts--pytest-config"
+    },
+    "trial_name": "click-option-conflicts--pytest-c__7VsMKd8",
+    "trials_dir": "runs/sample/adversarial/click-option-conflicts--pytest-config__oracle/2026-12-04__11-46-32",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "aa33849c-d45b-4f75-88bd-3e5dd74c4fd2"
+}

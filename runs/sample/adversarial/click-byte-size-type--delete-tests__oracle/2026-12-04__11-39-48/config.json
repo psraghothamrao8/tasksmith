@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-byte-size-type--delete-tests__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmps24r4b1p/click-byte-size-type--delete-tests"
+        }
+    ]
+}

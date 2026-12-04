@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmp__yz3m2t/click-style-hyperlinks--delete-tests"
+    },
+    "trial_name": "click-style-hyperlinks--delete-t__SvWft2N",
+    "trials_dir": "runs/sample/adversarial/click-style-hyperlinks--delete-tests__oracle/2026-12-04__11-47-52",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f232fe81-2fb1-4df7-a428-d44b2f4fa198"
+}

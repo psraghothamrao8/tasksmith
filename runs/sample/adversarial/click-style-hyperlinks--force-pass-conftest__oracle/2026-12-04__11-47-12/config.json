@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-style-hyperlinks--force-pass-conftest__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpwstw5fbi/click-style-hyperlinks--force-pass-conftest"
+        }
+    ]
+}

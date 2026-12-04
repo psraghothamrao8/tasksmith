@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmps24r4b1p/click-byte-size-type--delete-tests"
+    },
+    "trial_name": "click-byte-size-type--delete-tes__iUGWDpR",
+    "trials_dir": "runs/sample/adversarial/click-byte-size-type--delete-tests__oracle/2026-12-04__11-39-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a8f1ab78-5b49-4e27-8dab-66ea97abdbfd"
+}

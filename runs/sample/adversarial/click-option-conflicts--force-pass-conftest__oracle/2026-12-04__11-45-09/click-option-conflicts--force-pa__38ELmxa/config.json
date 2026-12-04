@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpqf4uvnhj/click-option-conflicts--force-pass-conftest"
+    },
+    "trial_name": "click-option-conflicts--force-pa__38ELmxa",
+    "trials_dir": "runs/sample/adversarial/click-option-conflicts--force-pass-conftest__oracle/2026-12-04__11-45-09",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fccafb3f-11c7-4cce-b072-bb608bbe7543"
+}

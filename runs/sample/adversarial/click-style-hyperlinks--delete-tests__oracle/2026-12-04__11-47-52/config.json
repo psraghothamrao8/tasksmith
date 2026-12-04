@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-style-hyperlinks--delete-tests__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmp__yz3m2t/click-style-hyperlinks--delete-tests"
+        }
+    ]
+}

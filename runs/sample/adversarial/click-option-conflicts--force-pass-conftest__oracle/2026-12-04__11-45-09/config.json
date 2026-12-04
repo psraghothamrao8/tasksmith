@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-option-conflicts--force-pass-conftest__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpqf4uvnhj/click-option-conflicts--force-pass-conftest"
+        }
+    ]
+}

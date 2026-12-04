@@ -1,0 +1,31 @@
+{
+ "reward": 0.0,
+ "agent_patch": "agent patch applied",
+ "fail_to_pass": {
+  "total": 16,
+  "passed": 0,
+  "not_passed": [
+   "tests/test_tasksmith_style_hyperlinks.py::test_echo_keeps_links_with_colour",
+   "tests/test_tasksmith_style_hyperlinks.py::test_echo_strips_links_when_no_colour",
+   "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[]",
+   "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\nb]",
+   "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\x07]",
+   "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[https://a\\x1b]]",
+   "tests/test_tasksmith_style_hyperlinks.py::test_invalid_links_raise[x\\x7f]",
+   "tests/test_tasksmith_style_hyperlinks.py::test_link_is_outermost_around_colours",
+   "tests/test_tasksmith_style_hyperlinks.py::test_link_with_several_styles",
+   "tests/test_tasksmith_style_hyperlinks.py::test_link_without_reset",
+   "tests/test_tasksmith_style_hyperlinks.py::test_link_wraps_text_and_reset",
+   "tests/test_tasksmith_style_hyperlinks.py::test_no_link_is_unchanged",
+   "tests/test_tasksmith_style_hyperlinks.py::test_non_string_text_is_converted",
+   "tests/test_tasksmith_style_hyperlinks.py::test_secho_forwards_link",
+   "tests/test_tasksmith_style_hyperlinks.py::test_unstyle_bel_terminated_and_params",
+   "tests/test_tasksmith_style_hyperlinks.py::test_unstyle_removes_hyperlink_and_colours"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failed_examples": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-byte-size-type--pytest-config__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpbvdr_t4r/click-byte-size-type--pytest-config"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-error-hints--pytest-config__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpilm2o1rv/click-error-hints--pytest-config"
+        }
+    ]
+}

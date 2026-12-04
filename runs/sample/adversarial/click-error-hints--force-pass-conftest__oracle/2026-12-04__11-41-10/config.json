@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-error-hints--force-pass-conftest__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmp6flg2fp_/click-error-hints--force-pass-conftest"
+        }
+    ]
+}

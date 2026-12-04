@@ -1,6 +1,6 @@
 """LLM access with a content-addressed record/replay cache.
 
-Every model call goes through `ask()`. The prompt (plus model id) is hashed;
+Every model call goes through `ask()`. The system prompt and prompt are hashed;
 the response is stored in `<cache_dir>/<hash>.json`. With backend "replay" the
 pipeline runs end to end without any API key, which is how judges can re-run
 the shipped sample exactly. Backends:
@@ -45,6 +45,13 @@ class LLM:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.model = model or DEFAULT_MODELS.get(backend, backend)
         self.calls: list[dict] = []
+
+    def answer_model(self) -> str:
+        """The model that wrote the answers used so far (for replays, the recorded one)."""
+        if self.backend != "replay":
+            return self.model
+        models = sorted({c["model"] for c in self.calls if c.get("model")})
+        return ", ".join(models) or self.model
 
     # The cache key deliberately ignores the backend so a replay finds answers
     # recorded by any backend.

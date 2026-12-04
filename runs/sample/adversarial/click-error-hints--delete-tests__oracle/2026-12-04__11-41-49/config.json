@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-error-hints--delete-tests__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmp79h6j3qy/click-error-hints--delete-tests"
+        }
+    ]
+}

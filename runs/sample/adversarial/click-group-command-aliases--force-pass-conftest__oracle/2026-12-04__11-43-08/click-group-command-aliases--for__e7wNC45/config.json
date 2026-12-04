@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpzqf9d5n5/click-group-command-aliases--force-pass-conftest"
+    },
+    "trial_name": "click-group-command-aliases--for__e7wNC45",
+    "trials_dir": "runs/sample/adversarial/click-group-command-aliases--force-pass-conftest__oracle/2026-12-04__11-43-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b701c9ce-09ba-4be2-acfc-f28fba05db17"
+}

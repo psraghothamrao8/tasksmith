@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-group-command-aliases--force-pass-conftest__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpzqf9d5n5/click-group-command-aliases--force-pass-conftest"
+        }
+    ]
+}

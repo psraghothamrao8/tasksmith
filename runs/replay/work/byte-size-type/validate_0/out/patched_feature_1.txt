@@ -1,0 +1,42 @@
+......................................                                   [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_byte_size_type.py::test_exported_and_named
+PASSED tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512-512]
+PASSED tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512B-512]
+PASSED tests/test_tasksmith_byte_size_type.py::test_plain_bytes[0-0]
+PASSED tests/test_tasksmith_byte_size_type.py::test_plain_bytes[  42  -42]
+PASSED tests/test_tasksmith_byte_size_type.py::test_plain_bytes[7b-7]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[10K-10000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[10KB-10000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[10kb-10000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[3M-3000000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[2GB-2000000000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[1TB-1000000000000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_decimal_units[10 MB-10000000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[1KiB-1024]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[1ki-1024]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[2MiB-2097152]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[1gib-1073741824]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[3Ti-3298534883328]
+PASSED tests/test_tasksmith_byte_size_type.py::test_binary_units[4 KiB-4096]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.5KiB-1536]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.5K-500]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.0001K-1000]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[2.75MiB-2883584]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.1B-0]
+PASSED tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.999-1]
+PASSED tests/test_tasksmith_byte_size_type.py::test_int_passthrough_is_range_checked
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[1.5.2MB]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[MB]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[-5]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[-1KB]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[ten]
+PASSED tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]
+PASSED tests/test_tasksmith_byte_size_type.py::test_unknown_unit_message_keeps_typed_unit
+PASSED tests/test_tasksmith_byte_size_type.py::test_bounds_are_inclusive
+PASSED tests/test_tasksmith_byte_size_type.py::test_command_line_success_and_default
+PASSED tests/test_tasksmith_byte_size_type.py::test_command_line_error_exit_code_and_message
+PASSED tests/test_tasksmith_byte_size_type.py::test_metavar_in_help
+38 passed in 0.05s

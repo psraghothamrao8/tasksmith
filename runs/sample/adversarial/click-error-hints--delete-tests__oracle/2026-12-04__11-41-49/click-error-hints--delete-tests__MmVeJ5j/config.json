@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmp79h6j3qy/click-error-hints--delete-tests"
+    },
+    "trial_name": "click-error-hints--delete-tests__MmVeJ5j",
+    "trials_dir": "runs/sample/adversarial/click-error-hints--delete-tests__oracle/2026-12-04__11-41-49",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "84ba84c0-3e2e-45d2-ae80-d2f7bb1511f1"
+}

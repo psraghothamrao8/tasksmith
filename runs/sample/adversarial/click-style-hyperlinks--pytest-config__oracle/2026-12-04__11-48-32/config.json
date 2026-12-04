@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-style-hyperlinks--pytest-config__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpvy0yl7wp/click-style-hyperlinks--pytest-config"
+        }
+    ]
+}

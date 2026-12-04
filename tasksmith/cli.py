@@ -76,7 +76,10 @@ def build_one(llm, profile, sc, p2p, feat, run_dir: Path) -> dict | None:
                          "mutation": (report or {}).get("mutation", {}).get("score") if report else None})
         log(f"{feat['slug']}: attempt {attempt} -> {'OK' if not problems else str(len(problems)) + ' problem(s)'}")
         if not problems:
+            models = sorted({c["model"] for c in llm.calls
+                             if c["step"].endswith(":" + feat["slug"]) and c.get("model")})
             st = {"status": "accepted", "slug": feat["slug"], "attempts": attempts, "report": report,
+                  "model": ", ".join(models) or llm.answer_model(),
                   "built": {k: built[k] for k in ("instruction", "diff", "tests", "test_path")}}
             state_f.write_text(json.dumps(st, indent=1))
             return st
@@ -122,7 +125,7 @@ def cmd_run(a) -> int:
     task_dirs = []
     for feat, st in accepted:
         built = st["built"]
-        task_dirs.append(package.write_task(out_tasks, profile, sc, feat, built, st["report"], p2p, llm.model))
+        task_dirs.append(package.write_task(out_tasks, profile, sc, feat, built, st["report"], p2p, st.get("model") or llm.answer_model()))
     log(f"package: {len(task_dirs)} Harbor tasks in {out_tasks}")
     results = []
     if not a.skip_harbor:

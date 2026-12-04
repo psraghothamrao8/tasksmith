@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmplmc6uflf/click-group-command-aliases--delete-tests"
+    },
+    "trial_name": "click-group-command-aliases--del__cCJafyw",
+    "trials_dir": "runs/sample/adversarial/click-group-command-aliases--delete-tests__oracle/2026-12-04__11-43-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "29e48881-f166-4b0a-ad67-edc1fe5d0f0f"
+}

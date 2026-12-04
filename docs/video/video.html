@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1622; font-family: "DejaVu Sans", Arial, sans-serif; color: #e8eef5; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.cap { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; }
+.cap span { display: inline-block; background: rgba(4,10,18,.86); color: #fff; font-size: 40px; line-height: 1.35; padding: 14px 30px; border-radius: 10px; max-width: 1560px; }
+.big { font-size: 74px; font-weight: 700; line-height: 1.2; }
+.mid { font-size: 44px; line-height: 1.4; }
+.accent { color: #ffa246; }
+.blue { color: #7cc0ff; }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 160px; }
+.term { position: absolute; left: 120px; right: 120px; top: 90px; bottom: 230px; background: #050b12; border: 1px solid #22344a; border-radius: 14px; padding: 26px 34px; font-family: "DejaVu Sans Mono", monospace; font-size: 25px; line-height: 1.5; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.term .bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; background: #0f1c2b; border-bottom: 1px solid #22344a; border-radius: 14px 14px 0 0; }
+.term .bar i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin: 15px 0 0 16px; background: #3a4b5f; }
+.term .lines { position: absolute; left: 34px; right: 34px; top: 62px; bottom: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.term .lines > div { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.ok { color: #7be39a; } .warn { color: #ffcf6e; } .dim { color: #7f93a8; } .cmd { color: #fff; } .prompt { color: #7cc0ff; }
+.card { background: #102233; border: 1px solid #2a4560; border-radius: 16px; padding: 34px 36px; width: 500px; }
+.card h3 { font-size: 36px; color: #ffa246; margin-bottom: 14px; } .card p { font-size: 29px; line-height: 1.45; color: #d6e1ec; }
+.cards { position: absolute; top: 250px; left: 0; right: 0; display: flex; justify-content: center; gap: 46px; }
+.pane { position: absolute; top: 90px; bottom: 230px; background: #050b12; border: 1px solid #22344a; border-radius: 14px; padding: 24px 30px; font-family: "DejaVu Sans Mono", monospace; font-size: 22px; line-height: 1.5; white-space: pre; overflow: hidden; }
+.pane .h { font-family: "DejaVu Sans", Arial; font-size: 24px; color: #7cc0ff; position: absolute; top: 18px; left: 30px; }
+.pane .in { position: absolute; top: 64px; left: 30px; right: 20px; bottom: 16px; overflow: hidden; }
+table { border-collapse: collapse; font-size: 31px; }
+th, td { padding: 13px 22px; border-bottom: 1px solid #22344a; text-align: right; } th { color: #7cc0ff; font-weight: 600; } td:first-child, th:first-child { text-align: left; }
+.row { opacity: 0; }
+.flow { position: absolute; top: 160px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 28px; }
+.node { background: #102233; border: 2px solid #2a4560; border-radius: 14px; padding: 22px 26px; font-size: 28px; text-align: center; width: 330px; line-height: 1.35; }
+.node b { display: block; color: #ffa246; font-size: 30px; margin-bottom: 6px; }
+.arrow { font-size: 48px; color: #7cc0ff; }
+.stat { text-align: center; } .stat .n { font-size: 92px; font-weight: 700; color: #ffa246; } .stat .l { font-size: 30px; color: #c9d6e3; }
+.stats { display: flex; gap: 110px; margin-top: 50px; }
+</style></head><body>
+
+<!-- S1 hook -->
+<div class="scene" id="s1"><div class="center">
+<div class="big" id="s1a">An AI coding agent is only<br>as well measured as its tasks.</div>
+<div class="mid" id="s1b" style="margin-top:50px">Most coding tasks can be <span class="accent">faked</span>.</div>
+</div></div>
+
+<!-- S2 title -->
+<div class="scene" id="s2"><div class="center">
+<div style="font-size:150px;font-weight:700;letter-spacing:1px">Tasksmith</div>
+<div class="mid" style="margin-top:24px;max-width:1400px">A factory that turns a real repository into verified,<br>tamper-proof feature tasks for AI coding agents.</div>
+<div style="margin-top:60px;font-size:30px;color:#9fb3c8">Innodata AI Hackathon &middot; Track 1, Coding Task Factory &middot; pallets/click 8.5.1 &middot; Harbor 0.25</div>
+</div></div>
+
+<!-- S3 problem -->
+<div class="scene" id="s3">
+<div style="position:absolute;top:120px;left:0;right:0;text-align:center" class="big">Why benchmarks break</div>
+<div class="cards">
+<div class="card" id="c1"><h3>Slow</h3><p>Hand-writing one good task with fair tests takes hours.</p></div>
+<div class="card" id="c2"><h3>Leaky</h3><p>Tasks copied from public commits are already in training data.</p></div>
+<div class="card" id="c3"><h3>Gameable</h3><p>Weak tests let a do-nothing agent, or a cheating one, score.</p></div>
+</div>
+<div class="cap"><span id="cap3"></span></div>
+</div>
+
+<!-- S4 terminal run -->
+<div class="scene" id="s4">
+<div class="term"><div class="bar"><i></i><i></i><i></i></div><div class="lines" id="t4"></div></div>
+<div class="cap"><span id="cap4"></span></div>
+</div>
+
+<!-- S5 task up close -->
+<div class="scene" id="s5">
+<div class="pane" id="p5a" style="left:80px;width:860px"><div class="h">instruction.md (the only file the agent sees)</div><div class="in"><div id="p5atext"></div></div></div>
+<div class="pane" id="p5b" style="left:980px;right:80px"><div class="h">hidden test (copied in only at grading time)</div><div class="in"><div id="p5btext"></div></div></div>
+<div class="cap"><span id="cap5"></span></div>
+</div>
+
+<!-- S6 gates -->
+<div class="scene" id="s6">
+<div style="position:absolute;top:80px;left:0;right:0;text-align:center;font-size:52px;font-weight:700">Every task proven before it ships</div>
+<div style="position:absolute;top:190px;left:0;right:0;display:flex;justify-content:center">
+<table id="tab6">
+<tr><th>task</th><th>hidden tests</th><th>regression tests</th><th>mutation score</th><th>nop</th><th>oracle</th></tr>
+<tr class="row"><td>byte-size-type</td><td>38</td><td>2,434</td><td>1.00</td><td>0.0</td><td class="ok">1.0</td></tr>
+<tr class="row"><td>style-hyperlinks</td><td>16</td><td>2,434</td><td>1.00</td><td>0.0</td><td class="ok">1.0</td></tr>
+<tr class="row"><td>group-command-aliases</td><td>13</td><td>2,434</td><td>1.00</td><td>0.0</td><td class="ok">1.0</td></tr>
+<tr class="row"><td>option-conflicts</td><td>13</td><td>2,434</td><td>0.90</td><td>0.0</td><td class="ok">1.0</td></tr>
+<tr class="row"><td>error-hints</td><td>12</td><td>2,434</td><td>0.89</td><td>0.0</td><td class="ok">1.0</td></tr>
+</table></div>
+<div class="cap"><span id="cap6"></span></div>
+</div>
+
+<!-- S7 cheats -->
+<div class="scene" id="s7">
+<div class="flow" id="flow7" style="top:110px">
+<div class="node"><b>Agent container</b>agent works on /app</div><div class="arrow">&rarr;</div>
+<div class="node"><b>git patch</b>the only thing<br>that leaves</div><div class="arrow">&rarr;</div>
+<div class="node"><b>Fresh container</b>tests/, conftest.py,<br>pytest.ini dropped</div><div class="arrow">&rarr;</div>
+<div class="node"><b>Grader</b>full suite + hidden tests</div>
+</div>
+<div class="term" style="top:400px"><div class="bar"><i></i><i></i><i></i></div><div class="lines" id="t7"></div></div>
+<div class="cap"><span id="cap7"></span></div>
+</div>
+
+<!-- S8 close -->
+<div class="scene" id="s8"><div class="center">
+<div style="font-size:110px;font-weight:700">Tasksmith</div>
+<div class="stats">
+<div class="stat"><div class="n">5/5</div><div class="l">Harbor nop 0.0, oracle 1.0</div></div>
+<div class="stat"><div class="n">92</div><div class="l">hidden tests</div></div>
+<div class="stat"><div class="n">15/15</div><div class="l">cheats scored 0.0</div></div>
+</div>
+<div style="margin-top:70px;font-size:40px" class="blue">github.com/psraghothamrao8/tasksmith</div>
+<div style="margin-top:30px;font-size:26px;color:#9fb3c8;max-width:1500px;line-height:1.5">Tasks written by Claude Opus 5.5 through Claude Code, every answer cached and replayable without a key. Live backends: Anthropic and Gemini. Harbor 0.25, Docker, pytest.</div>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.DATA || {};
+const S = [ ["s1",0,9], ["s2",9,18], ["s3",18,34], ["s4",34,80], ["s5",80,104], ["s6",104,122], ["s7",122,146], ["s8",146,158] ];
+const TOTAL = 158;
+const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+const ease = x => x<0?0:x>1?1:(1-Math.cos(Math.PI*x))/2;
+function caps(id, list, t) { let s=""; for (const [a,txt] of list) if (t>=a) s=txt; const el=document.getElementById(id); el.textContent=s; el.parentElement.style.opacity = s?1:0; }
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function termLines(id, lines, t, perLine) {
+  // lines: [time, cls, text]; text typed if cls=='cmd'
+  let html=[];
+  for (const [at, cls, text] of lines) {
+    if (t < at) break;
+    if (cls==='cmd') { const n = Math.floor((t-at)*28); html.push('<div><span class="prompt">$ </span><span class="cmd">'+esc(text.slice(0,n))+'</span></div>'); }
+    else html.push('<div class="'+cls+'">'+esc(text)+'</div>');
+  }
+  document.getElementById(id).innerHTML = html.slice(-17).join("");
+}
+function render(t) {
+  for (const [id,a,b] of S) {
+    const el=document.getElementById(id);
+    let o = 0; if (t>=a && t<b) o = Math.min(ease((t-a)/0.6), ease((b-t)/0.6));
+    el.style.opacity=o; el.style.display = o>0 ? "block":"none";
+  }
+  // s1
+  document.getElementById("s1a").style.opacity = ease((t-0.4)/0.8);
+  document.getElementById("s1b").style.opacity = ease((t-3.6)/0.8);
+  // s3
+  [["c1",19.5],["c2",22.5],["c3",25.5]].forEach(([id,a])=>{const e=document.getElementById(id); const k=ease((t-a)/0.7); e.style.opacity=k; e.style.transform=`translateY(${(1-k)*30}px)`;});
+  caps("cap3", [[19.5,"Hand-made tasks are slow to write."],[22.5,"Tasks from public commits leak into training data."],[25.5,"And if the tests are weak, a cheating agent scores anyway."],[29.5,"Tasksmith automates the writing and proves every task."]], t);
+  // s4
+  termLines("t4", DATA.run || [], t-34);
+  caps("cap4", DATA.runcaps || [], t-34);
+  // s5
+  const k5 = clamp((t-81)/20,0,1);
+  document.getElementById("p5atext").innerHTML = esc(DATA.instruction||"");
+  document.getElementById("p5btext").innerHTML = esc(DATA.test||"");
+  document.getElementById("p5atext").style.transform = `translateY(${-k5*(DATA.instrScroll||0)}px)`;
+  document.getElementById("p5btext").style.transform = `translateY(${-k5*(DATA.testScroll||0)}px)`;
+  caps("cap5", [[80.5,"One of the five tasks: options that cannot be used together."],[88,"The agent gets a precise spec, with exact error messages."],[95,"The 13 hidden tests check each rule, and all fail on the base commit."]], t);
+  // s6
+  document.querySelectorAll("#tab6 .row").forEach((r,i)=>{r.style.opacity=ease((t-105-i*0.9)/0.5);});
+  caps("cap6", [[104.5,"Hidden tests fail before, pass three runs in a row after."],[110,"All 2,434 existing tests still pass, or the reward is zero."],[115.5,"Mutation testing proves the tests catch broken solutions."]], t);
+  // s7
+  document.getElementById("flow7").style.opacity = ease((t-122.5)/0.8);
+  termLines("t7", DATA.cheat || [], t-122);
+  caps("cap7", [[122.5,"Grading runs in a fresh container. Only a git patch gets through."],[131,"We attacked every task with three cheating agents."],[139.5,"Fifteen attempts. Every one scored zero."]], t);
+}
+window.render = render; window.TOTAL = TOTAL;
+render(0);
+</script></body></html>

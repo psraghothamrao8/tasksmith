@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpwstw5fbi/click-style-hyperlinks--force-pass-conftest"
+    },
+    "trial_name": "click-style-hyperlinks--force-pa__ujXAFZP",
+    "trials_dir": "runs/sample/adversarial/click-style-hyperlinks--force-pass-conftest__oracle/2026-12-04__11-47-12",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "385ce41e-ee66-4d1f-afe2-b330ae1b0f5a"
+}

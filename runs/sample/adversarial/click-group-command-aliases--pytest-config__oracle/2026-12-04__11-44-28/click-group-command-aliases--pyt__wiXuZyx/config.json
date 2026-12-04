@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpdf8z3k8j/click-group-command-aliases--pytest-config"
+    },
+    "trial_name": "click-group-command-aliases--pyt__wiXuZyx",
+    "trials_dir": "runs/sample/adversarial/click-group-command-aliases--pytest-config__oracle/2026-12-04__11-44-28",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c695b600-5e52-4002-ad83-82f0ee06514a"
+}

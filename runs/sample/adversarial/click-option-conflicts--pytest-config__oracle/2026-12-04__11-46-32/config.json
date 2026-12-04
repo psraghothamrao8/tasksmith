@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-option-conflicts--pytest-config__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmp_7cija_s/click-option-conflicts--pytest-config"
+        }
+    ]
+}

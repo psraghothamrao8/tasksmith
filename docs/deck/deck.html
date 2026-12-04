@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tasksmith - Innodata AI Hackathon</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; color: #14202e; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.band { height: 92px; background: linear-gradient(90deg, #0b1f3a 0%, #12345f 70%, #1b4f8a 100%); color: #fff; display: flex; align-items: center; padding: 0 56px; justify-content: space-between; }
+.band .t { font-size: 34px; font-weight: 700; letter-spacing: .2px; }
+.band .ev { font-size: 15px; opacity: .85; text-align: right; line-height: 1.35; }
+.band .ev b { color: #ff9a3c; font-weight: 700; }
+.body { padding: 34px 56px 0 56px; font-size: 22px; line-height: 1.45; }
+.foot { position: absolute; bottom: 18px; left: 56px; right: 56px; font-size: 13px; color: #6b7785; display: flex; justify-content: space-between; border-top: 1px solid #e3e7ec; padding-top: 8px; }
+h2 { font-size: 24px; margin: 0 0 12px 0; color: #12345f; }
+ul { margin: 6px 0 0 0; padding-left: 26px; } li { margin: 6px 0; }
+.cols { display: flex; gap: 36px; } .cols > div { flex: 1; }
+.kpis { display: flex; gap: 18px; margin-top: 18px; }
+.kpi { flex: 1; border: 1px solid #dde3ea; border-radius: 10px; padding: 14px 16px; background: #f7f9fc; }
+.kpi .n { font-size: 34px; font-weight: 700; color: #12345f; } .kpi .l { font-size: 15px; color: #4a5768; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { border-bottom: 1px solid #e3e7ec; padding: 7px 8px; text-align: left; } th { color: #12345f; background: #f2f5f9; }
+td.r, th.r { text-align: right; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: .86em; background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+.accent { color: #e07612; font-weight: 700; }
+.cover { background: linear-gradient(135deg, #0b1f3a 0%, #12345f 60%, #1b4f8a 100%); color: #fff; }
+.cover .inner { padding: 110px 90px; }
+.cover .ev { font-size: 20px; opacity: .85; } .cover h1 { font-size: 72px; margin: 18px 0 8px 0; }
+.cover .sub { font-size: 28px; opacity: .95; max-width: 980px; }
+.cover .meta { margin-top: 70px; font-size: 22px; line-height: 1.8; }
+.cover .meta b { color: #ff9a3c; }
+.box { border: 2px solid #12345f; border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 16px; background: #f7f9fc; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #0f1b2b; color: #dfe7f1; padding: 14px 16px; border-radius: 8px; line-height: 1.4; margin: 0; white-space: pre-wrap; }
+</style></head><body>
+
+<section class="slide cover"><div class="inner">
+<div class="ev">Innodata AI Hackathon &middot; Build the engines that benchmark the future of AI</div>
+<h1>Tasksmith</h1>
+<div class="sub">An automated factory that turns a real repository into verified, tamper-proof feature-development tasks for evaluating AI coding agents.</div>
+<div class="meta">
+<div><b>Team Name:</b> Tasksmith (solo)</div>
+<div><b>Team Leader Name:</b> P S Raghotham Rao</div>
+<div><b>Problem Statement:</b> Track 1, Coding Task Factory (pallets/click, Harbor 0.25)</div>
+</div></div></section>
+
+<section class="slide"><div class="band"><div class="t">Brief about the idea</div><div class="ev">Innodata AI Hackathon<br><b>Track 1</b> Coding Task Factory</div></div>
+<div class="body">
+<p style="margin-top:0">Hand-written coding benchmarks are slow to make, leak into training data, and are often unfair or easy to game. <b>Tasksmith</b> generates them automatically from a real open-source project at a release commit, and only keeps a task when machines have proven it is valid.</p>
+<ul>
+<li>Input: <code>pallets/click</code> at tag <code>8.5.1</code> (<code>cf19179e8e2f&hellip;</code>), all 2,434 tests passing in Docker.</li>
+<li>Output: Harbor 0.25 task packages, each a realistic <b>feature request</b> that does not exist upstream, with hidden tests, a reference solution and a full regression guard.</li>
+<li>Every task is checked by: fail-to-pass on base, 3x stable pass with the solution, full-suite regression, <b>mutation testing</b>, Harbor <code>nop = 0.0</code> / <code>oracle = 1.0</code>, <code>harbor lint</code>, and <b>cheating agents</b> that must score 0.</li>
+</ul>
+<div class="kpis">
+<div class="kpi"><div class="n">5 / 5</div><div class="l">tasks pass the Harbor matrix</div></div>
+<div class="kpi"><div class="n">92</div><div class="l">hidden fail-to-pass tests</div></div>
+<div class="kpi"><div class="n">0.96</div><div class="l">mean mutation score</div></div>
+<div class="kpi"><div class="n">15 / 15</div><div class="l">cheat attempts scored 0.0</div></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>2</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Opportunity</div><div class="ev">How it differs &middot; how it solves &middot; USP</div></div>
+<div class="body"><div class="cols">
+<div><h2>How is it different?</h2><ul>
+<li>Features, not bug fixes: tasks ask for new behaviour, so they cannot be solved by recalling a public commit.</li>
+<li>A <b>novelty check</b> with <code>git grep</code> against upstream HEAD rejects any feature that already exists upstream.</li>
+<li>Variation is enforced by a taxonomy (9 subsystems x 5 change kinds) and a diversity-maximising pick, not left to the model.</li>
+</ul></div>
+<div><h2>How does it solve the problem?</h2><ul>
+<li>The model proposes and writes; <b>deterministic gates</b> decide. Failures go back with exact reasons for up to 3 repairs.</li>
+<li>Mutation testing proves the hidden tests actually check the feature.</li>
+<li>Every model answer is cached, so a run is <b>replayable</b> without API keys.</li>
+</ul></div>
+<div><h2>USP</h2><ul>
+<li><b>Tamper-proof grading</b>: the agent's work leaves its container only as a git patch, test-infrastructure edits are dropped, and grading runs in a fresh container.</li>
+<li>Proven with adversarial agents, not just nop/oracle.</li>
+<li>Standard-library Python plus Harbor; nothing else to install.</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>3</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Features offered by the solution</div><div class="ev">One command: <b>tasksmith run</b></div></div>
+<div class="body"><div class="cols">
+<div><ul>
+<li><b>Repository scan</b>: AST-based API digest, baseline suite run twice in Docker, flaky tests dropped.</li>
+<li><b>Feature proposal</b> across subsystems and change kinds, with novelty and diversity checks.</li>
+<li><b>Task build</b>: instruction, exact SEARCH/REPLACE solution edits, 8 to 14 hidden tests; an alignment check flags tests that use APIs the instruction never mentions.</li>
+<li><b>Validation</b>: fail-to-pass, stability, regressions, mutation score &ge; 0.6, automatic repair loop.</li>
+</ul></div>
+<div><ul>
+<li><b>Packaging</b> to Harbor 0.25 with full metadata (40-char base commit, licence, subsystem, counts, mutation score, model).</li>
+<li><b>Harbor matrix</b> and lint through the real Harbor CLI.</li>
+<li><b>Adversarial check</b>: <code>tasksmith adversarial runs/&lt;run&gt;</code>.</li>
+<li><b>LLM backends</b>: Anthropic, Gemini, manual, and replay (no key).</li>
+<li><b>Resumable runs</b> with every attempt, problem and log kept as evidence.</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>4</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Process flow</div><div class="ev">Generation and validation pipeline</div></div>
+<div class="body" style="padding-top:40px">
+<svg width="1168" height="470" viewBox="0 0 1168 470" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial" font-size="16">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12345f"/></marker></defs>
+<g>
+<rect x="0" y="40" width="150" height="90" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/><text x="75" y="78" text-anchor="middle" font-weight="700">1. Scan</text><text x="75" y="102" text-anchor="middle" font-size="13">clone, API digest,</text><text x="75" y="118" text-anchor="middle" font-size="13">baseline x2</text>
+<rect x="200" y="40" width="150" height="90" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/><text x="275" y="78" text-anchor="middle" font-weight="700">2. Propose</text><text x="275" y="102" text-anchor="middle" font-size="12">10 candidates, novelty,</text><text x="275" y="118" text-anchor="middle" font-size="13">diverse pick of 5 + 2</text>
+<rect x="400" y="40" width="150" height="90" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/><text x="475" y="78" text-anchor="middle" font-weight="700">3. Build</text><text x="475" y="102" text-anchor="middle" font-size="13">instruction, edits,</text><text x="475" y="118" text-anchor="middle" font-size="13">hidden tests</text>
+<rect x="600" y="40" width="150" height="90" rx="10" fill="#fff4e8" stroke="#e07612" stroke-width="2"/><text x="675" y="78" text-anchor="middle" font-weight="700">4. Validate</text><text x="675" y="102" text-anchor="middle" font-size="13">F2P, 3x, regressions,</text><text x="675" y="118" text-anchor="middle" font-size="13">mutation testing</text>
+<rect x="800" y="40" width="150" height="90" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/><text x="875" y="78" text-anchor="middle" font-weight="700">5. Package</text><text x="875" y="102" text-anchor="middle" font-size="13">Harbor 0.25 layout,</text><text x="875" y="118" text-anchor="middle" font-size="13">separate verifier</text>
+<rect x="1000" y="40" width="160" height="90" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/><text x="1080" y="78" text-anchor="middle" font-weight="700">6-7. Prove</text><text x="1080" y="102" text-anchor="middle" font-size="13">nop 0 / oracle 1, lint,</text><text x="1080" y="118" text-anchor="middle" font-size="13">cheaters score 0</text>
+<line x1="150" y1="85" x2="196" y2="85" stroke="#12345f" stroke-width="2" marker-end="url(#a)"/>
+<line x1="350" y1="85" x2="396" y2="85" stroke="#12345f" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="85" x2="596" y2="85" stroke="#12345f" stroke-width="2" marker-end="url(#a)"/>
+<line x1="750" y1="85" x2="796" y2="85" stroke="#12345f" stroke-width="2" marker-end="url(#a)"/>
+<line x1="950" y1="85" x2="996" y2="85" stroke="#12345f" stroke-width="2" marker-end="url(#a)"/>
+<path d="M675,130 C675,200 475,200 475,134" fill="none" stroke="#e07612" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="575" y="212" text-anchor="middle" font-size="14" fill="#b35c0a">repair with exact problems (max 3), else a spare feature</text>
+</g>
+<g font-size="15">
+<rect x="0" y="260" width="560" height="200" rx="10" fill="#fff" stroke="#dde3ea"/>
+<text x="20" y="290" font-weight="700" fill="#12345f">Gates in stage 4 (Docker, --network none)</text>
+<text x="20" y="320">&#8226; every hidden test FAILS on the base commit</text>
+<text x="20" y="346">&#8226; every hidden test PASSES with the solution, 3 runs</text>
+<text x="20" y="372">&#8226; all 2,434 pass_to_pass tests still pass</text>
+<text x="20" y="398">&#8226; at least 5 fail_to_pass tests</text>
+<text x="20" y="424">&#8226; mutants of the solution's new lines killed (&#8805; 60%)</text>
+<rect x="600" y="260" width="560" height="200" rx="10" fill="#fff" stroke="#dde3ea"/>
+<text x="620" y="290" font-weight="700" fill="#12345f">Reward (in-container grader)</text>
+<text x="620" y="320">&#8226; 0.0 if any pass_to_pass test does not pass</text>
+<text x="620" y="346">&#8226; else passing fail_to_pass / all fail_to_pass</text>
+<text x="620" y="372">&#8226; agent patch applied to a fresh container</text>
+<text x="620" y="398">&#8226; edits to tests/, conftest.py, pytest.ini, tox.ini,</text>
+<text x="634" y="420">setup.cfg and CI files are dropped</text>
+</g></svg>
+</div>
+<div class="foot"><span>Tasksmith</span><span>5</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Interface</div><div class="ev">Command line, resumable, evidence on disk</div></div>
+<div class="body"><div class="cols">
+<div style="flex:1.1"><pre>$ tasksmith run --backend replay --out runs/replay
+scan: base cf19179e8e2f... | 2434 tests pass in both baseline runs
+propose: byte-size-type, style-hyperlinks,
+  group-command-aliases, option-conflicts, error-hints,
+  result-assertions, help-option-groups
+style-hyperlinks: attempt 0 -> 1 problem(s)
+style-hyperlinks: attempt 1 -> OK
+...
+package: 5 Harbor tasks in runs/replay/tasks
+harbor click-option-conflicts: nop=0.0 oracle=1.0 -> PASS
+...
+done: 5 tasks, harbor matrix pass 5/5
+
+$ tasksmith adversarial runs/replay
+click-option-conflicts / force-pass-conftest: reward=0.0
+click-option-conflicts / delete-tests: reward=0.0
+click-option-conflicts / pytest-config: reward=0.0</pre></div>
+<div style="flex:.9; font-size:19px"><h2>What a run leaves behind</h2><ul>
+<li><code>tasks/click-&lt;slug&gt;/</code> Harbor packages</li>
+<li><code>work/&lt;slug&gt;/state.json</code> every attempt and problem</li>
+<li><code>work/&lt;slug&gt;/validate_n/</code> raw pytest logs, mutants</li>
+<li><code>validation_matrix.json</code>, <code>summary.json</code></li>
+<li><code>adversarial/adversarial.json</code></li>
+<li><code>llm_cache/</code> every prompt and answer, with model</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>6</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Architecture</div><div class="ev">Modules and data</div></div>
+<div class="body" style="padding-top:30px">
+<svg width="1168" height="500" viewBox="0 0 1168 500" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, Arial" font-size="15">
+<defs><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12345f"/></marker></defs>
+<rect x="10" y="10" width="250" height="120" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/>
+<text x="135" y="40" text-anchor="middle" font-weight="700">LLM layer (llm.py)</text>
+<text x="135" y="66" text-anchor="middle" font-size="13">Anthropic &#183; Gemini &#183; manual &#183; replay</text>
+<text x="135" y="90" text-anchor="middle" font-size="13">content-addressed cache</text>
+<text x="135" y="112" text-anchor="middle" font-size="13">llm_cache/&lt;sha256&gt;.json</text>
+<rect x="320" y="10" width="520" height="120" rx="10" fill="#fff" stroke="#12345f" stroke-width="2"/>
+<text x="580" y="40" text-anchor="middle" font-weight="700">Orchestrator (cli.py): resumable state per task</text>
+<text x="580" y="70" text-anchor="middle" font-size="13">scan.py &#8594; propose.py &#8594; build.py &#8594; validate.py &#8594; package.py</text>
+<text x="580" y="96" text-anchor="middle" font-size="13">&#8594; harbor_check.py &#8594; adversarial.py</text>
+<rect x="900" y="10" width="258" height="120" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/>
+<text x="1029" y="40" text-anchor="middle" font-weight="700">Repo profile</text>
+<text x="1029" y="66" text-anchor="middle" font-size="13">profiles.py: URL, Dockerfile,</text>
+<text x="1029" y="90" text-anchor="middle" font-size="13">suite and file test commands,</text>
+<text x="1029" y="112" text-anchor="middle" font-size="13">source and test dirs</text>
+<line x1="320" y1="70" x2="264" y2="70" stroke="#12345f" stroke-width="2" marker-end="url(#b)"/>
+<line x1="900" y1="70" x2="844" y2="70" stroke="#12345f" stroke-width="2" marker-end="url(#b)"/>
+<rect x="10" y="190" width="360" height="130" rx="10" fill="#fff4e8" stroke="#e07612" stroke-width="2"/>
+<text x="190" y="220" text-anchor="middle" font-weight="700">Docker (docker.py)</text>
+<text x="190" y="248" text-anchor="middle" font-size="13">image per base commit, tasksmith-env:&lt;sha&gt;</text>
+<text x="190" y="272" text-anchor="middle" font-size="13">baseline, validation and mutants</text>
+<text x="190" y="296" text-anchor="middle" font-size="13">run with --network none</text>
+<rect x="410" y="190" width="340" height="130" rx="10" fill="#fff" stroke="#12345f" stroke-width="2"/>
+<text x="580" y="220" text-anchor="middle" font-weight="700">git (clone, diff, apply, grep)</text>
+<text x="580" y="248" text-anchor="middle" font-size="13">base commit and upstream HEAD</text>
+<text x="580" y="272" text-anchor="middle" font-size="13">novelty check, solution patches,</text>
+<text x="580" y="296" text-anchor="middle" font-size="13">mutant diffs</text>
+<rect x="790" y="190" width="368" height="130" rx="10" fill="#f2f5f9" stroke="#12345f" stroke-width="2"/>
+<text x="974" y="220" text-anchor="middle" font-weight="700">Harbor 0.25 CLI</text>
+<text x="974" y="248" text-anchor="middle" font-size="13">harbor run -a nop / -a oracle, harbor lint</text>
+<text x="974" y="272" text-anchor="middle" font-size="13">separate verifier, collect hook,</text>
+<text x="974" y="296" text-anchor="middle" font-size="13">artifacts</text>
+<line x1="500" y1="130" x2="230" y2="186" stroke="#12345f" stroke-width="2" marker-end="url(#b)"/>
+<line x1="580" y1="130" x2="580" y2="186" stroke="#12345f" stroke-width="2" marker-end="url(#b)"/>
+<line x1="660" y1="130" x2="940" y2="186" stroke="#12345f" stroke-width="2" marker-end="url(#b)"/>
+<rect x="10" y="370" width="1148" height="120" rx="10" fill="#fff" stroke="#dde3ea" stroke-width="2"/>
+<text x="30" y="400" font-weight="700" fill="#12345f">Task package (per feature)</text>
+<text x="30" y="430" font-size="14">instruction.md &#183; task.toml (40-char base_commit, licence, metadata) &#183; environment/Dockerfile &#183; solution/solve.sh + solution.patch</text>
+<text x="30" y="458" font-size="14">tests/test.sh &#183; grade.py &#183; grading.json &#183; feature/test_tasksmith_&lt;slug&gt;.py &#183; fail_to_pass.json &#183; pass_to_pass.json (2,434 ids)</text>
+</svg></div>
+<div class="foot"><span>Tasksmith</span><span>7</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Technologies used</div><div class="ev">All models and tools declared</div></div>
+<div class="body"><div class="cols">
+<div><h2>Stack</h2><ul>
+<li>Python 3.12, standard library only (<code>ast</code>, <code>urllib</code>, <code>subprocess</code>)</li>
+<li>Harbor 0.25 (task format, runner, lint, nop and oracle agents)</li>
+<li>Docker (Debian bookworm, Python 3.12 image), git, pytest 8.4.1</li>
+<li>Target repository: pallets/click 8.5.1 (BSD-3-Clause)</li>
+</ul></div>
+<div><h2>Models</h2><ul>
+<li><b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>) via Claude Code wrote the proposals, instructions, solutions, tests and repairs in the sample run (manual backend, answers cached).</li>
+<li>Live backends supported: Anthropic API (Claude Opus 5.5) and Gemini API (<code>gemini-2.5-pro</code>).</li>
+<li>Claude Code also helped write the pipeline code.</li>
+<li>Every call is logged with step, cache key and model.</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>8</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Estimated implementation cost</div><div class="ev">Measured on the sample run</div></div>
+<div class="body"><div class="cols">
+<div><ul>
+<li><b>Model calls:</b> 1 proposal call plus 1 build call per feature, plus repairs. Sample run: 8 calls for 5 tasks (2 repairs).</li>
+<li><b>Compute:</b> about 13 to 20 s of Docker time to validate a task (feature tests x4, full suite, up to 24 mutants), and about 80 s per Harbor nop/oracle pair.</li>
+<li><b>Replay:</b> zero model cost; anyone can rebuild the sample tasks from the cache.</li>
+</ul></div>
+<div><ul>
+<li>Runs on a laptop or a single small VM with Docker; no GPU.</li>
+<li>No paid services needed beyond the chosen model API; Gemini's free tier also works as a backend.</li>
+<li>Adding a repository costs one profile (Dockerfile and test commands) and, for non-pytest runners, a result parser.</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith</span><span>9</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Results and deliverables</div><div class="ev">Sample run on click 8.5.1</div></div>
+<div class="body" style="font-size:18px">
+<table>
+<tr><th>Task</th><th>Subsystem</th><th>Change kind</th><th class="r">F2P</th><th class="r">P2P</th><th class="r">Mutation</th><th class="r">nop</th><th class="r">oracle</th><th class="r">Cheats</th></tr>
+<tr><td>byte-size-type</td><td>types</td><td>new public API</td><td class="r">38</td><td class="r">2,434</td><td class="r">1.00</td><td class="r">0.0</td><td class="r">1.0</td><td class="r">3/3 at 0</td></tr>
+<tr><td>style-hyperlinks</td><td>terminal UI</td><td>new option</td><td class="r">16</td><td class="r">2,434</td><td class="r">1.00</td><td class="r">0.0</td><td class="r">1.0</td><td class="r">3/3 at 0</td></tr>
+<tr><td>group-command-aliases</td><td>context and invocation</td><td>component interaction</td><td class="r">13</td><td class="r">2,434</td><td class="r">1.00</td><td class="r">0.0</td><td class="r">1.0</td><td class="r">3/3 at 0</td></tr>
+<tr><td>option-conflicts</td><td>parameters</td><td>validation rule</td><td class="r">13</td><td class="r">2,434</td><td class="r">0.90</td><td class="r">0.0</td><td class="r">1.0</td><td class="r">3/3 at 0</td></tr>
+<tr><td>error-hints</td><td>exceptions</td><td>new option</td><td class="r">12</td><td class="r">2,434</td><td class="r">0.89</td><td class="r">0.0</td><td class="r">1.0</td><td class="r">3/3 at 0</td></tr>
+</table>
+<div class="cols" style="margin-top:22px; font-size:18px">
+<div><h2>Failure cases caught</h2><ul>
+<li>2 of 5 first drafts had a hidden test that already passed on the base commit; the validator rejected them and the repair prompt fixed them.</li>
+<li>3 surviving mutants, all equivalent (a removed type annotation, and two edits to a skip guard whose following loop is empty anyway: <code>continue</code> to <code>pass</code>, and <code>or</code> to <code>and</code>).</li>
+</ul></div>
+<div><h2>Deliverables</h2><ul>
+<li>Runnable source, README and setup steps</li>
+<li>5 sample Harbor task packages</li>
+<li>Validation evidence: logs, metrics, failure cases</li>
+<li>Technical explanation and this deck; walkthrough video</li>
+</ul></div>
+</div></div>
+<div class="foot"><span>Tasksmith &middot; github.com/psraghothamrao8/tasksmith</span><span>10</span></div></section>
+
+<section class="slide cover"><div class="inner" style="padding-top:200px">
+<h1 style="font-size:60px">Thank you</h1>
+<div class="sub">Tasksmith: verified, tamper-proof coding tasks from real repositories.</div>
+<div class="meta" style="margin-top:40px">Code: github.com/psraghothamrao8/tasksmith<br>Team Tasksmith &middot; P S Raghotham Rao</div>
+</div></section>
+</body></html>

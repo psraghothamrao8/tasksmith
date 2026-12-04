@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpbvdr_t4r/click-byte-size-type--pytest-config"
+    },
+    "trial_name": "click-byte-size-type--pytest-con__z9VFxon",
+    "trials_dir": "runs/sample/adversarial/click-byte-size-type--pytest-config__oracle/2026-12-04__11-40-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7e1d7631-579c-4357-a30b-67fc331e7022"
+}

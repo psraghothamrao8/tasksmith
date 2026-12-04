@@ -1,0 +1,15 @@
+--- a/src/click/_compat.py
++++ b/src/click/_compat.py
+@@ -16,7 +16,11 @@
+ # intermediate bytes (0x20-0x2F), then a final byte (0x40-0x7E). Broader than the
+ # SGR codes Click emits, so foreign sequences (colon-delimited true-color, mouse
+ # reporting) are stripped too.
+-_ansi_re = re.compile(r"\033\[[0-?]*[ -/]*[@-~]")
++_ansi_re = re.compile(
++    r"\033\[[0-?]*[ -/]*[@-~]"
++    # OSC 8 hyperlinks: ESC ] 8 ; params ; URI, terminated by ST (ESC \) or BEL.
++    r"|\34\]8;[^;\033\007]*;[^\033\007]*(?:\033\\|\007)"
++)
+ 
+ 
+ def _make_text_stream(

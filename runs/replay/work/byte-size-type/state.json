@@ -1,0 +1,262 @@
+{
+ "status": "accepted",
+ "slug": "byte-size-type",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [],
+   "mutation": 1.0
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[1KiB-1024]",
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[1gib-1073741824]",
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[1ki-1024]",
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[2MiB-2097152]",
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[3Ti-3298534883328]",
+   "tests/test_tasksmith_byte_size_type.py::test_binary_units[4 KiB-4096]",
+   "tests/test_tasksmith_byte_size_type.py::test_bounds_are_inclusive",
+   "tests/test_tasksmith_byte_size_type.py::test_command_line_error_exit_code_and_message",
+   "tests/test_tasksmith_byte_size_type.py::test_command_line_success_and_default",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10 MB-10000000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10K-10000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10KB-10000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[10kb-10000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[1TB-1000000000000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[2GB-2000000000]",
+   "tests/test_tasksmith_byte_size_type.py::test_decimal_units[3M-3000000]",
+   "tests/test_tasksmith_byte_size_type.py::test_exported_and_named",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.1B-0]",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[0.5K-500]",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.0001K-1000]",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.5KiB-1536]",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[1.999-1]",
+   "tests/test_tasksmith_byte_size_type.py::test_fractions_round_down_exactly[2.75MiB-2883584]",
+   "tests/test_tasksmith_byte_size_type.py::test_int_passthrough_is_range_checked",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[-1KB]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[-5]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1.5.2MB]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[MB]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[]",
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[ten]",
+   "tests/test_tasksmith_byte_size_type.py::test_metavar_in_help",
+   "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[  42  -42]",
+   "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[0-0]",
+   "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512-512]",
+   "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[512B-512]",
+   "tests/test_tasksmith_byte_size_type.py::test_plain_bytes[7b-7]",
+   "tests/test_tasksmith_byte_size_type.py::test_unknown_unit_message_keeps_typed_unit"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 24,
+   "killed": 24,
+   "score": 1.0,
+   "detail": [
+    {
+     "file": "src/click/__init__.py",
+     "line": 57,
+     "op": "delete-statement",
+     "original": "from .types import ByteSize as ByteSize",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 7,
+     "op": "delete-statement",
+     "original": "import re",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 903,
+     "op": "delete-statement",
+     "original": "name = \"size\"",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 905,
+     "op": "delete-statement",
+     "original": "_pattern = re.compile(r\"(\\d+)(?:\\.(\\d+))?\\s*([A-Za-z]*)\")",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 907,
+     "op": "const 1->2",
+     "original": "\"\": 1,",
+     "mutated": "\"\": 2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 908,
+     "op": "const 1->2",
+     "original": "\"b\": 1,",
+     "mutated": "\"b\": 2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 909,
+     "op": "const 1000->1001",
+     "original": "\"k\": 1000,",
+     "mutated": "\"k\": 1001,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 910,
+     "op": "const 1000->1001",
+     "original": "\"kb\": 1000,",
+     "mutated": "\"kb\": 1001,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 911,
+     "op": "const 1000->1001",
+     "original": "\"m\": 1000**2,",
+     "mutated": "\"m\": 1001**2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 912,
+     "op": "const 1000->1001",
+     "original": "\"mb\": 1000**2,",
+     "mutated": "\"mb\": 1001**2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 913,
+     "op": "const 1000->1001",
+     "original": "\"g\": 1000**3,",
+     "mutated": "\"g\": 1001**3,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 914,
+     "op": "const 1000->1001",
+     "original": "\"gb\": 1000**3,",
+     "mutated": "\"gb\": 1001**3,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 915,
+     "op": "const 1000->1001",
+     "original": "\"t\": 1000**4,",
+     "mutated": "\"t\": 1001**4,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 916,
+     "op": "const 1000->1001",
+     "original": "\"tb\": 1000**4,",
+     "mutated": "\"tb\": 1001**4,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 917,
+     "op": "const 1024->1025",
+     "original": "\"ki\": 1024,",
+     "mutated": "\"ki\": 1025,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 918,
+     "op": "const 1024->1025",
+     "original": "\"kib\": 1024,",
+     "mutated": "\"kib\": 1025,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 919,
+     "op": "const 1024->1025",
+     "original": "\"mi\": 1024**2,",
+     "mutated": "\"mi\": 1025**2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 920,
+     "op": "const 1024->1025",
+     "original": "\"mib\": 1024**2,",
+     "mutated": "\"mib\": 1025**2,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 921,
+     "op": "const 1024->1025",
+     "original": "\"gi\": 1024**3,",
+     "mutated": "\"gi\": 1025**3,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 922,
+     "op": "const 1024->1025",
+     "original": "\"gib\": 1024**3,",
+     "mutated": "\"gib\": 1025**3,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 923,
+     "op": "const 1024->1025",
+     "original": "\"ti\": 1024**4,",
+     "mutated": "\"ti\": 1025**4,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 924,
+     "op": "const 1024->1025",
+     "original": "\"tib\": 1024**4,",
+     "mutated": "\"tib\": 1025**4,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 928,
+     "op": "delete-statement",
+     "original": "self.min = min",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 929,
+     "op": "delete-statement",
+     "original": "self.max = max",
+     "mutated": "pass",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "claude-opus-5-5 (via Claude Code)",
+ "built": {
+  "instruction": "# Add a `ByteSize` parameter type for human-readable sizes\n\nMany command line tools accept sizes such as `--max-upload 10MB` or `--cache 1.5GiB`, and every\nproject ends up writing its own parser. Add a new parameter type, `click.ByteSize`, that converts a\nhuman-readable size into an integer number of bytes.\n\n## API\n\n```python\nclick.ByteSize(min: int | None = None, max: int | None = None)\n```\n\n* Exported from the top-level package as `click.ByteSize` (it lives in `click.types`).\n* `name` is `\"size\"`, and the type's metavar in help output is `SIZE` (for example\n  `--limit SIZE`).\n* `repr(click.ByteSize())` is `\"ByteSize\"`.\n\n## Conversion rules\n\nThe value is a number optionally followed by a unit. Whitespace around the value and between the\nnumber and the unit is ignored.\n\n* No unit, or the unit `B`, means bytes: `\"512\"` -> `512`, `\"512B\"` -> `512`.\n* Decimal units are powers of 1000: `K`/`KB` (1000), `M`/`MB` (1000**2), `G`/`GB` (1000**3),\n  `T`/`TB` (1000**4).\n* Binary units are powers of 1024: `Ki`/`KiB` (1024), `Mi`/`MiB` (1024**2), `Gi`/`GiB` (1024**3),\n  `Ti`/`TiB` (1024**4).\n* Units are case-insensitive (`\"10kb\"`, `\"10KB\"` and `\"10k\"` are all `10000`).\n* The number may have a decimal fraction. The result is computed exactly (no floating-point\n  rounding) and rounded **down** to a whole number of bytes: `\"1.5KiB\"` -> `1536`,\n  `\"0.5K\"` -> `500`, `\"1.0001K\"` -> `1000`.\n* A value that is already an `int` is accepted as a number of bytes (it is still range checked).\n  Booleans are not sizes.\n\n## Errors\n\nAll errors are reported through the normal parameter failure path (`BadParameter`, exit code 2\non the command line), with these messages (`{value!r}` is the original input):\n\n* Anything that is not a non-negative number followed by an optional unit, including negative\n  numbers and strings such as `\"1.5.2MB\"`, `\"MB\"` or `\"\"`: `{value!r} is not a valid size.`\n* A well-formed number with an unknown unit, for example `\"10XB\"`:\n  `{value!r} has an unknown size unit {unit!r}.` where `unit` is the unit exactly as typed\n  (`'XB'`).\n* Bounds are inclusive and are checked on the converted number of bytes:\n  * below `min`: `{size} bytes is less than the minimum of {min} bytes.`\n  * above `max`: `{size} bytes is greater than the maximum of {max} bytes.`\n\n## Example\n\n```python\n@click.command()\n@click.option(\"--limit\", type=click.ByteSize(max=1024**3), default=\"10MB\")\ndef upload(limit):\n    click.echo(limit)\n```\n\n`upload --limit 1.5MiB` prints `1572864`; `upload --limit 2GiB` fails with\n`Error: Invalid value for '--limit': 2147483648 bytes is greater than the maximum of 1073741824 bytes.`\n",
+  "diff": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..2399bb3 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -54,6 +54,7 @@ from .termui import secho as secho\n from .termui import style as style\n from .termui import unstyle as unstyle\n from .types import BOOL as BOOL\n+from .types import ByteSize as ByteSize\n from .types import Choice as Choice\n from .types import DateTime as DateTime\n from .types import File as File\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..78fe223 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -4,6 +4,7 @@ import abc\n import collections.abc as cabc\n import enum\n import os\n+import re\n import stat\n import sys\n import typing as t\n@@ -885,6 +886,116 @@ class BoolParamType(ParamType[bool]):\n         return \"BOOL\"\n \n \n+class ByteSize(ParamType[int, \"int | str\"]):\n+    \"\"\"Convert a human-readable size such as ``10MB`` or ``1.5GiB`` into\n+    an integer number of bytes.\n+\n+    Decimal units (``K``, ``M``, ``G``, ``T``, optionally followed by\n+    ``B``) are powers of 1000. Binary units (``Ki``, ``Mi``, ``Gi``,\n+    ``Ti``, optionally followed by ``B``) are powers of 1024. Units are\n+    case-insensitive. Fractions are computed exactly and rounded down\n+    to a whole number of bytes.\n+\n+    :param min: Smallest accepted size in bytes, inclusive.\n+    :param max: Largest accepted size in bytes, inclusive.\n+    \"\"\"\n+\n+    name = \"size\"\n+\n+    _pattern = re.compile(r\"(\\d+)(?:\\.(\\d+))?\\s*([A-Za-z]*)\")\n+    _units: t.ClassVar[dict[str, int]] = {\n+        \"\": 1,\n+        \"b\": 1,\n+        \"k\": 1000,\n+        \"kb\": 1000,\n+        \"m\": 1000**2,\n+        \"mb\": 1000**2,\n+        \"g\": 1000**3,\n+        \"gb\": 1000**3,\n+        \"t\": 1000**4,\n+        \"tb\": 1000**4,\n+        \"ki\": 1024,\n+        \"kib\": 1024,\n+        \"mi\": 1024**2,\n+        \"mib\": 1024**2,\n+        \"gi\": 1024**3,\n+        \"gib\": 1024**3,\n+        \"ti\": 1024**4,\n+        \"tib\": 1024**4,\n+    }\n+\n+    def __init__(self, min: int | None = None, max: int | None = None) -> None:\n+        self.min = min\n+        self.max = max\n+\n+    def to_info_dict(self) -> ParamTypeInfoDict:\n+        info_dict = super().to_info_dict()\n+        info_dict.update(min=self.min, max=self.max)  # type: ignore[typeddict-unknown-key]\n+        return info_dict\n+\n+    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n+        return \"SIZE\"\n+\n+    def convert(\n+        self, value: int | str, param: Parameter | None, ctx: Context | None\n+    ) -> int:\n+        if isinstance(value, int) and not isinstance(value, bool):\n+            if value < 0:\n+                self.fail(\n+                    _(\"{value!r} is not a valid size.\").format(value=value), param, ctx\n+                )\n+            return self._check_range(value, param, ctx)\n+\n+        if not isinstance(value, str):\n+            self.fail(_(\"{value!r} is not a valid size.\").format(value=value), param, ctx)\n+\n+        match = self._pattern.fullmatch(value.strip())\n+\n+        if match is None:\n+            self.fail(_(\"{value!r} is not a valid size.\").format(value=value), param, ctx)\n+\n+        whole, fraction, unit = match.groups()\n+        multiplier = self._units.get(unit.lower())\n+\n+        if multiplier is None:\n+            self.fail(\n+                _(\"{value!r} has an unknown size unit {unit!r}.\").format(\n+                    value=value, unit=unit\n+                ),\n+                param,\n+                ctx,\n+            )\n+\n+        fraction = fraction or \"\"\n+        scale = 10 ** len(fraction)\n+        size = (int(whole) * scale + int(fraction or \"0\")) * multiplier // scale\n+        return self._check_range(size, param, ctx)\n+\n+    def _check_range(self, size: int, param: Parameter | None, ctx: Context | None) -> int:\n+        if self.min is not None and size < self.min:\n+            self.fail(\n+                _(\"{size} bytes is less than the minimum of {min} bytes.\").format(\n+                    size=size, min=self.min\n+                ),\n+                param,\n+                ctx,\n+            )\n+\n+        if self.max is not None and size > self.max:\n+            self.fail(\n+                _(\"{size} bytes is greater than the maximum of {max} bytes.\").format(\n+                    size=size, max=self.max\n+                ),\n+                param,\n+                ctx,\n+            )\n+\n+        return size\n+\n+    def __repr__(self) -> str:\n+        return \"ByteSize\"\n+\n+\n class UUIDParameterType(ParamType[uuid.UUID]):\n     name = \"uuid\"\n \n",
+  "tests": "import pytest\n\nimport click\nfrom click.testing import CliRunner\n\n\ndef convert(value, **kwargs):\n    return click.ByteSize(**kwargs).convert(value, None, None)\n\n\ndef make_cli(**kwargs):\n    @click.command()\n    @click.option(\"--limit\", type=click.ByteSize(**kwargs))\n    def cli(limit):\n        click.echo(repr(limit))\n\n    return cli\n\n\ndef test_exported_and_named():\n    size = click.ByteSize()\n    assert click.types.ByteSize is click.ByteSize\n    assert size.name == \"size\"\n    assert repr(size) == \"ByteSize\"\n\n\n@pytest.mark.parametrize(\n    (\"value\", \"expected\"),\n    [(\"512\", 512), (\"512B\", 512), (\"0\", 0), (\"  42  \", 42), (\"7b\", 7)],\n)\ndef test_plain_bytes(value, expected):\n    assert convert(value) == expected\n\n\n@pytest.mark.parametrize(\n    (\"value\", \"expected\"),\n    [\n        (\"10K\", 10_000),\n        (\"10KB\", 10_000),\n        (\"10kb\", 10_000),\n        (\"3M\", 3_000_000),\n        (\"2GB\", 2_000_000_000),\n        (\"1TB\", 1_000_000_000_000),\n        (\"10 MB\", 10_000_000),\n    ],\n)\ndef test_decimal_units(value, expected):\n    assert convert(value) == expected\n\n\n@pytest.mark.parametrize(\n    (\"value\", \"expected\"),\n    [\n        (\"1KiB\", 1024),\n        (\"1ki\", 1024),\n        (\"2MiB\", 2 * 1024**2),\n        (\"1gib\", 1024**3),\n        (\"3Ti\", 3 * 1024**4),\n        (\"4 KiB\", 4096),\n    ],\n)\ndef test_binary_units(value, expected):\n    assert convert(value) == expected\n\n\n@pytest.mark.parametrize(\n    (\"value\", \"expected\"),\n    [\n        (\"1.5KiB\", 1536),\n        (\"0.5K\", 500),\n        (\"1.0001K\", 1000),\n        (\"2.75MiB\", 2883584),\n        (\"0.1B\", 0),\n        (\"1.999\", 1),\n    ],\n)\ndef test_fractions_round_down_exactly(value, expected):\n    assert convert(value) == expected\n\n\ndef test_int_passthrough_is_range_checked():\n    assert convert(4096) == 4096\n    with pytest.raises(click.BadParameter, match=\"greater than the maximum\"):\n        convert(4096, max=100)\n\n\n@pytest.mark.parametrize(\"value\", [\"1.5.2MB\", \"MB\", \"\", \"-5\", \"-1KB\", \"ten\", \"1,5K\"])\ndef test_malformed_values(value):\n    with pytest.raises(click.BadParameter) as exc:\n        convert(value)\n    assert exc.value.message == f\"{value!r} is not a valid size.\"\n\n\ndef test_unknown_unit_message_keeps_typed_unit():\n    with pytest.raises(click.BadParameter) as exc:\n        convert(\"10XB\")\n    assert exc.value.message == \"'10XB' has an unknown size unit 'XB'.\"\n\n\ndef test_bounds_are_inclusive():\n    assert convert(\"1KB\", min=1000, max=1000) == 1000\n    with pytest.raises(click.BadParameter) as exc:\n        convert(\"999\", min=1000)\n    assert exc.value.message == \"999 bytes is less than the minimum of 1000 bytes.\"\n    with pytest.raises(click.BadParameter) as exc:\n        convert(\"1001\", max=1000)\n    assert exc.value.message == \"1001 bytes is greater than the maximum of 1000 bytes.\"\n\n\ndef test_command_line_success_and_default():\n    @click.command()\n    @click.option(\"--limit\", type=click.ByteSize(), default=\"10MB\")\n    def cli(limit):\n        click.echo(repr(limit))\n\n    runner = CliRunner()\n    assert runner.invoke(cli, []).output == \"10000000\\n\"\n    assert runner.invoke(cli, [\"--limit\", \"1.5MiB\"]).output == \"1572864\\n\"\n\n\ndef test_command_line_error_exit_code_and_message():\n    result = CliRunner().invoke(make_cli(max=1024**3), [\"--limit\", \"2GiB\"])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--limit': 2147483648 bytes is greater than the maximum\"\n        \" of 1073741824 bytes.\" in result.output\n    )\n\n\ndef test_metavar_in_help():\n    result = CliRunner().invoke(make_cli(), [\"--help\"])\n    assert \"--limit SIZE\" in result.output\n",
+  "test_path": "tests/test_tasksmith_byte_size_type.py"
+ }
+}

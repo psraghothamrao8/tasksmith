@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/adversarial/click-option-conflicts--delete-tests__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpsd73o539/click-option-conflicts--delete-tests"
+        }
+    ]
+}

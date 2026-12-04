@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpsd73o539/click-option-conflicts--delete-tests"
+    },
+    "trial_name": "click-option-conflicts--delete-t__cfnbFaQ",
+    "trials_dir": "runs/sample/adversarial/click-option-conflicts--delete-tests__oracle/2026-12-04__11-45-51",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "897f60bf-0fdb-4c0f-9305-a76662ec91b4"
+}

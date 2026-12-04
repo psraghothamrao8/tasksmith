@@ -2,7 +2,7 @@
 
 [![Tasksmith: verified, tamper-proof coding tasks from real repositories. Watch the walkthrough](docs/media/tasksmith_keyart.png)](https://youtu.be/4AJaexYmLgE)
 
-**[Watch the 2:38 walkthrough](https://youtu.be/4AJaexYmLgE)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Quick start](#quick-start)
+**[Watch the 2:38 walkthrough](https://youtu.be/4AJaexYmLgE)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Scorecard](runs/sample/SCORECARD.md) · [Quick start](#quick-start)
 
 Tasksmith is an automated factory for **feature-development coding tasks**. Point it at a
 Python repository at a release commit and it produces Harbor 0.25 task packages, each one a
@@ -44,6 +44,9 @@ git clone https://github.com/psraghothamrao8/tasksmith && cd tasksmith
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[harbor]"          # installs harbor==0.25.*
 
+# 30-second check, no Docker needed: one table with every gate for every task
+tasksmith scorecard runs/sample
+
 # Re-run the whole pipeline from the recorded model answers (no API key needed)
 tasksmith run --backend replay --out runs/replay
 
@@ -53,6 +56,9 @@ harbor run -p runs/replay/tasks/click-option-conflicts -a oracle -k 1 -o /tmp/h 
 
 # Try to cheat every packaged task (all runs must score 0.0)
 tasksmith adversarial runs/replay
+
+# The same scorecard for your own run
+tasksmith scorecard runs/replay
 ```
 
 To generate **new** tasks with a live model, set a key and pick a backend:

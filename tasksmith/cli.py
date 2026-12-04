@@ -162,7 +162,13 @@ def main(argv=None) -> int:
     r.add_argument("--skip-harbor", action="store_true")
     adv = sub.add_parser("adversarial", help="run cheating agents against packaged tasks; all must score 0")
     adv.add_argument("run_dir", help="a run directory, e.g. runs/sample")
+    sc = sub.add_parser("scorecard", help="one-screen validation table for a run (no Docker needed)")
+    sc.add_argument("run_dir", help="a run directory, e.g. runs/sample")
+    sc.add_argument("--no-color", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "scorecard":
+        from . import scorecard
+        return scorecard.run(Path(a.run_dir), color=not a.no_color)
     if a.cmd == "adversarial":
         from . import adversarial
         run_dir = Path(a.run_dir)

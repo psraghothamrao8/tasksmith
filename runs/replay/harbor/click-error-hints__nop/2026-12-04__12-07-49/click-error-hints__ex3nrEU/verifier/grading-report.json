@@ -1,0 +1,27 @@
+{
+ "reward": 0.0,
+ "agent_patch": "agent patch is empty",
+ "fail_to_pass": {
+  "total": 12,
+  "passed": 0,
+  "not_passed": [
+   "tests/test_tasksmith_error_hints.py::test_bad_parameter_hint_from_callback",
+   "tests/test_tasksmith_error_hints.py::test_click_exception_in_command",
+   "tests/test_tasksmith_error_hints.py::test_empty_hint_prints_nothing",
+   "tests/test_tasksmith_error_hints.py::test_hint_assigned_after_construction",
+   "tests/test_tasksmith_error_hints.py::test_hint_attribute",
+   "tests/test_tasksmith_error_hints.py::test_hint_goes_to_stderr",
+   "tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only",
+   "tests/test_tasksmith_error_hints.py::test_message_and_str_unchanged",
+   "tests/test_tasksmith_error_hints.py::test_multiline_hint_is_indented",
+   "tests/test_tasksmith_error_hints.py::test_show_writes_hint_to_given_file",
+   "tests/test_tasksmith_error_hints.py::test_subclass_hint_attribute_is_shown",
+   "tests/test_tasksmith_error_hints.py::test_usage_error_hint_after_error_line"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failed_examples": []
+ }
+}

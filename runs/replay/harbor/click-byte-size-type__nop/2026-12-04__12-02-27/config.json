@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/replay/harbor/click-byte-size-type__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/replay/tasks/click-byte-size-type"
+        }
+    ]
+}

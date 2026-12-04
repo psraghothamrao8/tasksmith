@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/replay/tasks/click-option-conflicts"
+    },
+    "trial_name": "click-option-conflicts__CqYTTqa",
+    "trials_dir": "runs/replay/harbor/click-option-conflicts__nop/2026-12-04__12-06-30",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3a828a4e-448c-4b84-a13a-2435ff3dede9"
+}

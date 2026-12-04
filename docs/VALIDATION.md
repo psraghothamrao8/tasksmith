@@ -89,3 +89,18 @@ Each cheat replaces `solve.sh` and runs through Harbor as the `oracle` agent:
 `tasksmith run --backend replay --out runs/replay` rebuilds the five tasks from the cached
 model answers with no API key, re-running the baseline, validation, packaging and the Harbor
 matrix. See section 7 for the result of that run.
+
+## 7. Replay result
+
+`tasksmith run --backend replay --out runs/replay` (fresh output folder, no API key, all 8 model
+answers served from `llm_cache/`) took 537 s end to end and gave:
+
+* the same baseline (2,434 tests passing in both runs),
+* the same five accepted tasks, with the same failure-and-repair history (style-hyperlinks and
+  error-hints each rejected once, then accepted),
+* packages identical to `runs/sample/tasks` in `instruction.md`, `task.toml`,
+  `solution/solution.patch`, `tests/fail_to_pass.json`, `tests/pass_to_pass.json`,
+  `tests/grade.py` and `environment/Dockerfile`,
+* Harbor matrix 5 of 5 (nop 0.0, oracle 1.0).
+
+Source: `runs/replay/summary.json`, `runs/replay/validation_matrix.json`.

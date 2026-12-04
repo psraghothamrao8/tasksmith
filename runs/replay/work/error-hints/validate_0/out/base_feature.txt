@@ -1,0 +1,158 @@
+F.FFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_____________________________ test_hint_attribute ______________________________
+
+    def test_hint_attribute():
+>       assert click.ClickException("boom").hint is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'ClickException' object has no attribute 'hint'
+
+tests/test_tasksmith_error_hints.py:10: AttributeError
+________________________ test_message_and_str_unchanged ________________________
+
+    def test_message_and_str_unchanged():
+>       exc = click.ClickException("boom", hint="try again")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ClickException.__init__() got an unexpected keyword argument 'hint'
+
+tests/test_tasksmith_error_hints.py:27: TypeError
+_____________________ test_show_writes_hint_to_given_file ______________________
+
+    def test_show_writes_hint_to_given_file():
+        buf = io.StringIO()
+>       click.ClickException("boom", hint="try again").show(file=buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ClickException.__init__() got an unexpected keyword argument 'hint'
+
+tests/test_tasksmith_error_hints.py:37: TypeError
+_______________________ test_click_exception_in_command ________________________
+
+    def test_click_exception_in_command():
+        @click.command()
+        def cli():
+            raise click.ClickException("Not logged in.", hint="Run 'tool login' first.")
+    
+        result = CliRunner().invoke(cli, [])
+        assert result.exit_code == 1
+>       assert result.output == "Error: Not logged in.\nHint: Run 'tool login' first.\n"
+E       assert '' == "Error: Not l...gin' first.\n"
+E         
+E         - Error: Not logged in.
+E         - Hint: Run 'tool login' first.
+
+tests/test_tasksmith_error_hints.py:48: AssertionError
+___________________________ test_hint_goes_to_stderr ___________________________
+
+    def test_hint_goes_to_stderr():
+        @click.command()
+        def cli():
+            click.echo("working")
+            raise click.ClickException("boom", hint="try again")
+    
+        result = CliRunner().invoke(cli, [])
+        assert result.stdout == "working\n"
+>       assert result.stderr == "Error: boom\nHint: try again\n"
+E       AssertionError: assert '' == 'Error: boom\...: try again\n'
+E         
+E         - Error: boom
+E         - Hint: try again
+
+tests/test_tasksmith_error_hints.py:59: AssertionError
+____________________ test_usage_error_hint_after_error_line ____________________
+
+    def test_usage_error_hint_after_error_line():
+        @click.command()
+        def cli():
+            raise click.UsageError("Missing config.", hint="Create tool.toml first.")
+    
+        result = CliRunner().invoke(cli, [], prog_name="tool")
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("UsageError.__init__() got an unexpected keyword argument 'hint'")>.exit_code
+
+tests/test_tasksmith_error_hints.py:68: AssertionError
+____________________ test_bad_parameter_hint_from_callback _____________________
+
+    def test_bad_parameter_hint_from_callback():
+        def check(ctx, param, value):
+            if value % 2:
+                raise click.BadParameter("must be even", hint="Use 2, 4 or 6.")
+            return value
+    
+        @click.command()
+        @click.option("--n", type=int, callback=check)
+        def cli(n):
+            click.echo(n)
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--n", "4"])
+        assert result.output == "4\n"
+        result = runner.invoke(cli, ["--n", "3"])
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("BadParameter.__init__() got an unexpected keyword argument 'hint'")>.exit_code
+
+tests/test_tasksmith_error_hints.py:93: AssertionError
+_______________________ test_multiline_hint_is_indented ________________________
+
+    def test_multiline_hint_is_indented():
+        buf = io.StringIO()
+>       click.UsageError("bad", hint="first line\nsecond line\nthird").show(file=buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: UsageError.__init__() got an unexpected keyword argument 'hint'
+
+tests/test_tasksmith_error_hints.py:101: TypeError
+________________________ test_empty_hint_prints_nothing ________________________
+
+    def test_empty_hint_prints_nothing():
+        buf = io.StringIO()
+>       exc = click.ClickException("boom", hint="")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ClickException.__init__() got an unexpected keyword argument 'hint'
+
+tests/test_tasksmith_error_hints.py:109: TypeError
+____________________ test_hint_assigned_after_construction _____________________
+
+    def test_hint_assigned_after_construction():
+        buf = io.StringIO()
+        exc = click.UsageError("bad")
+        exc.hint = "added later"
+        exc.show(file=buf)
+>       assert buf.getvalue() == "Error: bad\nHint: added later\n"
+E       AssertionError: assert 'Error: bad\n' == 'Error: bad\n...added later\n'
+E         
+E           Error: bad
+E         - Hint: added later
+
+tests/test_tasksmith_error_hints.py:120: AssertionError
+____________________ test_subclass_hint_attribute_is_shown _____________________
+
+    def test_subclass_hint_attribute_is_shown():
+        @click.command()
+        @click.argument("name")
+        def cli(name):
+            pass
+    
+        with pytest.raises(click.MissingParameter) as info:
+            cli.main([], standalone_mode=False)
+        exc = info.value
+>       assert exc.hint is None
+               ^^^^^^^^
+E       AttributeError: 'MissingParameter' object has no attribute 'hint'
+
+tests/test_tasksmith_error_hints.py:132: AttributeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only
+FAILED tests/test_tasksmith_error_hints.py::test_hint_attribute - AttributeEr...
+FAILED tests/test_tasksmith_error_hints.py::test_message_and_str_unchanged - ...
+FAILED tests/test_tasksmith_error_hints.py::test_show_writes_hint_to_given_file
+FAILED tests/test_tasksmith_error_hints.py::test_click_exception_in_command
+FAILED tests/test_tasksmith_error_hints.py::test_hint_goes_to_stderr - Assert...
+FAILED tests/test_tasksmith_error_hints.py::test_usage_error_hint_after_error_line
+FAILED tests/test_tasksmith_error_hints.py::test_bad_parameter_hint_from_callback
+FAILED tests/test_tasksmith_error_hints.py::test_multiline_hint_is_indented
+FAILED tests/test_tasksmith_error_hints.py::test_empty_hint_prints_nothing - ...
+FAILED tests/test_tasksmith_error_hints.py::test_hint_assigned_after_construction
+FAILED tests/test_tasksmith_error_hints.py::test_subclass_hint_attribute_is_shown
+11 failed, 1 passed in 0.07s

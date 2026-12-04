@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/replay/harbor/click-group-command-aliases__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/replay/tasks/click-group-command-aliases"
+        }
+    ]
+}

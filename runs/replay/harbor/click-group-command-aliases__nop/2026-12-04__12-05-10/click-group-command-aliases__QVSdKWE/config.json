@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/replay/tasks/click-group-command-aliases"
+    },
+    "trial_name": "click-group-command-aliases__QVSdKWE",
+    "trials_dir": "runs/replay/harbor/click-group-command-aliases__nop/2026-12-04__12-05-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6a43db2e-f52a-477d-b3f4-917d1e0be4c5"
+}

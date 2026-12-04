@@ -1,0 +1,123 @@
+{
+ "status": "accepted",
+ "slug": "error-hints",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "feature tests pass WITHOUT the feature (they test nothing new): ['tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only']"
+   ],
+   "mutation": 0.889
+  },
+  {
+   "attempt": 1,
+   "problems": [],
+   "mutation": 0.889
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_error_hints.py::test_bad_parameter_hint_from_callback",
+   "tests/test_tasksmith_error_hints.py::test_click_exception_in_command",
+   "tests/test_tasksmith_error_hints.py::test_empty_hint_prints_nothing",
+   "tests/test_tasksmith_error_hints.py::test_hint_assigned_after_construction",
+   "tests/test_tasksmith_error_hints.py::test_hint_attribute",
+   "tests/test_tasksmith_error_hints.py::test_hint_goes_to_stderr",
+   "tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only",
+   "tests/test_tasksmith_error_hints.py::test_message_and_str_unchanged",
+   "tests/test_tasksmith_error_hints.py::test_multiline_hint_is_indented",
+   "tests/test_tasksmith_error_hints.py::test_show_writes_hint_to_given_file",
+   "tests/test_tasksmith_error_hints.py::test_subclass_hint_attribute_is_shown",
+   "tests/test_tasksmith_error_hints.py::test_usage_error_hint_after_error_line"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 9,
+   "killed": 8,
+   "score": 0.889,
+   "detail": [
+    {
+     "file": "src/click/exceptions.py",
+     "line": 51,
+     "op": "delete-statement",
+     "original": "hint: str | None",
+     "mutated": "pass",
+     "result": "SURVIVED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 59,
+     "op": "delete-statement",
+     "original": "self.hint = hint",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 63,
+     "op": "not->",
+     "original": "if not self.hint:",
+     "mutated": "if self.hint:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 66,
+     "op": "delete-statement",
+     "original": "hint = self.hint.replace(\"\\n\", \"\\n      \")",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 67,
+     "op": "delete-statement",
+     "original": "echo(_(\"Hint: {hint}\").format(hint=hint), file=file, color=color)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 84,
+     "op": "delete-statement",
+     "original": "self._show_hint(file, self.show_color)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 108,
+     "op": "delete-statement",
+     "original": "super().__init__(message, hint=hint)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 137,
+     "op": "delete-statement",
+     "original": "self._show_hint(file, color)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "line": 174,
+     "op": "delete-statement",
+     "original": "super().__init__(message, ctx, hint=hint)",
+     "mutated": "pass",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "claude-opus-5-5 (via Claude Code)",
+ "built": {
+  "instruction": "# Actionable hints on Click errors\n\nError messages often need a second line telling the user what to do next (\"Run 'tool login'\nfirst.\"). Today authors have to squeeze that into the message, which also changes\n`str(exc)` and `format_message()`. Add a separate, optional **hint** to Click's exceptions.\n\n## API\n\n* `click.ClickException(message, *, hint=None)`\n* `click.UsageError(message, ctx=None, *, hint=None)`\n* `click.BadParameter(message, ctx=None, param=None, param_hint=None, *, hint=None)`\n\n`hint` is **keyword-only** (passing it positionally must raise `TypeError` as for any\nunexpected positional argument) and has the type `str | None`, default `None`.\nIt is stored on the exception as the public, writable attribute `hint`. Every `ClickException`\ninstance has the attribute (`None` when not given), and it may be assigned after construction;\n`show()` uses the value present at display time.\n\n## Display rules\n\n* `format_message()` and `str(exc)` are unchanged: the hint is never part of them.\n* `show(file=None)` prints everything it printed before, then, if `hint` is a non-empty string,\n  one more block to the same stream (stderr by default, or the given `file`), with the same\n  color setting:\n  ```\n  Hint: <hint>\n  ```\n* A multi-line hint keeps its line breaks; every line after the first is indented with six\n  spaces so it lines up under the text after `Hint: `:\n  ```\n  Hint: first line\n        second line\n  ```\n* `None` or an empty string prints no hint line at all.\n* For `UsageError` (and subclasses such as `BadParameter`), the usage line and the\n  \"Try '... --help' for help.\" line come first, then the `Error: ...` line, then the hint.\n* Exit codes are unchanged (1 for `ClickException`, 2 for usage errors).\n\n## Example\n\n```python\n@click.command()\ndef deploy():\n    raise click.ClickException(\"Not logged in.\", hint=\"Run 'tool login' first.\")\n```\n\n```\n$ deploy\nError: Not logged in.\nHint: Run 'tool login' first.\n```\n",
+  "diff": "diff --git a/src/click/exceptions.py b/src/click/exceptions.py\nindex 6272c38..42f7113 100644\n--- a/src/click/exceptions.py\n+++ b/src/click/exceptions.py\n@@ -33,20 +33,38 @@ def _format_possibilities(possibilities: list[str]) -> str:\n \n \n class ClickException(Exception):\n-    \"\"\"An exception that Click can handle and show to the user.\"\"\"\n+    \"\"\"An exception that Click can handle and show to the user.\n+\n+    :param message: the error message to display.\n+    :param hint: optional advice shown on its own line after the error\n+        message. It is not part of :meth:`format_message`.\n+\n+    .. versionchanged:: 8.6\n+        Added the keyword-only ``hint`` parameter.\n+    \"\"\"\n \n     #: The exit code for this exception.\n     exit_code: t.ClassVar[int] = 1\n \n     show_color: t.Final[bool | None]\n     message: t.Final[str]\n+    hint: str | None\n \n-    def __init__(self, message: str) -> None:\n+    def __init__(self, message: str, *, hint: str | None = None) -> None:\n         super().__init__(message)\n         # The context will be removed by the time we print the message, so cache\n         # the color settings here to be used later on (in `show`)\n         self.show_color = resolve_color_default()\n         self.message = message\n+        self.hint = hint\n+\n+    def _show_hint(self, file: t.IO[t.Any], color: bool | None) -> None:\n+        \"\"\"Print :attr:`hint`, if any, aligning continuation lines.\"\"\"\n+        if not self.hint:\n+            return\n+\n+        hint = self.hint.replace(\"\\n\", \"\\n      \")\n+        echo(_(\"Hint: {hint}\").format(hint=hint), file=file, color=color)\n \n     def format_message(self) -> str:\n         return self.message\n@@ -63,6 +81,7 @@ class ClickException(Exception):\n             file=file,\n             color=self.show_color,\n         )\n+        self._show_hint(file, self.show_color)\n \n \n class UsageError(ClickException):\n@@ -72,6 +91,10 @@ class UsageError(ClickException):\n     :param message: the error message to display.\n     :param ctx: optionally the context that caused this error.  Click will\n                 fill in the context automatically in some situations.\n+    :param hint: optional advice shown after the error message.\n+\n+    .. versionchanged:: 8.6\n+        Added the keyword-only ``hint`` parameter.\n     \"\"\"\n \n     exit_code: t.ClassVar[int] = 2\n@@ -79,8 +102,10 @@ class UsageError(ClickException):\n     ctx: Context | None\n     cmd: t.Final[Command | None]\n \n-    def __init__(self, message: str, ctx: Context | None = None) -> None:\n-        super().__init__(message)\n+    def __init__(\n+        self, message: str, ctx: Context | None = None, *, hint: str | None = None\n+    ) -> None:\n+        super().__init__(message, hint=hint)\n         self.ctx = ctx\n         self.cmd = self.ctx.command if self.ctx else None\n \n@@ -109,6 +134,7 @@ class UsageError(ClickException):\n             file=file,\n             color=color,\n         )\n+        self._show_hint(file, color)\n \n \n class BadParameter(UsageError):\n@@ -127,6 +153,10 @@ class BadParameter(UsageError):\n                        where custom validation should happen.  If it is\n                        a string it's used as such, if it's a list then\n                        each item is quoted and separated.\n+    :param hint: optional advice shown after the error message.\n+\n+    .. versionchanged:: 8.6\n+        Added the keyword-only ``hint`` parameter.\n     \"\"\"\n \n     param: Parameter | None\n@@ -138,8 +168,10 @@ class BadParameter(UsageError):\n         ctx: Context | None = None,\n         param: Parameter | None = None,\n         param_hint: cabc.Sequence[str] | str | None = None,\n+        *,\n+        hint: str | None = None,\n     ) -> None:\n-        super().__init__(message, ctx)\n+        super().__init__(message, ctx, hint=hint)\n         self.param = param\n         self.param_hint = param_hint\n \n",
+  "tests": "import io\n\nimport pytest\n\nimport click\nfrom click.testing import CliRunner\n\n\ndef test_hint_attribute():\n    assert click.ClickException(\"boom\").hint is None\n    assert click.ClickException(\"boom\", hint=\"try again\").hint == \"try again\"\n    assert click.UsageError(\"bad\", hint=\"see docs\").hint == \"see docs\"\n    assert click.BadParameter(\"bad\", hint=\"use 2\").hint == \"use 2\"\n    assert click.UsageError(\"bad\").hint is None\n\n\ndef test_hint_is_keyword_only():\n    assert click.BadParameter(\"bad\", None, None, None, hint=\"use 2\").hint == \"use 2\"\n    with pytest.raises(TypeError):\n        click.ClickException(\"boom\", \"try again\")\n    with pytest.raises(TypeError):\n        click.UsageError(\"bad\", None, \"see docs\")\n    with pytest.raises(TypeError):\n        click.BadParameter(\"bad\", None, None, None, \"use 2\")\n\n\ndef test_message_and_str_unchanged():\n    exc = click.ClickException(\"boom\", hint=\"try again\")\n    assert exc.format_message() == \"boom\"\n    assert str(exc) == \"boom\"\n    usage = click.UsageError(\"bad\", hint=\"see docs\")\n    assert usage.format_message() == \"bad\"\n    assert str(usage) == \"bad\"\n\n\ndef test_show_writes_hint_to_given_file():\n    buf = io.StringIO()\n    click.ClickException(\"boom\", hint=\"try again\").show(file=buf)\n    assert buf.getvalue() == \"Error: boom\\nHint: try again\\n\"\n\n\ndef test_click_exception_in_command():\n    @click.command()\n    def cli():\n        raise click.ClickException(\"Not logged in.\", hint=\"Run 'tool login' first.\")\n\n    result = CliRunner().invoke(cli, [])\n    assert result.exit_code == 1\n    assert result.output == \"Error: Not logged in.\\nHint: Run 'tool login' first.\\n\"\n\n\ndef test_hint_goes_to_stderr():\n    @click.command()\n    def cli():\n        click.echo(\"working\")\n        raise click.ClickException(\"boom\", hint=\"try again\")\n\n    result = CliRunner().invoke(cli, [])\n    assert result.stdout == \"working\\n\"\n    assert result.stderr == \"Error: boom\\nHint: try again\\n\"\n\n\ndef test_usage_error_hint_after_error_line():\n    @click.command()\n    def cli():\n        raise click.UsageError(\"Missing config.\", hint=\"Create tool.toml first.\")\n\n    result = CliRunner().invoke(cli, [], prog_name=\"tool\")\n    assert result.exit_code == 2\n    assert result.output == (\n        \"Usage: tool [OPTIONS]\\n\"\n        \"Try 'tool --help' for help.\\n\"\n        \"\\n\"\n        \"Error: Missing config.\\n\"\n        \"Hint: Create tool.toml first.\\n\"\n    )\n\n\ndef test_bad_parameter_hint_from_callback():\n    def check(ctx, param, value):\n        if value % 2:\n            raise click.BadParameter(\"must be even\", hint=\"Use 2, 4 or 6.\")\n        return value\n\n    @click.command()\n    @click.option(\"--n\", type=int, callback=check)\n    def cli(n):\n        click.echo(n)\n\n    runner = CliRunner()\n    result = runner.invoke(cli, [\"--n\", \"4\"])\n    assert result.output == \"4\\n\"\n    result = runner.invoke(cli, [\"--n\", \"3\"])\n    assert result.exit_code == 2\n    assert result.output.endswith(\n        \"Error: Invalid value for '--n': must be even\\nHint: Use 2, 4 or 6.\\n\"\n    )\n\n\ndef test_multiline_hint_is_indented():\n    buf = io.StringIO()\n    click.UsageError(\"bad\", hint=\"first line\\nsecond line\\nthird\").show(file=buf)\n    assert buf.getvalue() == (\n        \"Error: bad\\nHint: first line\\n      second line\\n      third\\n\"\n    )\n\n\ndef test_empty_hint_prints_nothing():\n    buf = io.StringIO()\n    exc = click.ClickException(\"boom\", hint=\"\")\n    exc.show(file=buf)\n    assert buf.getvalue() == \"Error: boom\\n\"\n    assert exc.hint == \"\"\n\n\ndef test_hint_assigned_after_construction():\n    buf = io.StringIO()\n    exc = click.UsageError(\"bad\")\n    exc.hint = \"added later\"\n    exc.show(file=buf)\n    assert buf.getvalue() == \"Error: bad\\nHint: added later\\n\"\n\n\ndef test_subclass_hint_attribute_is_shown():\n    @click.command()\n    @click.argument(\"name\")\n    def cli(name):\n        pass\n\n    with pytest.raises(click.MissingParameter) as info:\n        cli.main([], standalone_mode=False)\n    exc = info.value\n    assert exc.hint is None\n    exc.hint = \"Pass a NAME.\"\n    buf = io.StringIO()\n    exc.show(file=buf)\n    assert buf.getvalue().endswith(\n        \"Error: Missing argument 'NAME'.\\nHint: Pass a NAME.\\n\"\n    )\n",
+  "test_path": "tests/test_tasksmith_error_hints.py"
+ }
+}

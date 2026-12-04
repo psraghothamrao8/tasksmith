@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/replay/tasks/click-error-hints"
+    },
+    "trial_name": "click-error-hints__ex3nrEU",
+    "trials_dir": "runs/replay/harbor/click-error-hints__nop/2026-12-04__12-07-49",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "13740226-362d-4421-82a3-ddfa290316d0"
+}

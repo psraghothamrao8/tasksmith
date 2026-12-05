@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/live-gemini/tasks/click-json-shell-completion"
+    },
+    "trial_name": "click-json-shell-completion__BQc3ebM",
+    "trials_dir": "runs/live-gemini/harbor/click-json-shell-completion__oracle/2026-12-05__08-28-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5909f6ed-78a2-47ed-88ba-22d042d9f0e3"
+}

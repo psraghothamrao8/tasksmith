@@ -1,0 +1,84 @@
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,6 +3,7 @@
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+@@ -20,7 +21,7 @@
+ if t.TYPE_CHECKING:
+     from _typeshed import ReadableBuffer
+ 
+-    from .core import Command
++    from .core import Command, Context
+ 
+ if sys.platform == "win32":
+     CaptureMode: t.TypeAlias = t.Literal["sys"]  # pyright: ignore[reportRedeclaration]
+@@ -258,6 +259,7 @@
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    context: Context | None
+ 
+     def __init__(
+         self,
+@@ -269,6 +271,7 @@
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        context: Context | None = None,
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +281,19 @@
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        pass
++
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse :attr:`stdout` as JSON.
++
++        :param kwargs: Keyword arguments passed to :func:`json.loads`.
++        """
++        try:
++            return json.loads(self.stdout, **kwargs)
++        except Exception as e:
++            raise ValueError(
++                f"Could not parse JSON from stdout {self.stdout!r}: {e}"
++            ) from e
+ 
+     @property
+     def output(self) -> str:
+@@ -673,6 +689,7 @@
+             return_value = None
+             exception: BaseException | None = None
+             exit_code = 0
++            ctx: Context | None = None
+ 
+             if isinstance(args, str):
+                 args = shlex.split(args)
+@@ -681,6 +698,12 @@
+                 prog_name = extra.pop("prog_name")
+             except KeyError:
+                 prog_name = self.get_default_prog_name(cli)
++
++            def _capture_ctx(c: Context) -> None:
++                nonlocal ctx
++                ctx = c
++
++            extra.setdefault("modify_context", _capture_ctx)
+ 
+             try:
+                 return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+@@ -735,6 +758,7 @@
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            context=ctx,
+         )
+ 
+     @contextlib.contextmanager

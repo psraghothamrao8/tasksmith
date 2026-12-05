@@ -1,0 +1,162 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_result_context_captured _________________________
+
+    def test_result_context_captured():
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = {"foo": "bar"}
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       assert result.context is not None
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'context'
+
+tests/test_tasksmith_result_context_and_json.py:14: AttributeError
+_____________ test_result_context_none_on_failure_before_creation ______________
+
+    def test_result_context_none_on_failure_before_creation():
+        class BadCommand(click.Command):
+            def make_context(self, prog_name, args, **extra):
+                raise RuntimeError("Context creation failed")
+    
+        cmd = BadCommand(name="bad", callback=lambda: None)
+        runner = CliRunner()
+        result = runner.invoke(cmd, [])
+>       assert result.context is None
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'context'
+
+tests/test_tasksmith_result_context_and_json.py:27: AttributeError
+____________________________ test_result_json_valid ____________________________
+
+    def test_result_json_valid():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1, "b": [2, 3]}')
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       assert result.json() == {"a": 1, "b": [2, 3]}
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_tasksmith_result_context_and_json.py:38: AttributeError
+_______________________ test_result_json_forward_kwargs ________________________
+
+    def test_result_json_forward_kwargs():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1, "b": 2.5}')
+    
+        from decimal import Decimal
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       res = result.json(parse_float=Decimal)
+              ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_tasksmith_result_context_and_json.py:50: AttributeError
+_______________ test_result_json_empty_stdout_raises_valueerror ________________
+
+    def test_result_json_empty_stdout_raises_valueerror():
+        @click.command()
+        def cli():
+            pass
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        with pytest.raises(ValueError) as exc_info:
+>           result.json()
+            ^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_tasksmith_result_context_and_json.py:63: AttributeError
+_______________ test_result_json_invalid_json_raises_valueerror ________________
+
+    def test_result_json_invalid_json_raises_valueerror():
+        @click.command()
+        def cli():
+            click.echo("not valid json")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        with pytest.raises(ValueError) as exc_info:
+>           result.json()
+            ^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_tasksmith_result_context_and_json.py:75: AttributeError
+_____________ test_result_json_surrounding_text_raises_valueerror ______________
+
+    def test_result_json_surrounding_text_raises_valueerror():
+        @click.command()
+        def cli():
+            click.echo("Log message\n{\"status\": \"ok\"}\nDone")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        with pytest.raises(ValueError) as exc_info:
+>           result.json()
+            ^^^^^^^^^^^
+E           AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_tasksmith_result_context_and_json.py:87: AttributeError
+____________ test_result_context_retained_on_standalone_false_abort ____________
+
+    def test_result_context_retained_on_standalone_false_abort():
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = "initial"
+            raise click.Abort()
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [], standalone_mode=False)
+>       assert result.context is not None
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'context'
+
+tests/test_tasksmith_result_context_and_json.py:101: AttributeError
+______________ test_result_context_retained_on_command_exception _______________
+
+    def test_result_context_retained_on_command_exception():
+        @click.command()
+        @click.option("--count", type=int, required=True)
+        @click.pass_context
+        def cli(ctx, count):
+            pass
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--count", "invalid"])
+>       assert result.context is not None
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'context'
+
+tests/test_tasksmith_result_context_and_json.py:115: AttributeError
+____________________ test_result_init_context_default_none _____________________
+
+    def test_result_init_context_default_none():
+        from click.testing import Result
+        runner = CliRunner()
+        res = Result(runner, b"", b"", b"", None, 0, None)
+>       assert res.context is None
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'context'
+
+tests/test_tasksmith_result_context_and_json.py:123: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_captured
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_none_on_failure_before_creation
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_valid
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_forward_kwargs
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_empty_stdout_raises_valueerror
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_invalid_json_raises_valueerror
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_surrounding_text_raises_valueerror
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_retained_on_standalone_false_abort
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_retained_on_command_exception
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_init_context_default_none
+10 failed in 0.30s

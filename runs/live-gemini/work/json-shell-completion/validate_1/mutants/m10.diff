@@ -1,0 +1,70 @@
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -513,6 +513,50 @@
+         return f"{item.type},{item.value}"
+ 
+ 
++class JsonComplete(ShellComplete):
++    """Shell completion that outputs candidates as a JSON array of objects.
++
++    .. versionadded:: 8.2.0
++    """
++
++    name: t.ClassVar[str] = "json"
++    source_template: t.ClassVar[str] = ""
++
++    def source(self) -> str:
++        return ""
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        cwords = split_arg_string(os.environ.get("COMP_WORDS", ""))
++        try:
++            cword = int(os.environ.get("COMP_CWORD", "0"))
++        except ValueError:
++            cword = 0
++
++        args = cwords[1:cword]
++
++        try:
++            incomplete = cwords[cword]
++        except IndexError:
++            incomplete = ""
++
++        return None
++
++    def format_completion(self, item: CompletionItem[str]) -> dict[str, t.Any]:
++        return {
++            "value": item.value,
++            "type": item.type,
++            "help": item.help,
++        }
++
++    def complete(self) -> str:
++        import json
++
++        args, incomplete = self.get_completion_args()
++        completions = self.get_completions(args, incomplete)
++        out = [self.format_completion(item) for item in completions]
++        return json.dumps(out)
++
++
+ class PowerShellComplete(ShellComplete):
+     """Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).
+ 
+@@ -550,6 +594,7 @@
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "json": JsonComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
+@@ -581,6 +626,8 @@
+ def get_completion_class(shell: t.Literal["bash"]) -> type[BashComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["fish"]) -> type[FishComplete]: ...
++@t.overload
++def get_completion_class(shell: t.Literal["json"]) -> type[JsonComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["zsh"]) -> type[ZshComplete]: ...
+ @t.overload

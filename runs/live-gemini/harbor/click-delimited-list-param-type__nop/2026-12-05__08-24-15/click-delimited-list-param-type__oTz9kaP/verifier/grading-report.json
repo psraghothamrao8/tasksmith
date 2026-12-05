@@ -1,0 +1,27 @@
+{
+ "reward": 0.0,
+ "agent_patch": "agent patch is empty",
+ "fail_to_pass": {
+  "total": 12,
+  "passed": 0,
+  "not_passed": [
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 0,
+  "failed_examples": []
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "status": "accepted",
+ "slug": "json-shell-completion",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_json_shell_completion.py::test_json_complete_special_chars_and_newlines\"]\n.....F..                                                                 [100%]\n=================================== FAILURES ===================================\n________________ test_json_complete_special_chars_and_newlines _________________\n\n    def test_json_complete_special_chars_and_newlines():\n        @click.command()\n        @click.option(\"--test\", help='Help with \"quotes\" & \\n newlines and \\t tabs')\n        def cli(test):\n            pass\n    \n        runner = CliRunner()\n        res = runner.invoke(\n            cli,\n            env={\n                \"_CLI_COMPLETE\": \"json_complete\",\n                \"COMP_WORDS\": \"cli --t\",\n                \"COMP_CWORD\": \"1\",\n            },\n        )\n        assert res.exit_code == 0\n        data = json.loads(res.output)\n        assert len(data) == 1\n        assert data[0][\"value\"] == \"--test\"\n>       assert data[0][\"help\"] == 'Help with \"quotes\" & \\n newlines and \\t tabs'\nE       assert 'Help with \"q...s and    tabs' == 'Help with \"q...s and \\t tabs'\nE         \nE           Help with \"quotes\" & \nE         -  newlines and \t tabs\nE         ? -             ^\nE         + newlines and    tabs\nE         ?              ^^\n\ntests/test_tasksmith_json_shell_completion.py:89: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_registered\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_format_completion\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_source\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_cli_invocation\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_no_matches\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_subcommands\nPASSED tests/test_tasksmith_json_shell_completion.py::test_json_complete_custom_completion_type\nFAILED tests/test_tasksmith_json_shell_completion.py::test_json_complete_special_chars_and_newlines\n1 failed, 7 passed in 0.06s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 1,
+   "problems": [],
+   "mutation": 1.0
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_cli_invocation",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_custom_completion_type",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_format_completion",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_no_matches",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_registered",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_source",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_special_chars_and_newlines",
+   "tests/test_tasksmith_json_shell_completion.py::test_json_complete_subcommands"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 19,
+   "killed": 19,
+   "score": 1.0,
+   "detail": [
+    {
+     "file": "src/click/__init__.py",
+     "line": 42,
+     "op": "delete-statement",
+     "original": "from .shell_completion import JsonComplete as JsonComplete",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 522,
+     "op": "delete-statement",
+     "original": "name: t.ClassVar[str] = \"json\"",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 523,
+     "op": "delete-statement",
+     "original": "source_template: t.ClassVar[str] = \"\"",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 526,
+     "op": "return->None",
+     "original": "return \"\"",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 529,
+     "op": "delete-statement",
+     "original": "cwords = split_arg_string(os.environ.get(\"COMP_WORDS\", \"\"))",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 531,
+     "op": "const 0->1",
+     "original": "cword = int(os.environ.get(\"COMP_CWORD\", \"0\"))",
+     "mutated": "cword = int(os.environ.get(\"COMP_CWORD\", \"1\"))",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 533,
+     "op": "delete-statement",
+     "original": "cword = 0",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 535,
+     "op": "const 1->2",
+     "original": "args = cwords[1:cword]",
+     "mutated": "args = cwords[2:cword]",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 538,
+     "op": "delete-statement",
+     "original": "incomplete = cwords[cword]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 540,
+     "op": "delete-statement",
+     "original": "incomplete = \"\"",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 542,
+     "op": "return->None",
+     "original": "return args, incomplete",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 552,
+     "op": "delete-statement",
+     "original": "import json",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 554,
+     "op": "delete-statement",
+     "original": "args, incomplete = self.get_completion_args()",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 555,
+     "op": "delete-statement",
+     "original": "completions = self.get_completions(args, incomplete)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 556,
+     "op": "delete-statement",
+     "original": "out = [self.format_completion(item) for item in completions]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 557,
+     "op": "return->None",
+     "original": "return json.dumps(out)",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 531,
+     "op": "delete-statement",
+     "original": "cword = int(os.environ.get(\"COMP_CWORD\", \"0\"))",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 533,
+     "op": "const 0->1",
+     "original": "cword = 0",
+     "mutated": "cword = 1",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "line": 535,
+     "op": "delete-statement",
+     "original": "args = cwords[1:cword]",
+     "mutated": "pass",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "gemini-3.6-flash",
+ "built": {
+  "instruction": "Add a `JsonComplete` shell completion class to `click.shell_completion` (and export it in `click` / `click.shell_completion`).\n\n### Motivation\nTools such as IDE extensions, GUI command runners, and external language servers need to query Click applications for completion candidates programmatically. Standard shell completion handlers output shell-specific format lines (e.g. bash/zsh/fish formats). `JsonComplete` formats completion suggestions as a structured JSON array of objects.\n\n### Public API & Registration\n- `click.shell_completion.JsonComplete` is a subclass of `ShellComplete`.\n- It is registered under the shell name `\"json\"` via `add_completion_class` (i.e. `JsonComplete.name = \"json\"`).\n- `JsonComplete` is exposed in `click.shell_completion` and exported in top-level `click`.\n\n### Behaviors & Serialization Rules\n1. **Invocation**: When shell completion is invoked with environment variable `_<PROG>_COMPLETE=json_complete`, Click executes `complete()` on `JsonComplete` and outputs a JSON array string to stdout.\n2. **Arguments**: `JsonComplete.get_completion_args()` reads `os.environ[\"COMP_WORDS\"]` (parsed via `split_arg_string`) and `os.environ[\"COMP_CWORD\"]` (an integer index into `COMP_WORDS`). `args` are `cwords[1:cword]` and `incomplete` is `cwords[cword]` (or `\"\"` if out of bounds).\n3. **Format item**: `JsonComplete.format_completion(item: CompletionItem[str]) -> dict[str, t.Any]` (or `dict[str, str | None]`) returns a dictionary formatted as:\n   ```python\n   {\n       \"value\": item.value,\n       \"type\": item.type,\n       \"help\": item.help,\n   }\n   ```\n4. **Output format (`complete()`)**:\n   - `JsonComplete.complete()` returns a JSON array string representing the list of formatted dictionaries for all matching completion items.\n   - `json.dumps(..., ensure_ascii=False)` or standard `json.dumps` should be used so that strings, special characters, and unicode in help strings or values are standard valid JSON.\n   - When there are no matching completions, `complete()` returns `\"[]\"`.\n5. **Script source (`source()`)**:\n   - `JsonComplete.source()` returns an empty string `\"\"`, as no shell wrapper script is needed for direct completion invocations.\n\n### Example\nGiven a Click CLI with a `--count` option:\n```python\nimport os\nfrom click.testing import CliRunner\nimport click\n\n@click.command()\n@click.option(\"--count\", help=\"Number of repetitions\")\ndef cli(count):\n    pass\n\nrunner = CliRunner()\nresult = runner.invoke(cli, env={\"_CLI_COMPLETE\": \"json_complete\", \"COMP_WORDS\": \"cli --c\", \"COMP_CWORD\": \"1\"})\nprint(result.output)\n# Output:\n# [{\"value\": \"--count\", \"type\": \"plain\", \"help\": \"Number of repetitions\"}]\n```\n",
+  "diff": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..067d5c1 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -39,6 +39,7 @@ from .exceptions import NoSuchOption as NoSuchOption\n from .exceptions import UsageError as UsageError\n from .formatting import HelpFormatter as HelpFormatter\n from .formatting import wrap_text as wrap_text\n+from .shell_completion import JsonComplete as JsonComplete\n from .globals import get_current_context as get_current_context\n from .termui import clear as clear\n from .termui import confirm as confirm\ndiff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..4f543b8 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -513,6 +513,50 @@ class FishComplete(ShellComplete):\n         return f\"{item.type},{item.value}\"\n \n \n+class JsonComplete(ShellComplete):\n+    \"\"\"Shell completion that outputs candidates as a JSON array of objects.\n+\n+    .. versionadded:: 8.2.0\n+    \"\"\"\n+\n+    name: t.ClassVar[str] = \"json\"\n+    source_template: t.ClassVar[str] = \"\"\n+\n+    def source(self) -> str:\n+        return \"\"\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        cwords = split_arg_string(os.environ.get(\"COMP_WORDS\", \"\"))\n+        try:\n+            cword = int(os.environ.get(\"COMP_CWORD\", \"0\"))\n+        except ValueError:\n+            cword = 0\n+\n+        args = cwords[1:cword]\n+\n+        try:\n+            incomplete = cwords[cword]\n+        except IndexError:\n+            incomplete = \"\"\n+\n+        return args, incomplete\n+\n+    def format_completion(self, item: CompletionItem[str]) -> dict[str, t.Any]:\n+        return {\n+            \"value\": item.value,\n+            \"type\": item.type,\n+            \"help\": item.help,\n+        }\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        out = [self.format_completion(item) for item in completions]\n+        return json.dumps(out)\n+\n+\n class PowerShellComplete(ShellComplete):\n     \"\"\"Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).\n \n@@ -550,6 +594,7 @@ class PowerShellComplete(ShellComplete):\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n+    \"json\": JsonComplete,\n     \"powershell\": PowerShellComplete,\n     \"zsh\": ZshComplete,\n }\n@@ -582,6 +627,8 @@ def get_completion_class(shell: t.Literal[\"bash\"]) -> type[BashComplete]: ...\n @t.overload\n def get_completion_class(shell: t.Literal[\"fish\"]) -> type[FishComplete]: ...\n @t.overload\n+def get_completion_class(shell: t.Literal[\"json\"]) -> type[JsonComplete]: ...\n+@t.overload\n def get_completion_class(shell: t.Literal[\"zsh\"]) -> type[ZshComplete]: ...\n @t.overload\n def get_completion_class(shell: str) -> type[ShellComplete] | None: ...\n",
+  "tests": "import json\nimport click\nfrom click.shell_completion import JsonComplete, CompletionItem, get_completion_class\nfrom click.testing import CliRunner\n\n\ndef test_json_complete_registered():\n    assert get_completion_class(\"json\") is JsonComplete\n    assert hasattr(click, \"JsonComplete\")\n    assert click.JsonComplete is JsonComplete\n\n\ndef test_json_complete_format_completion():\n    comp = JsonComplete(click.Command(\"test\"), {}, \"test\", \"_TEST_COMPLETE\")\n    item = CompletionItem(\"foo\", type=\"plain\", help=\"some help\")\n    formatted = comp.format_completion(item)\n    assert formatted == {\"value\": \"foo\", \"type\": \"plain\", \"help\": \"some help\"}\n\n    item_no_help = CompletionItem(\"bar\", type=\"file\", help=None)\n    formatted_no_help = comp.format_completion(item_no_help)\n    assert formatted_no_help == {\"value\": \"bar\", \"type\": \"file\", \"help\": None}\n\n\ndef test_json_complete_source():\n    comp = JsonComplete(click.Command(\"test\"), {}, \"test\", \"_TEST_COMPLETE\")\n    assert comp.source() == \"\"\n\n\ndef test_json_complete_cli_invocation():\n    @click.command()\n    @click.option(\"--name\", help=\"User name\")\n    @click.option(\"--count\", help=\"Number of items\")\n    def cli(name, count):\n        pass\n\n    runner = CliRunner()\n    res = runner.invoke(\n        cli,\n        env={\n            \"_CLI_COMPLETE\": \"json_complete\",\n            \"COMP_WORDS\": \"cli --n\",\n            \"COMP_CWORD\": \"1\",\n        },\n    )\n    assert res.exit_code == 0\n    data = json.loads(res.output)\n    assert data == [{\"value\": \"--name\", \"type\": \"plain\", \"help\": \"User name\"}]\n\n\ndef test_json_complete_no_matches():\n    @click.command()\n    @click.option(\"--name\", help=\"User name\")\n    def cli(name):\n        pass\n\n    runner = CliRunner()\n    res = runner.invoke(\n        cli,\n        env={\n            \"_CLI_COMPLETE\": \"json_complete\",\n            \"COMP_WORDS\": \"cli --nonexistent\",\n            \"COMP_CWORD\": \"1\",\n        },\n    )\n    assert res.exit_code == 0\n    assert res.output.strip() == \"[]\"\n    assert json.loads(res.output) == []\n\n\ndef test_json_complete_special_chars_and_newlines():\n    @click.command()\n    @click.option(\"--test\", help='Help with \"quotes\", \\\\backslash and unicode \ud83d\ude80')\n    def cli(test):\n        pass\n\n    runner = CliRunner()\n    res = runner.invoke(\n        cli,\n        env={\n            \"_CLI_COMPLETE\": \"json_complete\",\n            \"COMP_WORDS\": \"cli --t\",\n            \"COMP_CWORD\": \"1\",\n        },\n    )\n    assert res.exit_code == 0\n    data = json.loads(res.output)\n    assert len(data) == 1\n    assert data[0][\"value\"] == \"--test\"\n    assert data[0][\"help\"] == 'Help with \"quotes\", \\\\backslash and unicode \ud83d\ude80'\n\n\ndef test_json_complete_subcommands():\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(help=\"Subcommand one\")\n    def cmd1():\n        pass\n\n    @cli.command(help=\"Subcommand two\")\n    def cmd2():\n        pass\n\n    runner = CliRunner()\n    res = runner.invoke(\n        cli,\n        env={\n            \"_CLI_COMPLETE\": \"json_complete\",\n            \"COMP_WORDS\": \"cli cmd\",\n            \"COMP_CWORD\": \"1\",\n        },\n    )\n    assert res.exit_code == 0\n    data = json.loads(res.output)\n    values = {item[\"value\"]: item[\"help\"] for item in data}\n    assert values == {\"cmd1\": \"Subcommand one\", \"cmd2\": \"Subcommand two\"}\n\n\ndef test_json_complete_custom_completion_type():\n    @click.command()\n    @click.argument(\"path\", type=click.Path())\n    def cli(path):\n        pass\n\n    runner = CliRunner()\n    res = runner.invoke(\n        cli,\n        env={\n            \"_CLI_COMPLETE\": \"json_complete\",\n            \"COMP_WORDS\": \"cli \",\n            \"COMP_CWORD\": \"1\",\n        },\n    )\n    assert res.exit_code == 0\n    data = json.loads(res.output)\n    assert isinstance(data, list)\n    for item in data:\n        assert item[\"type\"] in (\"file\", \"dir\")\n",
+  "test_path": "tests/test_tasksmith_json_shell_completion.py"
+ }
+}

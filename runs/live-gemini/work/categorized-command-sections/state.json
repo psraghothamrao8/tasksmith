@@ -1,0 +1,34 @@
+{
+ "status": "rejected",
+ "slug": "categorized-command-sections",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/decorators.py matched 0 times (must be exactly 1):\ndef group(\n    name: str | None = None,\n    cls: type[Group] | None = None,\n    **attrs: t.Any,\n) -> t.Callable[[t.Callable[..., t.Any]], Group]:"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 1,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/decorators.py matched 0 times (must be exactly 1):\ndef group(\n    name: str | None = None,\n    cls: type[Group] | None = None,\n    **attrs: t.Any,\n) -> t.Callable[[t.Callable[..., t.Any]], Group]:\n    \"\"\"Creates a new :class:`Group` with a function as callback.\n\n    :param name: The name of the group. Defaults to the function name.\n    :param cls: The group class to instantiate. Defaults to :class:`Group`.\n    :param attrs: Additional keyword argu"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/decorators.py matched 0 times (must be exactly 1):\n@t.overload\ndef group(\n    name: str | None = None,\n    cls: type[Group] | None = None,\n    **attrs: t.Any,\n) -> t.Callable[[t.Callable[..., t.Any]], Group]:\n    ...\n\n\n@t.overload\ndef group(\n    name: t.Callable[..., t.Any],\n    cls: type[Group] | None = None,\n    **attrs: t.Any,\n) -> Group:\n    ...\n\n\ndef group(\n    name: str | t.Callable[..., t.Any] | None = None,\n    cls: type[Group] | None = No"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 3,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_basic\"]\nF.......                                                                 [100%]\n=================================== FAILURES ===================================\n_______________________ test_categorized_sections_basic ________________________\n\n    def test_categorized_sections_basic():\n        @click.group(\n            command_sections={\n                \"Admin Commands\": [\"user-add\", \"user-del\"],\n                \"System\": [\"status\"],\n            }\n        )\n        def cli():\n            pass\n    \n        @cli.command()\n        def user_add():\n            \"\"\"Add a user.\"\"\"\n            pass\n    \n        @cli.command()\n        def user_del():\n            \"\"\"Delete a user.\"\"\"\n            pass\n    \n        @cli.command()\n        def status():\n            \"\"\"Check status.\"\"\"\n            pass\n    \n        @cli.command()\n        def help_extra():\n            \"\"\"Extra command.\"\"\"\n            pass\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0\n        output = result.output\n    \n        assert \"Admin Commands:\" in output\n        assert \"System:\" in output\n        assert \"Other Commands:\" in output\n>       assert \"Commands:\" not in output\nE       AssertionError: assert 'Commands:' not in 'Usage: cli ...a command.\\n'\nE         \nE         'Commands:' is contained here:\nE           t.\nE           \nE           Admin Commands:\nE             user-add  Add a user.\nE             user-del  Delete a user....\nE         \nE         ...Full output truncated (6 lines hidden), use '-vv' to show\n\ntests/test_tasksmith_categorized_command_sections.py:43: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_omits_other_commands_when_all_assigned\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_ignores_nonexistent_command\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_omits_hidden_commands\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_fallback_when_none_or_empty\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_empty_section_is_omitted\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_direct_group_instantiation\nPASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_subgroup_decorating\nFAILED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_basic\n1 failed, 7 passed in 0.06s\n"
+   ],
+   "mutation": 1.0
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -425,6 +425,101 @@
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+ 
+     return f
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Iterable[t.Any]],
++    headers: cabc.Iterable[t.Any] | None = None,
++    col_spacing: int = 2,
++    justify: str | cabc.Sequence[str] = "left",
++) -> str:
++    """Formats tabular data into aligned ASCII tables for terminal output.
++
++    :param rows: An iterable of rows, where each row is an iterable of values.
++    :param headers: Optional header row labels.
++    :param col_spacing: Number of spaces between columns.
++    :param justify: Justification mode ('left', 'right', 'center') or sequence
++        of justification modes per column.
++    """
++    from ._termui_impl import strip_ansi
++
++    def cell_len(s: str) -> int:
++        return len(strip_ansi(s))
++
++    all_rows: list[list[str]] = []
++    if headers is not None:
++        all_rows.append([make_str(h) if h is not None else "" for h in headers])
++
++    for row in rows:
++        all_rows.append([make_str(c) if c is not None else "" for c in row])
++
++    if not all_rows:
++        return ""
++
++    num_cols = max(len(r) for r in all_rows)
++    for r in all_rows:
++        if len(r) < num_cols:
++            r.extend([""] * (num_cols - len(r)))
++
++    col_widths = [0] * num_cols
++    for r in all_rows:
++        for i, cell in enumerate(r):
++            pass
++
++    if isinstance(justify, str):
++        just_list = [justify] * num_cols
++    else:
++        just_list = list(justify)
++        if len(just_list) < num_cols:
++            just_list.extend(["left"] * (num_cols - len(just_list)))
++
++    formatted_lines: list[str] = []
++
++    def format_row(row: list[str]) -> str:
++        line_parts = []
++        for i, cell in enumerate(row):
++            w = col_widths[i]
++            t_len = cell_len(cell)
++            pad = max(0, w - t_len)
++            j = just_list[i] if i < len(just_list) else "left"
++
++            if j == "right":
++                cell_str = " " * pad + cell
++            elif j == "center":
++                left_pad = pad // 2
++                right_pad = pad - left_pad
++                cell_str = " " * left_pad + cell + " " * right_pad
++            else:
++                cell_str = cell + " " * pad
++
++            line_parts.append(cell_str)
++
++        return (" " * col_spacing).join(line_parts).rstrip()
++
++    start_idx = 0
++    if headers is not None:
++        formatted_lines.append(format_row(all_rows[0]))
++        sep = (" " * col_spacing).join("-" * col_widths[i] for i in range(num_cols))
++        formatted_lines.append(sep.rstrip())
++        start_idx = 1
++
++    for row in all_rows[start_idx:]:
++        formatted_lines.append(format_row(row))
++
++    return "\n".join(formatted_lines)
++
++
++def echo_table(
++    rows: cabc.Iterable[cabc.Iterable[t.Any]],
++    headers: cabc.Iterable[t.Any] | None = None,
++    file: t.IO[t.Any] | None = None,
++    nl: bool = True,
++    color: bool | None = None,
++    **kwargs: t.Any,
++) -> None:
++    """Format and print tabular data to the terminal via :func:`echo`."""
++    table_str = format_table(rows, headers=headers, **kwargs)
++    echo(table_str, file=file, nl=nl, color=color)
+ 
+ 
+ def format_filename(

@@ -1,0 +1,306 @@
+{
+ "candidates": [
+  {
+   "slug": "delimited-list-param-type",
+   "title": "DelimitedList parameter type for comma-separated values",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "new public API",
+   "summary": "Adds a DelimitedList parameter type to parse separated strings into lists of converted items. This allows CLI authors to accept inputs like '--tags python,cli,tools' or '--ports 80,443' without manually splitting and converting strings in callbacks.",
+   "behaviours": [
+    "Instantiating DelimitedList(item_type=None, delimiter=',', strip=True, min_items=None, max_items=None) parses a string by splitting on delimiter, stripping each element if strip=True, and converting each item using item_type (or click.STRING if None).",
+    "If the input is already a list or tuple, each item is converted through item_type.",
+    "If min_items is provided and fewer items are present after splitting, convert raises BadParameter stating the minimum item requirement.",
+    "If max_items is provided and more items are present, convert raises BadParameter stating the maximum item requirement.",
+    "If converting any element fails, convert raises BadParameter mentioning the element value or index that failed.",
+    "get_metavar returns '{item_metavar}[{delimiter}...]' based on the item type metavar."
+   ],
+   "edge_cases": [
+    "Passing an empty string returns an empty list [] unless min_items is greater than 0, in which case it raises BadParameter.",
+    "Consecutive delimiters (e.g. 'a,,b') produce empty strings that fail conversion if the item_type does not accept empty strings."
+   ],
+   "new_identifiers": [
+    {
+     "name": "DelimitedList",
+     "kind": "class"
+    }
+   ],
+   "files_to_change": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "option-conflicts-with",
+   "title": "Mutual exclusion constraint on Option via conflicts_with",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new option/argument on an existing API",
+   "summary": "Adds a conflicts_with argument to Option and @click.option to declare mutually exclusive options. If a user supplies conflicting options on the command line, Click raises a BadOptionUsage error.",
+   "behaviours": [
+    "Option accepts conflicts_with as a string or sequence of parameter names or option strings (e.g. conflicts_with=['json_output']).",
+    "When parsing options, if an option with conflicts_with is provided (ParameterSource is not DEFAULT) and any conflicting option is also provided (ParameterSource is not DEFAULT), click.BadOptionUsage is raised.",
+    "The error message specifies both option names: 'Option <opt1> cannot be used with <opt2>.'",
+    "Options receiving values from defaults do not trigger conflicts; only explicitly supplied options (command-line, environment variable, or prompt) conflict.",
+    "to_info_dict() on Option includes the conflicts_with list."
+   ],
+   "edge_cases": [
+    "Conflicts are symmetric even if declared on only one option: providing --foo when --bar is declared to conflict with --foo raises BadOptionUsage regardless of argument ordering.",
+    "Flags that default to False do not trigger a conflict when unsupplied on the command line."
+   ],
+   "new_identifiers": [
+    {
+     "name": "conflicts_with",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "option-requires-dependency",
+   "title": "Option dependency validation via requires",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new validation rule with error messages",
+   "summary": "Adds a requires parameter to Option and @click.option to enforce prerequisite options. When an option with prerequisites is supplied without its required companions, Click produces a clear usage error.",
+   "behaviours": [
+    "Option accepts requires as a string or sequence of parameter names or option flags.",
+    "During parameter processing in Command.invoke or handle_parse_result, if an option with requires is provided (source is not DEFAULT), Click verifies that each prerequisite parameter was also provided (source is not DEFAULT).",
+    "If a prerequisite is missing, Click raises click.BadOptionUsage with the message 'Option <opt> requires option <req>.'",
+    "If the dependent option is not provided (or takes its default value), prerequisite checks are skipped.",
+    "to_info_dict() on Option includes the requires list."
+   ],
+   "edge_cases": [
+    "Multiple prerequisites can be declared: all must be satisfied; the first missing prerequisite is reported in the error message.",
+    "Chained dependencies (option A requires B, option B requires C) are validated transitively."
+   ],
+   "new_identifiers": [
+    {
+     "name": "requires",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "categorized-command-sections",
+   "title": "Categorized command sections in Group help formatting",
+   "subsystem": "help and formatting",
+   "change_kind": "opt-in behaviour change of an existing API",
+   "summary": "Allows Group commands to organize subcommands into labeled sections in --help output instead of a single Commands table. Commands not explicitly grouped are automatically placed in an Other Commands section.",
+   "behaviours": [
+    "Group accepts command_sections as a mapping of section title strings to lists of subcommand names.",
+    "In Group.format_commands, if command_sections is provided, subcommands are grouped and rendered under their respective section headings in mapping insertion order.",
+    "Any registered non-hidden subcommand not present in command_sections is rendered in a final 'Other Commands' section.",
+    "Hidden subcommands (hidden=True) are omitted from all sections.",
+    "If command_sections is None or empty, Group formats commands under the traditional single 'Commands' section."
+   ],
+   "edge_cases": [
+    "If all registered subcommands are assigned to defined sections, the 'Other Commands' section is omitted entirely.",
+    "If a command name listed in command_sections does not exist in the Group, it is silently ignored during formatting."
+   ],
+   "new_identifiers": [
+    {
+     "name": "command_sections",
+     "kind": "parameter"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "result-context-and-json",
+   "title": "Context exposure and JSON response parsing in Result",
+   "subsystem": "testing utilities (CliRunner/Result)",
+   "change_kind": "interaction between two components",
+   "summary": "Captures the executed Context on CliRunner Result and adds a json() helper to parse command stdout as JSON. This simplifies CLI unit tests that verify context state or validate JSON-emitting commands.",
+   "behaviours": [
+    "CliRunner.invoke captures the created Context and sets it on Result as result.context.",
+    "If invocation fails before Context creation, result.context is None.",
+    "Result.json(**kwargs) calls json.loads on self.stdout with forwarded kwargs and returns the parsed object.",
+    "If self.stdout is empty or invalid JSON, Result.json() raises ValueError containing the JSON decode error and a repr of stdout."
+   ],
+   "edge_cases": [
+    "Commands that write non-JSON text before or after valid JSON cause Result.json() to raise ValueError.",
+    "When standalone_mode=False and the command aborts, result.context retains the state prior to aborting."
+   ],
+   "new_identifiers": [
+    {
+     "name": "context",
+     "kind": "attribute"
+    },
+    {
+     "name": "json",
+     "kind": "function"
+    }
+   ],
+   "files_to_change": [
+    "src/click/testing.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "slug": "terminal-table-formatting",
+   "title": "format_table and echo_table for columnar terminal output",
+   "subsystem": "terminal UI and utils",
+   "change_kind": "new public API",
+   "summary": "Introduces format_table and echo_table to format tabular data into aligned ASCII tables for terminal output. Widths are measured using term_len so ANSI-styled text aligns accurately without breaking column layouts.",
+   "behaviours": [
+    "click.format_table(rows, headers=None, col_spacing=2, justify='left') returns a multiline string with columns aligned.",
+    "If headers is provided, an underlined separator row of dashes (-) matching each column width is printed below the header row.",
+    "justify accepts 'left', 'right', 'center', or a sequence of such strings specifying alignment per column.",
+    "Cell widths are measured with term_len, properly ignoring ANSI escape sequences in styled cells.",
+    "click.echo_table(rows, headers=None, file=None, nl=True, color=None, **kwargs) calls format_table and writes output via click.echo."
+   ],
+   "edge_cases": [
+    "Rows with fewer cells than the column count are padded with empty strings.",
+    "Rows containing None values render None as an empty cell without throwing AttributeError."
+   ],
+   "new_identifiers": [
+    {
+     "name": "format_table",
+     "kind": "function"
+    },
+    {
+     "name": "echo_table",
+     "kind": "function"
+    }
+   ],
+   "files_to_change": [
+    "src/click/utils.py",
+    "src/click/__init__.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "json-shell-completion",
+   "title": "JsonComplete shell completion handler for IDE and GUI integrations",
+   "subsystem": "shell completion",
+   "change_kind": "new public API",
+   "summary": "Adds a JsonComplete shell completion class that formats completion candidates as a JSON array of objects. This allows external tools, IDE extensions, and GUI runners to query Click for structured completion items.",
+   "behaviours": [
+    "JsonComplete is registered as a completion class under the name 'json' via add_completion_class.",
+    "When invoked with _<PROG>_COMPLETE=json_complete, complete() runs and outputs a JSON array string to stdout.",
+    "Each completion item is serialized as a JSON object with keys 'value' (string), 'type' (string), and 'help' (string or null).",
+    "JsonComplete.format_completion(item) returns a dictionary representation {'value': item.value, 'type': item.type, 'help': item.help}.",
+    "JsonComplete.source() returns an empty string or notice that completion is invoked directly via environment variables."
+   ],
+   "edge_cases": [
+    "When there are no matching completions, complete() outputs '[]' followed by a newline.",
+    "Help strings containing special characters or newlines are properly escaped by the JSON serializer."
+   ],
+   "new_identifiers": [
+    {
+     "name": "JsonComplete",
+     "kind": "class"
+    }
+   ],
+   "files_to_change": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "slug": "group-subcommand-aliases",
+   "title": "Native subcommand aliases in Group",
+   "subsystem": "context and invocation",
+   "change_kind": "interaction between two components",
+   "summary": "Adds native alias support to Group and @group.command, allowing subcommands to have alternative shorthand names (e.g. 'co' for 'checkout'). Aliases are resolved during invocation, displayed in help, and completed in shell completion.",
+   "behaviours": [
+    "Group accepts aliases as a dict[str, str] mapping alias names to canonical subcommand names.",
+    "The Group.command decorator accepts aliases as a list or tuple of string aliases.",
+    "Group.get_command(ctx, cmd_name) checks aliases if cmd_name is not found in commands, returning the canonical Command.",
+    "Group.resolve_command(ctx, args) resolves alias names to the canonical command name.",
+    "Group.add_alias(alias, cmd_name) registers an alias dynamically; raises ValueError if cmd_name is not registered.",
+    "Group.shell_complete includes registered aliases with help text indicating 'Alias for <canonical>'."
+   ],
+   "edge_cases": [
+    "If an alias has the same name as an existing registered command, the actual command takes precedence over the alias.",
+    "Invoking an alias passes the canonical command name to ctx.invoked_subcommand."
+   ],
+   "new_identifiers": [
+    {
+     "name": "aliases",
+     "kind": "parameter"
+    },
+    {
+     "name": "add_alias",
+     "kind": "function"
+    }
+   ],
+   "files_to_change": [
+    "src/click/core.py"
+   ],
+   "difficulty": "medium"
+  }
+ ],
+ "screening": [
+  {
+   "slug": "delimited-list-param-type",
+   "subsystem": "types (ParamType conversions)",
+   "change_kind": "new public API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "option-conflicts-with",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new option/argument on an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "option-requires-dependency",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "change_kind": "new validation rule with error messages",
+   "novelty_problems": []
+  },
+  {
+   "slug": "categorized-command-sections",
+   "subsystem": "help and formatting",
+   "change_kind": "opt-in behaviour change of an existing API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "result-context-and-json",
+   "subsystem": "testing utilities (CliRunner/Result)",
+   "change_kind": "interaction between two components",
+   "novelty_problems": []
+  },
+  {
+   "slug": "terminal-table-formatting",
+   "subsystem": "terminal UI and utils",
+   "change_kind": "new public API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "json-shell-completion",
+   "subsystem": "shell completion",
+   "change_kind": "new public API",
+   "novelty_problems": []
+  },
+  {
+   "slug": "group-subcommand-aliases",
+   "subsystem": "context and invocation",
+   "change_kind": "interaction between two components",
+   "novelty_problems": []
+  }
+ ],
+ "chosen": [
+  "delimited-list-param-type",
+  "option-conflicts-with",
+  "result-context-and-json",
+  "categorized-command-sections",
+  "terminal-table-formatting",
+  "json-shell-completion",
+  "group-subcommand-aliases"
+ ]
+}

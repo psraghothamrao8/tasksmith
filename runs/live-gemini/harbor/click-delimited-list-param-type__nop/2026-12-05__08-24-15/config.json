@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__08-24-15",
+    "jobs_dir": "runs/live-gemini/harbor/click-delimited-list-param-type__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/live-gemini/tasks/click-delimited-list-param-type"
+        }
+    ]
+}

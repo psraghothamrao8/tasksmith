@@ -158,9 +158,10 @@ class LLM:
                     cand = data["candidates"][0]
                     parts = cand["content"].get("parts", [])
                     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-                    if cand.get("finishReason") == "MAX_TOKENS":
-                        # A truncated answer is worse than none: never cache it.
-                        raise ValueError(f"answer truncated at {len(text)} chars (MAX_TOKENS)")
+                    reason = cand.get("finishReason", "STOP")
+                    if reason != "STOP":
+                        # A truncated or blocked answer is worse than none: never cache it.
+                        raise ValueError(f"answer ended early at {len(text)} chars ({reason})")
                     if model != self.model:
                         print(f"[llm] {self.model} unavailable, answered by {model}", flush=True)
                     self.served_by = data.get("modelVersion", model)

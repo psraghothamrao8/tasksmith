@@ -1,0 +1,316 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_format_table_basic ____________________________
+
+    def test_format_table_basic():
+        rows = [["Alice", "24"], ["Bob", "30"]]
+>       result = click.format_table(rows)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24'], ['Bob', '30']], headers = None, col_spacing = 2
+justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+__________________________ test_format_table_headers ___________________________
+
+    def test_format_table_headers():
+        rows = [["Alice", "24"], ["Bob", "30"]]
+>       result = click.format_table(rows, headers=["Name", "Age"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24'], ['Bob', '30']], headers = ['Name', 'Age']
+col_spacing = 2, justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+________________________ test_format_table_col_spacing _________________________
+
+    def test_format_table_col_spacing():
+        rows = [["a", "b"], ["c", "d"]]
+>       result = click.format_table(rows, col_spacing=4)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['a', 'b'], ['c', 'd']], headers = None, col_spacing = 4
+justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+_______________________ test_format_table_justify_string _______________________
+
+    def test_format_table_justify_string():
+        rows = [["Alice", "24"], ["Bob", "300"]]
+>       result = click.format_table(rows, justify="right")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24'], ['Bob', '300']], headers = None, col_spacing = 2
+justify = 'right'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+_____________________ test_format_table_justify_per_column _____________________
+
+    def test_format_table_justify_per_column():
+        rows = [["Alice", "24", "NYC"], ["Bob", "300", "LA"]]
+        headers = ["Name", "Age", "City"]
+>       result = click.format_table(rows, headers=headers, justify=["left", "right", "center"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24', 'NYC'], ['Bob', '300', 'LA']]
+headers = ['Name', 'Age', 'City'], col_spacing = 2
+justify = ['left', 'right', 'center']
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+________________________ test_format_table_ansi_lengths ________________________
+
+    def test_format_table_ansi_lengths():
+        styled_cell = click.style("Admin", fg="green")
+        rows = [["Alice", styled_cell]]
+>       result = click.format_table(rows, headers=["Name", "Role"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '\x1b[32mAdmin\x1b[0m']], headers = ['Name', 'Role']
+col_spacing = 2, justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+_____________________ test_format_table_padding_short_rows _____________________
+
+    def test_format_table_padding_short_rows():
+        rows = [["Alice", "24", "Engineer"], ["Bob"]]
+>       result = click.format_table(rows)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24', 'Engineer'], ['Bob']], headers = None, col_spacing = 2
+justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+________________________ test_format_table_none_values _________________________
+
+    def test_format_table_none_values():
+        rows = [["Alice", None], [None, "30"]]
+>       result = click.format_table(rows, headers=["Name", "Age"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_terminal_table_formatting.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', None], [None, '30']], headers = ['Name', 'Age']
+col_spacing = 2, justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+____________________________ test_echo_table_basic _____________________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x749675127d10>
+
+    def test_echo_table_basic(capsys):
+        rows = [["Alice", "24"], ["Bob", "30"]]
+>       click.echo_table(rows, headers=["Name", "Age"])
+
+tests/test_tasksmith_terminal_table_formatting.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/utils.py:518: in echo_table
+    table_str = format_table(rows, headers=headers, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [['Alice', '24'], ['Bob', '30']], headers = ['Name', 'Age']
+col_spacing = 2, justify = 'left'
+
+    def format_table(
+        rows: cabc.Iterable[cabc.Iterable[t.Any]],
+        headers: cabc.Iterable[t.Any] | None = None,
+        col_spacing: int = 2,
+        justify: str | cabc.Sequence[str] = "left",
+    ) -> str:
+        """Formats tabular data into aligned ASCII tables for terminal output.
+    
+        :param rows: An iterable of rows, where each row is an iterable of values.
+        :param headers: Optional header row labels.
+        :param col_spacing: Number of spaces between columns.
+        :param justify: Justification mode ('left', 'right', 'center') or sequence
+            of justification modes per column.
+        """
+>       from .termui import term_len
+E       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)
+
+src/click/utils.py:444: ImportError
+__________________________ test_echo_table_cli_runner __________________________
+
+    def test_echo_table_cli_runner():
+        @click.command()
+        def cli():
+            rows = [["x", "y"]]
+            click.echo_table(rows, headers=["A", "B"], col_spacing=3)
+    
+        runner = CliRunner()
+        result = runner.invoke(cli)
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result ImportError("cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)")>.exit_code
+
+tests/test_tasksmith_terminal_table_formatting.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic
+FAILED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner
+10 failed in 0.18s

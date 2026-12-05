@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/live-gemini/tasks/click-delimited-list-param-type"
+    },
+    "trial_name": "click-delimited-list-param-type__oTz9kaP",
+    "trials_dir": "runs/live-gemini/harbor/click-delimited-list-param-type__nop/2026-12-05__08-24-15",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3623d91e-edc3-41a8-94c7-7f2587e9358c"
+}

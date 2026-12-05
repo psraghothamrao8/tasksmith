@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/live-gemini/harbor/click-delimited-list-param-type__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/live-gemini/tasks/click-delimited-list-param-type"
+        }
+    ]
+}

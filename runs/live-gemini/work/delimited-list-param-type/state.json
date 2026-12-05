@@ -1,0 +1,257 @@
+{
+ "status": "accepted",
+ "slug": "delimited-list-param-type",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\"]\n.......F....                                                             [100%]\n=================================== FAILURES ===================================\n_________________________ test_delimited_list_metavar __________________________\n\n    def test_delimited_list_metavar():\n        param_type = click.DelimitedList(item_type=int)\n        @click.command()\n        @click.option(\"--vals\", type=param_type)\n        def cli(vals):\n            pass\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--help\"])\n>       assert \"INTEGER[,...]\" in result.output\nE       AssertionError: assert 'INTEGER[,...]' in 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --vals DELIMITED INTEGER\\n  --help                    Show this message and exit.\\n'\nE        +  where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --vals DELIMITED INTEGER\\n  --help                    Show this message and exit.\\n' = <Result okay>.output\n\ntests/test_tasksmith_delimited_list_param_type.py:49: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string\nFAILED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\n1 failed, 11 passed in 0.06s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 1,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\"]\n.......F....                                                             [100%]\n=================================== FAILURES ===================================\n_________________________ test_delimited_list_metavar __________________________\n\n    def test_delimited_list_metavar():\n        param_type = click.DelimitedList(item_type=int)\n    \n        @click.command()\n        @click.option(\"--vals\", type=param_type)\n        def cli(vals):\n            pass\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--help\"])\n>       assert \"INTEGER[,...]\" in result.output\nE       assert 'INTEGER[,...]' in ''\nE        +  where '' = <Result TypeError(\"DelimitedList.get_metavar() got an unexpected keyword argument 'ctx'\")>.output\n\ntests/test_tasksmith_delimited_list_param_type.py:57: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string\nFAILED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\n1 failed, 11 passed in 0.14s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\"]\n.......F....                                                             [100%]\n=================================== FAILURES ===================================\n_________________________ test_delimited_list_metavar __________________________\n\n    def test_delimited_list_metavar():\n        param_type = click.DelimitedList(item_type=int)\n    \n        @click.command()\n        @click.option(\"--vals\", type=param_type)\n        def cli(vals):\n            pass\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--help\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"ParamType.get_metavar() missing 1 required positional argument: 'ctx'\")>.exit_code\n\ntests/test_tasksmith_delimited_list_param_type.py:57: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters\nPASSED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string\nFAILED tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar\n1 failed, 11 passed in 0.14s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 3,
+   "problems": [],
+   "mutation": 1.0
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string",
+   "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 24,
+   "killed": 24,
+   "score": 1.0,
+   "detail": [
+    {
+     "file": "src/click/__init__.py",
+     "line": 58,
+     "op": "delete-statement",
+     "original": "from .types import DelimitedList as DelimitedList",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1278,
+     "op": "True->False",
+     "original": "strip: bool = True,",
+     "mutated": "strip: bool = False,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1282,
+     "op": "delete-statement",
+     "original": "self.item_type: ParamType[t.Any] = convert_type(item_type)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1283,
+     "op": "delete-statement",
+     "original": "self.delimiter = delimiter",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1284,
+     "op": "delete-statement",
+     "original": "self.strip = strip",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1285,
+     "op": "delete-statement",
+     "original": "self.min_items = min_items",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1286,
+     "op": "delete-statement",
+     "original": "self.max_items = max_items",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1300,
+     "op": "return->None",
+     "original": "return f\"delimited {self.item_type.name}\"",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1303,
+     "op": "delete-statement",
+     "original": "item_metavar = None",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1306,
+     "op": "delete-statement",
+     "original": "item_metavar = self.item_type.get_metavar(param, **kwargs)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1309,
+     "op": "delete-statement",
+     "original": "item_metavar = self.item_type.get_metavar(param)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1311,
+     "op": "delete-statement",
+     "original": "pass",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1313,
+     "op": "is None->is not None",
+     "original": "if item_metavar is None:",
+     "mutated": "if item_metavar is not None:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1314,
+     "op": "delete-statement",
+     "original": "item_metavar = self.item_type.name.upper()",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1316,
+     "op": "return->None",
+     "original": "return f\"{item_metavar}[{self.delimiter}...]\"",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1322,
+     "op": "delete-statement",
+     "original": "items = list(value)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1324,
+     "op": "not->",
+     "original": "if not value:",
+     "mutated": "if value:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1325,
+     "op": "delete-statement",
+     "original": "items = []",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1327,
+     "op": "delete-statement",
+     "original": "items = value.split(self.delimiter)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1329,
+     "op": "delete-statement",
+     "original": "items = [item.strip() for item in items]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1331,
+     "op": "delete-statement",
+     "original": "items = [value]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1333,
+     "op": "delete-statement",
+     "original": "result = [self.item_type(item, param, ctx) for item in items]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1334,
+     "op": "delete-statement",
+     "original": "len_result = len(result)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/types.py",
+     "line": 1336,
+     "op": "is not None->is None",
+     "original": "if self.min_items is not None and len_result < self.min_items:",
+     "mutated": "if self.min_items is None and len_result < self.min_items:",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "gemini-3-flash-preview, gemini-3.6-flash",
+ "built": {
+  "instruction": "Add a `DelimitedList` parameter type to `click.types`. This type allows CLI authors to accept a single string that contains multiple values separated by a delimiter (like a comma), and automatically converts them into a list of items.\n\n### Public API\nThe class `DelimitedList` should be available in `click` and `click.types`.\n\n```python\nclass DelimitedList(ParamType[list[_ValueT_co], _InputT_contra]):\n    def __init__(\n        self,\n        item_type: type | ParamType[t.Any] | None = None,\n        delimiter: str = \",\",\n        strip: bool = True,\n        min_items: int | None = None,\n        max_items: int | None = None,\n    ) -> None: ...\n```\n\n### Behaviors\n1.  **Splitting and Stripping**: It splits the input string by the `delimiter`. If `strip` is `True` (default), it strips whitespace from each resulting item.\n2.  **Item Conversion**: Each item is converted using `item_type`. If `item_type` is `None`, it defaults to `click.STRING`. Types passed as Python types (e.g. `int`, `str`) should be converted via `click.types.convert_type`.\n3.  **Input Types**:\n    - If the input is a string, it is split and converted.\n    - If the input is already a list or tuple, each item is converted through `item_type`.\n    - An empty string returns an empty list `[]`.\n4.  **Constraints**:\n    - If `min_items` is set and the resulting list has fewer items, it raises `BadParameter`.\n    - If `max_items` is set and the resulting list has more items, it raises `BadParameter`.\n5.  **Error Messages**:\n    - Minimum items: Uses `ngettext` with message formatting:\n      - Singular (1 count needed): `\"{min_items} items are required, but {len_result} was given.\"`\n      - Plural (other counts): `\"{min_items} items are required, but {len_result} were given.\"`\n    - Maximum items: Uses `ngettext` with message formatting:\n      - Singular (1 count actual): `\"{max_items} items are allowed, but {len_result} was given.\"`\n      - Plural (other counts): `\"{max_items} items are allowed, but {len_result} were given.\"`\n    - Item conversion failure: If an item fails conversion, the error from the underlying type is propagated.\n6.  **Metavar**: `get_metavar(self, param: Parameter, **kwargs: t.Any)` returns `{item_metavar}[{delimiter}...]`. `item_metavar` is `self.item_type.get_metavar(...)` or `self.item_type.name.upper()` if `get_metavar` returns `None`. For example, for `int` and comma, it returns `INTEGER[,...]`.\n\n### Example\n```python\n@click.command()\n@click.option(\"--tags\", type=click.DelimitedList(item_type=str))\ndef my_cmd(tags):\n    click.echo(f\"Tags: {tags}\")\n\n# Usage: my_cmd --tags \"python, cli , tools\"\n# Output: Tags: ['python', 'cli', 'tools']\n```\n",
+  "diff": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..34be2d9 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -55,6 +55,7 @@ from .termui import style as style\n from .termui import unstyle as unstyle\n from .types import BOOL as BOOL\n from .types import Choice as Choice\n+from .types import DelimitedList as DelimitedList\n from .types import DateTime as DateTime\n from .types import File as File\n from .types import FLOAT as FLOAT\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..bc80265 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1255,6 +1255,109 @@ class TupleInfoDict(ParamTypeInfoDict):\n     types: cabc.Sequence[ParamTypeInfoDict]\n \n \n+class DelimitedList(ParamType[list[_ValueT_co], _InputT_contra]):\n+    \"\"\"A type that splits a string by a delimiter and converts each item.\n+\n+    :param item_type: The type to convert each item to. Defaults to\n+        :data:`STRING`.\n+    :param delimiter: The separator between items. Defaults to ``\",\"``.\n+    :param strip: Whether to strip whitespace from each item before\n+        conversion. Defaults to ``True``.\n+    :param min_items: If provided, conversion fails if there are fewer\n+        than this many items.\n+    :param max_items: If provided, conversion fails if there are more\n+        than this many items.\n+\n+    .. versionadded:: 8.5\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        item_type: type | ParamType[t.Any] | None = None,\n+        delimiter: str = \",\",\n+        strip: bool = True,\n+        min_items: int | None = None,\n+        max_items: int | None = None,\n+    ) -> None:\n+        self.item_type: ParamType[t.Any] = convert_type(item_type)\n+        self.delimiter = delimiter\n+        self.strip = strip\n+        self.min_items = min_items\n+        self.max_items = max_items\n+\n+    def to_info_dict(self) -> ParamTypeInfoDict:\n+        return {\n+            \"item_type\": self.item_type.to_info_dict(),\n+            \"delimiter\": self.delimiter,\n+            \"strip\": self.strip,\n+            \"min_items\": self.min_items,\n+            \"max_items\": self.max_items,\n+            **super().to_info_dict(),\n+        }\n+\n+    @property\n+    def name(self) -> str:\n+        return f\"delimited {self.item_type.name}\"\n+\n+    def get_metavar(self, param: Parameter, **kwargs: t.Any) -> str | None:\n+        item_metavar = None\n+        if hasattr(self.item_type, \"get_metavar\"):\n+            try:\n+                item_metavar = self.item_type.get_metavar(param, **kwargs)\n+            except TypeError:\n+                try:\n+                    item_metavar = self.item_type.get_metavar(param)\n+                except TypeError:\n+                    pass\n+\n+        if item_metavar is None:\n+            item_metavar = self.item_type.name.upper()\n+\n+        return f\"{item_metavar}[{self.delimiter}...]\"\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> list[_ValueT_co]:\n+        if isinstance(value, (list, tuple)):\n+            items = list(value)\n+        elif isinstance(value, str):\n+            if not value:\n+                items = []\n+            else:\n+                items = value.split(self.delimiter)\n+                if self.strip:\n+                    items = [item.strip() for item in items]\n+        else:\n+            items = [value]\n+\n+        result = [self.item_type(item, param, ctx) for item in items]\n+        len_result = len(result)\n+\n+        if self.min_items is not None and len_result < self.min_items:\n+            self.fail(\n+                ngettext(\n+                    \"{min_items} items are required, but {len_result} was given.\",\n+                    \"{min_items} items are required, but {len_result} were given.\",\n+                    len_result,\n+                ).format(min_items=self.min_items, len_result=len_result),\n+                param,\n+                ctx,\n+            )\n+\n+        if self.max_items is not None and len_result > self.max_items:\n+            self.fail(\n+                ngettext(\n+                    \"{max_items} items are allowed, but {len_result} was given.\",\n+                    \"{max_items} items are allowed, but {len_result} were given.\",\n+                    len_result,\n+                ).format(max_items=self.max_items, len_result=len_result),\n+                param,\n+                ctx,\n+            )\n+\n+        return result\n+\n+\n class Tuple(CompositeParamType[tuple[t.Any, ...]]):\n     \"\"\"The default behavior of Click is to apply a type on a value directly.\n     This works well in most cases, except for when `nargs` is set to a fixed\n",
+  "tests": "import click\nimport pytest\nfrom click.testing import CliRunner\n\n\ndef test_delimited_list_basic():\n    param_type = click.DelimitedList(item_type=int)\n    assert param_type.convert(\"1, 2, 3\", None, None) == [1, 2, 3]\n\n\ndef test_delimited_list_no_strip():\n    param_type = click.DelimitedList(item_type=str, strip=False)\n    assert param_type.convert(\"a, b ,c\", None, None) == [\"a\", \" b \", \"c\"]\n\n\ndef test_delimited_list_custom_delimiter():\n    param_type = click.DelimitedList(item_type=str, delimiter=\";\")\n    assert param_type.convert(\"a;b;c\", None, None) == [\"a\", \"b\", \"c\"]\n\n\ndef test_delimited_list_empty_string():\n    param_type = click.DelimitedList(item_type=int)\n    assert param_type.convert(\"\", None, None) == []\n\n\ndef test_delimited_list_min_items():\n    param_type = click.DelimitedList(item_type=int, min_items=2)\n    with pytest.raises(click.BadParameter) as excinfo:\n        param_type.convert(\"1\", None, None)\n    assert \"2 items are required, but 1 was given.\" in str(excinfo.value)\n\n\ndef test_delimited_list_max_items():\n    param_type = click.DelimitedList(item_type=int, max_items=2)\n    with pytest.raises(click.BadParameter) as excinfo:\n        param_type.convert(\"1,2,3\", None, None)\n    assert \"2 items are allowed, but 3 were given.\" in str(excinfo.value)\n\n\ndef test_delimited_list_item_error():\n    param_type = click.DelimitedList(item_type=int)\n    with pytest.raises(click.BadParameter) as excinfo:\n        param_type.convert(\"1,foo,3\", None, None)\n    assert \"'foo' is not a valid integer.\" in str(excinfo.value)\n\n\ndef test_delimited_list_metavar():\n    param_type = click.DelimitedList(item_type=int)\n\n    @click.command()\n    @click.option(\"--vals\", type=param_type)\n    def cli(vals):\n        pass\n\n    runner = CliRunner()\n    result = runner.invoke(cli, [\"--help\"])\n    assert result.exit_code == 0\n    assert \"INTEGER[,...]\" in result.output\n\n\ndef test_delimited_list_already_list():\n    param_type = click.DelimitedList(item_type=int)\n    assert param_type.convert([\"1\", 2, \"3\"], None, None) == [1, 2, 3]\n\n\ndef test_delimited_list_cli_integration():\n    @click.command()\n    @click.option(\"--tags\", type=click.DelimitedList(item_type=str))\n    def cli(tags):\n        click.echo(f\"tags={'|'.join(tags)}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, [\"--tags\", \"  red, green , blue \"])\n    assert result.exit_code == 0\n    assert result.output == \"tags=red|green|blue\\n\"\n\n\ndef test_delimited_list_consecutive_delimiters():\n    param_type = click.DelimitedList(item_type=str)\n    assert param_type.convert(\"a,,b\", None, None) == [\"a\", \"\", \"b\"]\n\n    param_type_int = click.DelimitedList(item_type=int)\n    with pytest.raises(click.BadParameter):\n        param_type_int.convert(\"1,,2\", None, None)\n\n\ndef test_delimited_list_min_items_empty_string():\n    param_type = click.DelimitedList(item_type=int, min_items=1)\n    with pytest.raises(click.BadParameter) as excinfo:\n        param_type.convert(\"\", None, None)\n    assert \"1 items are required, but 0 were given.\" in str(excinfo.value)\n",
+  "test_path": "tests/test_tasksmith_delimited_list_param_type.py"
+ }
+}

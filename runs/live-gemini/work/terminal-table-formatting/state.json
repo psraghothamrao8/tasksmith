@@ -1,0 +1,255 @@
+{
+ "status": "accepted",
+ "slug": "terminal-table-formatting",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "could not apply the answer: answer is missing <instruction> or <tests>"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 1,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic\", \"tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows\"]\ntify = 'left'\n\n    def format_table(\n        rows: cabc.Iterable[cabc.Iterable[t.Any]],\n        headers: cabc.Iterable[t.Any] | None = None,\n        col_spacing: int = 2,\n        justify: str | cabc.Sequence[str] = \"left\",\n    ) -> str:\n        \"\"\"Formats tabular data into aligned ASCII tables for terminal output.\n    \n        :param rows: An iterable of rows, where each row is an iterable of values.\n        :param headers: Optional header row labels.\n        :param col_spacing: Number of spaces between columns.\n        :param justify: Justification mode ('left', 'right', 'center') or sequence\n            of justification modes per column.\n        \"\"\"\n>       from .termui import term_len\nE       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)\n\nsrc/click/utils.py:444: ImportError\n____________________________ test_echo_table_basic _____________________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x734744af62a0>\n\n    def test_echo_table_basic(capsys):\n        rows = [[\"Alice\", \"24\"], [\"Bob\", \"30\"]]\n>       click.echo_table(rows, headers=[\"Name\", \"Age\"])\n\ntests/test_tasksmith_terminal_table_formatting.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/click/utils.py:518: in echo_table\n    table_str = format_table(rows, headers=headers, **kwargs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nrows = [['Alice', '24'], ['Bob', '30']], headers = ['Name', 'Age']\ncol_spacing = 2, justify = 'left'\n\n    def format_table(\n        rows: cabc.Iterable[cabc.Iterable[t.Any]],\n        headers: cabc.Iterable[t.Any] | None = None,\n        col_spacing: int = 2,\n        justify: str | cabc.Sequence[str] = \"left\",\n    ) -> str:\n        \"\"\"Formats tabular data into aligned ASCII tables for terminal output.\n    \n        :param rows: An iterable of rows, where each row is an iterable of values.\n        :param headers: Optional header row labels.\n        :param col_spacing: Number of spaces between columns.\n        :param justify: Justification mode ('left', 'right', 'center') or sequence\n            of justification modes per column.\n        \"\"\"\n>       from .termui import term_len\nE       ImportError: cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)\n\nsrc/click/utils.py:444: ImportError\n__________________________ test_echo_table_cli_runner __________________________\n\n    def test_echo_table_cli_runner():\n        @click.command()\n        def cli():\n            rows = [[\"x\", \"y\"]]\n            click.echo_table(rows, headers=[\"A\", \"B\"], col_spacing=3)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli)\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result ImportError(\"cannot import name 'term_len' from 'click.termui' (/app/src/click/termui.py)\")>.exit_code\n\ntests/test_tasksmith_terminal_table_formatting.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner\n10 failed in 0.19s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "feature tests fail with the reference patch: [\"tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column\", \"tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values\"]\ntify_per_column _____________________\n\n    def test_format_table_justify_per_column():\n        rows = [[\"Alice\", \"24\", \"NYC\"], [\"Bob\", \"300\", \"LA\"]]\n        headers = [\"Name\", \"Age\", \"City\"]\n        result = click.format_table(rows, headers=headers, justify=[\"left\", \"right\", \"center\"])\n        expected = \"Name   Age  City\\n----   ---  ----\\nAlice   24  NYC\\nBob    300   LA\"\n>       assert result == expected\nE       AssertionError: assert 'Name   Age  ...b    300   LA' == 'Name   Age  ...b    300   LA'\nE         \nE         Skipping 34 identical trailing characters in diff, use -v to show\nE           Name   Age  City\nE         - ----   ---  --\nE         ?     ^\nE         + -----  ---  --\nE         ?     ^\n\ntests/test_tasksmith_terminal_table_formatting.py:38: AssertionError\n________________________ test_format_table_ansi_lengths ________________________\n\n    def test_format_table_ansi_lengths():\n        styled_cell = click.style(\"Admin\", fg=\"green\")\n        rows = [[\"Alice\", styled_cell]]\n        result = click.format_table(rows, headers=[\"Name\", \"Role\"])\n        expected_header = \"Name   Role\\n----   ----\"\n>       assert result.startswith(expected_header)\nE       AssertionError: assert False\nE        +  where False = <built-in method startswith of str object at 0x74f82551e310>('Name   Role\\n----   ----')\nE        +    where <built-in method startswith of str object at 0x74f82551e310> = 'Name   Role\\n-----  -----\\nAlice  \\x1b[32mAdmin\\x1b[0m'.startswith\n\ntests/test_tasksmith_terminal_table_formatting.py:46: AssertionError\n________________________ test_format_table_none_values _________________________\n\n    def test_format_table_none_values():\n        rows = [[\"Alice\", None], [None, \"30\"]]\n        result = click.format_table(rows, headers=[\"Name\", \"Age\"])\n>       assert [line.rstrip() for line in result.splitlines()] == [\"Name   Age\", \"----   ---\", \"Alice\", \"       30\"]\nE       AssertionError: assert ['Name   Age'..., '       30'] == ['Name   Age'..., '       30']\nE         \nE         At index 1 diff: '-----  ---' != '----   ---'\nE         Use -v to get more diff\n\ntests/test_tasksmith_terminal_table_formatting.py:62: AssertionError\n____________________________ test_echo_table_basic _____________________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x74f8256545c0>\n\n    def test_echo_table_basic(capsys):\n        rows = [[\"Alice\", \"24\"], [\"Bob\", \"30\"]]\n        click.echo_table(rows, headers=[\"Name\", \"Age\"])\n        captured = capsys.readouterr()\n        expected = \"Name   Age\\n----   ---\\nAlice  24\\nBob    30\\n\"\n>       assert captured.out == expected\nE       AssertionError: assert 'Name   Age\\n...\\nBob    30\\n' == 'Name   Age\\n...\\nBob    30\\n'\nE         \nE           Name   Age\nE         - ----   ---\nE         ?     ^\nE         + -----  ---\nE         ?     ^\nE           Alice  24\nE           Bob    30\n\ntests/test_tasksmith_terminal_table_formatting.py:70: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic\nPASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing\nPASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string\nPASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows\nPASSED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values\nFAILED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic\n5 failed, 5 passed in 0.08s\n"
+   ],
+   "mutation": 1.0
+  },
+  {
+   "attempt": 3,
+   "problems": [],
+   "mutation": 1.0
+  }
+ ],
+ "report": {
+  "ok": true,
+  "problems": [],
+  "fail_to_pass": [
+   "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values",
+   "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows"
+  ],
+  "regressions": [],
+  "mutation": {
+   "total": 24,
+   "killed": 24,
+   "score": 1.0,
+   "detail": [
+    {
+     "file": "src/click/__init__.py",
+     "line": 71,
+     "op": "delete-statement",
+     "original": "from .utils import echo_table as echo_table",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/__init__.py",
+     "line": 73,
+     "op": "delete-statement",
+     "original": "from .utils import format_table as format_table",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 433,
+     "op": "const 2->3",
+     "original": "col_spacing: int = 2,",
+     "mutated": "col_spacing: int = 3,",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 444,
+     "op": "delete-statement",
+     "original": "from ._termui_impl import strip_ansi",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 447,
+     "op": "return->None",
+     "original": "return len(strip_ansi(s))",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 449,
+     "op": "delete-statement",
+     "original": "all_rows: list[list[str]] = []",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 450,
+     "op": "not->",
+     "original": "if headers is not None:",
+     "mutated": "if headers is None:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 451,
+     "op": "delete-statement",
+     "original": "all_rows.append([make_str(h) if h is not None else \"\" for h in headers])",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 454,
+     "op": "is not None->is None",
+     "original": "all_rows.append([make_str(c) if c is not None else \"\" for c in row])",
+     "mutated": "all_rows.append([make_str(c) if c is None else \"\" for c in row])",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 456,
+     "op": "not->",
+     "original": "if not all_rows:",
+     "mutated": "if all_rows:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 457,
+     "op": "return->None",
+     "original": "return \"\"",
+     "mutated": "return None",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 459,
+     "op": "delete-statement",
+     "original": "num_cols = max(len(r) for r in all_rows)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 461,
+     "op": "<->>=",
+     "original": "if len(r) < num_cols:",
+     "mutated": "if len(r) >= num_cols:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 462,
+     "op": "delete-statement",
+     "original": "r.extend([\"\"] * (num_cols - len(r)))",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 464,
+     "op": "delete-statement",
+     "original": "col_widths = [0] * num_cols",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 467,
+     "op": "delete-statement",
+     "original": "col_widths[i] = max(col_widths[i], cell_len(cell))",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 470,
+     "op": "delete-statement",
+     "original": "just_list = [justify] * num_cols",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 472,
+     "op": "delete-statement",
+     "original": "just_list = list(justify)",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 473,
+     "op": "<->>=",
+     "original": "if len(just_list) < num_cols:",
+     "mutated": "if len(just_list) >= num_cols:",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 474,
+     "op": "delete-statement",
+     "original": "just_list.extend([\"left\"] * (num_cols - len(just_list)))",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 476,
+     "op": "delete-statement",
+     "original": "formatted_lines: list[str] = []",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 479,
+     "op": "delete-statement",
+     "original": "line_parts = []",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 481,
+     "op": "delete-statement",
+     "original": "w = col_widths[i]",
+     "mutated": "pass",
+     "result": "KILLED"
+    },
+    {
+     "file": "src/click/utils.py",
+     "line": 482,
+     "op": "delete-statement",
+     "original": "t_len = cell_len(cell)",
+     "mutated": "pass",
+     "result": "KILLED"
+    }
+   ]
+  }
+ },
+ "model": "gemini-3.6-flash",
+ "built": {
+  "instruction": "Add `format_table` and `echo_table` utility functions to format tabular data into aligned ASCII table text for terminal output.\n\n### Motivation\n\nDisplaying tabular data nicely in CLI applications is a common pattern. Adding utility functions `format_table` and `echo_table` allows formatting rows and columns with custom justification, headers, column spacing, and support for ANSI color codes (measuring visual string length ignoring ANSI escape codes).\n\n### Public API\n\nAdd `format_table` and `echo_table` to `click` and `click.utils`:\n\n```python\ndef format_table(\n    rows: cabc.Iterable[cabc.Iterable[t.Any]],\n    headers: cabc.Iterable[t.Any] | None = None,\n    col_spacing: int = 2,\n    justify: str | cabc.Sequence[str] = \"left\",\n) -> str:\n    ...\n\ndef echo_table(\n    rows: cabc.Iterable[cabc.Iterable[t.Any]],\n    headers: cabc.Iterable[t.Any] | None = None,\n    file: t.IO[t.Any] | None = None,\n    nl: bool = True,\n    color: bool | None = None,\n    **kwargs: t.Any,\n) -> None:\n    ...\n```\n\n### Detailed Requirements\n\n1. **Table Structure & Padding**:\n   - `rows` contains row elements. Each cell element is converted to string using `make_str`. `None` cell values render as empty strings (`\"\"`).\n   - If a row has fewer cells than the total number of columns, pad missing cells with empty strings (`\"\"`).\n   - Standard cell padding per row: spacing between adjacent columns is `col_spacing` spaces (default is `2`). Output lines should not contain trailing whitespace after the final column.\n\n2. **Column Width & Alignment**:\n   - Cell visual width must be measured ignoring ANSI escape sequences / styles (e.g. using `click._termui_impl.strip_ansi`).\n   - Column width is determined by the maximum visual width among all cells in that column (including header cell if present).\n   - Alignment can be specified via `justify`:\n     - If `justify` is a string (e.g. `'left'`, `'right'`, `'center'`), that justification applies to all columns.\n     - If `justify` is a sequence of strings (e.g. `['left', 'right']`), `justify[i]` applies to column `i`. If `justify` has fewer elements than columns, remaining columns default to `'left'`.\n     - Invalid justification values default to `'left'`.\n   - Padding spaces added for alignment should match the difference between column visual width and cell visual width.\n\n3. **Headers & Separator**:\n   - If `headers` is provided, it is rendered as the first row.\n   - Below the header row, a separator row of dashes (`-`) matching each column width separated by `col_spacing` spaces is rendered. For example, a column of width 5 gets `-----`.\n   - The separator row is not padded with trailing spaces.\n\n4. **`echo_table`**:\n   - Passes `rows`, `headers`, `col_spacing`, and `justify` (via `**kwargs`) to `format_table` to produce the formatted string.\n   - Passes the formatted string along with `file`, `nl`, and `color` to `click.echo`.\n\n### Examples\n\n```python\nimport click\n\nrows = [\n    [\"Alice\", 24, click.style(\"Admin\", fg=\"green\")],\n    [\"Bob\", 30, \"User\"],\n]\noutput = click.format_table(rows, headers=[\"Name\", \"Age\", \"Role\"], justify=[\"left\", \"right\", \"left\"])\nprint(output)\n```\n\nOutput:\n```text\nName   Age  Role\n-----  ---  -----\nAlice   24  Admin\nBob     30  User\n```\n",
+  "diff": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..abc3cd0 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -68,7 +68,9 @@ from .types import Tuple as Tuple\n from .types import UNPROCESSED as UNPROCESSED\n from .types import UUID as UUID\n from .utils import echo as echo\n+from .utils import echo_table as echo_table\n from .utils import format_filename as format_filename\n+from .utils import format_table as format_table\n from .utils import get_app_dir as get_app_dir\n from .utils import open_file as open_file\n \ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..1c20a48 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -427,6 +427,101 @@ def open_file(\n     return f\n \n \n+def format_table(\n+    rows: cabc.Iterable[cabc.Iterable[t.Any]],\n+    headers: cabc.Iterable[t.Any] | None = None,\n+    col_spacing: int = 2,\n+    justify: str | cabc.Sequence[str] = \"left\",\n+) -> str:\n+    \"\"\"Formats tabular data into aligned ASCII tables for terminal output.\n+\n+    :param rows: An iterable of rows, where each row is an iterable of values.\n+    :param headers: Optional header row labels.\n+    :param col_spacing: Number of spaces between columns.\n+    :param justify: Justification mode ('left', 'right', 'center') or sequence\n+        of justification modes per column.\n+    \"\"\"\n+    from ._termui_impl import strip_ansi\n+\n+    def cell_len(s: str) -> int:\n+        return len(strip_ansi(s))\n+\n+    all_rows: list[list[str]] = []\n+    if headers is not None:\n+        all_rows.append([make_str(h) if h is not None else \"\" for h in headers])\n+\n+    for row in rows:\n+        all_rows.append([make_str(c) if c is not None else \"\" for c in row])\n+\n+    if not all_rows:\n+        return \"\"\n+\n+    num_cols = max(len(r) for r in all_rows)\n+    for r in all_rows:\n+        if len(r) < num_cols:\n+            r.extend([\"\"] * (num_cols - len(r)))\n+\n+    col_widths = [0] * num_cols\n+    for r in all_rows:\n+        for i, cell in enumerate(r):\n+            col_widths[i] = max(col_widths[i], cell_len(cell))\n+\n+    if isinstance(justify, str):\n+        just_list = [justify] * num_cols\n+    else:\n+        just_list = list(justify)\n+        if len(just_list) < num_cols:\n+            just_list.extend([\"left\"] * (num_cols - len(just_list)))\n+\n+    formatted_lines: list[str] = []\n+\n+    def format_row(row: list[str]) -> str:\n+        line_parts = []\n+        for i, cell in enumerate(row):\n+            w = col_widths[i]\n+            t_len = cell_len(cell)\n+            pad = max(0, w - t_len)\n+            j = just_list[i] if i < len(just_list) else \"left\"\n+\n+            if j == \"right\":\n+                cell_str = \" \" * pad + cell\n+            elif j == \"center\":\n+                left_pad = pad // 2\n+                right_pad = pad - left_pad\n+                cell_str = \" \" * left_pad + cell + \" \" * right_pad\n+            else:\n+                cell_str = cell + \" \" * pad\n+\n+            line_parts.append(cell_str)\n+\n+        return (\" \" * col_spacing).join(line_parts).rstrip()\n+\n+    start_idx = 0\n+    if headers is not None:\n+        formatted_lines.append(format_row(all_rows[0]))\n+        sep = (\" \" * col_spacing).join(\"-\" * col_widths[i] for i in range(num_cols))\n+        formatted_lines.append(sep.rstrip())\n+        start_idx = 1\n+\n+    for row in all_rows[start_idx:]:\n+        formatted_lines.append(format_row(row))\n+\n+    return \"\\n\".join(formatted_lines)\n+\n+\n+def echo_table(\n+    rows: cabc.Iterable[cabc.Iterable[t.Any]],\n+    headers: cabc.Iterable[t.Any] | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    nl: bool = True,\n+    color: bool | None = None,\n+    **kwargs: t.Any,\n+) -> None:\n+    \"\"\"Format and print tabular data to the terminal via :func:`echo`.\"\"\"\n+    table_str = format_table(rows, headers=headers, **kwargs)\n+    echo(table_str, file=file, nl=nl, color=color)\n+\n+\n def format_filename(\n     filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],\n     shorten: bool = False,\n",
+  "tests": "import click\nfrom click.testing import CliRunner\n\n\ndef test_format_table_basic():\n    rows = [[\"Alice\", \"24\"], [\"Bob\", \"30\"]]\n    result = click.format_table(rows)\n    expected = \"Alice  24\\nBob    30\"\n    assert result == expected\n\n\ndef test_format_table_headers():\n    rows = [[\"Alice\", \"24\"], [\"Bob\", \"30\"]]\n    result = click.format_table(rows, headers=[\"Name\", \"Age\"])\n    expected = \"Name   Age\\n-----  ---\\nAlice  24\\nBob    30\"\n    assert result == expected\n\n\ndef test_format_table_col_spacing():\n    rows = [[\"a\", \"b\"], [\"c\", \"d\"]]\n    result = click.format_table(rows, col_spacing=4)\n    expected = \"a    b\\nc    d\"\n    assert result == expected\n\n\ndef test_format_table_justify_string():\n    rows = [[\"Alice\", \"24\"], [\"Bob\", \"300\"]]\n    result = click.format_table(rows, justify=\"right\")\n    expected = \"Alice   24\\n  Bob  300\"\n    assert result == expected\n\n\ndef test_format_table_justify_per_column():\n    rows = [[\"Alice\", \"24\", \"NYC\"], [\"Bob\", \"300\", \"LA\"]]\n    headers = [\"Name\", \"Age\", \"City\"]\n    result = click.format_table(rows, headers=headers, justify=[\"left\", \"right\", \"center\"])\n    expected = \"Name   Age  City\\n-----  ---  ----\\nAlice   24  NYC\\nBob    300   LA\"\n    assert result == expected\n\n\ndef test_format_table_ansi_lengths():\n    styled_cell = click.style(\"Admin\", fg=\"green\")\n    rows = [[\"Alice\", styled_cell]]\n    result = click.format_table(rows, headers=[\"Name\", \"Role\"])\n    expected_header = \"Name   Role\\n-----  -----\"\n    assert result.startswith(expected_header)\n    assert styled_cell in result\n    lines = result.splitlines()\n    assert click.unstyle(lines[2]) == \"Alice  Admin\"\n\n\ndef test_format_table_padding_short_rows():\n    rows = [[\"Alice\", \"24\", \"Engineer\"], [\"Bob\"]]\n    result = click.format_table(rows)\n    lines = result.splitlines()\n    assert lines[1] == \"Bob\"\n\n\ndef test_format_table_none_values():\n    rows = [[\"Alice\", None], [None, \"30\"]]\n    result = click.format_table(rows, headers=[\"Name\", \"Age\"])\n    assert [line.rstrip() for line in result.splitlines()] == [\"Name   Age\", \"-----  ---\", \"Alice\", \"       30\"]\n\n\ndef test_echo_table_basic(capsys):\n    rows = [[\"Alice\", \"24\"], [\"Bob\", \"30\"]]\n    click.echo_table(rows, headers=[\"Name\", \"Age\"])\n    captured = capsys.readouterr()\n    expected = \"Name   Age\\n-----  ---\\nAlice  24\\nBob    30\\n\"\n    assert captured.out == expected\n\n\ndef test_echo_table_cli_runner():\n    @click.command()\n    def cli():\n        rows = [[\"x\", \"y\"]]\n        click.echo_table(rows, headers=[\"A\", \"B\"], col_spacing=3)\n\n    runner = CliRunner()\n    result = runner.invoke(cli)\n    assert result.exit_code == 0\n    assert result.output == \"A   B\\n-   -\\nx   y\\n\"\n",
+  "test_path": "tests/test_tasksmith_terminal_table_formatting.py"
+ }
+}

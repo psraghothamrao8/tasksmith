@@ -173,3 +173,40 @@ Source: `runs/spec-control/`.
   open. Fixed: one clarification per test (later rounds replace earlier sentences), exact strings
   copied verbatim from assertions, up to three rounds.
 
+
+## 9. Live uncached run on the free Gemini tier (5 Dec 2026)
+
+Everything above replays recorded answers. To show the pipeline is not tuned to one cached
+conversation, it was also run live, with no cache, on the free Gemini API tier (flash models only:
+`gemini-3.8-flash` proposed, `gemini-3.6-flash` and `gemini-3-flash-preview` built and repaired).
+Command: `tasksmith run --backend gemini --out runs/live-gemini --cache runs/live-gemini/llm_cache`.
+Source: `runs/live-gemini/` (summary, validation matrix, every attempt's `state.json`, all prompts
+and answers in `llm_cache/`, so the run itself is replayable).
+
+| Candidates proposed | Accepted | Rejected by the gates | Harbor nop / oracle | Mean mutation score | Wall time |
+| ---: | ---: | ---: | :--- | ---: | ---: |
+| 7 | 3 | 4 | 0.0 / 1.0 on 3 of 3 | 1.00 | 32 min |
+
+Accepted: `click-delimited-list-param-type` (repaired 3 times: a metavar test the reference patch
+failed), `click-terminal-table-formatting` (3 repairs), `click-json-shell-completion` (1 repair).
+
+Rejected after the 1 build + 3 repair budget, with the gate that stopped each one:
+
+| Candidate | Last problem |
+| :--- | :--- |
+| `option-conflicts-with` | edit does not apply (SEARCH block matches 0 times in `core.py`) |
+| `result-context-and-json` | first attempt broke 1,158 existing tests and used a name the instruction never states; repairs did not apply |
+| `categorized-command-sections` | a feature test fails even with the reference patch |
+| `group-subcommand-aliases` | edit does not apply (`core.py`) |
+
+What the live run taught us, and what changed:
+
+* **Thinking budget.** Gemini 3 flash counts thinking against `maxOutputTokens`. Left at the
+  default, it spent about 15k of a 16k budget thinking and stopped mid-answer, so the first live
+  attempt rejected every candidate for a missing `<tests>` block. Tasksmith now caps thinking
+  (`thinkingLevel: low`, or a 4k budget on 2.5 models), gives the answer its own room, and never
+  caches an answer whose `finishReason` is not `STOP` (`tasksmith/llm.py`).
+* **Malformed JSON** from the proposal step is repaired with one follow-up turn (`ask_json_array`).
+* **Resumed runs** on a fresh Docker daemon rebuild the environment image instead of failing.
+* The rejection rate is the point: a weaker free model produces fewer tasks, never worse ones.
+  Nothing reached the output that failed the fail-to-pass, pass-to-pass, mutation or Harbor gates.

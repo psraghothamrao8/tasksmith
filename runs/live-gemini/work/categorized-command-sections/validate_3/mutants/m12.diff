@@ -1,0 +1,71 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1725,6 +1725,7 @@
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
++    command_sections: cabc.Mapping[str, cabc.Sequence[str]] | None
+     _result_callback: t.Callable[..., t.Any] | None
+ 
+     def __init__(
+@@ -1738,8 +1739,12 @@
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        command_sections: cabc.Mapping[str, cabc.Sequence[str]] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
++        super().__init__(name, **kwargs)
++
++        self.command_sections = command_sections
+         super().__init__(name, **kwargs)
+ 
+         if commands is None:
+@@ -1990,10 +1995,13 @@
+ 
+             commands.append((subcommand, cmd))
+ 
++        if not commands:
++            return
++
+         # allow for 3 times the default spacing
+-        if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+-
++        limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++
++        if not self.command_sections:
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+@@ -2002,6 +2010,30 @@
+             if rows:
+                 with formatter.section(_("Commands")):
+                     formatter.write_dl(rows)
++            return
++
++        cmd_map = dict(commands)
++        assigned_names = set()
++
++        for section_title, subnames in self.command_sections.items():
++            section_rows = []
++            for name in subnames:
++                if name in cmd_map and name not in assigned_names:
++                    cmd = cmd_map[name]
++                    section_rows.append((name, cmd.get_short_help_str(limit)))
++                    pass
++            if section_rows:
++                with formatter.section(_(section_title)):
++                    formatter.write_dl(section_rows)
++
++        other_rows = []
++        for subcommand, cmd in commands:
++            if subcommand not in assigned_names:
++                other_rows.append((subcommand, cmd.get_short_help_str(limit)))
++
++        if other_rows:
++            with formatter.section(_("Other Commands")):
++                formatter.write_dl(other_rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:

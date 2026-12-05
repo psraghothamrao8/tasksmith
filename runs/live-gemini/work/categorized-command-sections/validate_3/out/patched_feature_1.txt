@@ -1,0 +1,66 @@
+F.......                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________ test_categorized_sections_basic ________________________
+
+    def test_categorized_sections_basic():
+        @click.group(
+            command_sections={
+                "Admin Commands": ["user-add", "user-del"],
+                "System": ["status"],
+            }
+        )
+        def cli():
+            pass
+    
+        @cli.command()
+        def user_add():
+            """Add a user."""
+            pass
+    
+        @cli.command()
+        def user_del():
+            """Delete a user."""
+            pass
+    
+        @cli.command()
+        def status():
+            """Check status."""
+            pass
+    
+        @cli.command()
+        def help_extra():
+            """Extra command."""
+            pass
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+        output = result.output
+    
+        assert "Admin Commands:" in output
+        assert "System:" in output
+        assert "Other Commands:" in output
+>       assert "Commands:" not in output
+E       AssertionError: assert 'Commands:' not in 'Usage: cli ...a command.\n'
+E         
+E         'Commands:' is contained here:
+E           t.
+E           
+E           Admin Commands:
+E             user-add  Add a user.
+E             user-del  Delete a user....
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show
+
+tests/test_tasksmith_categorized_command_sections.py:43: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_omits_other_commands_when_all_assigned
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_ignores_nonexistent_command
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_omits_hidden_commands
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_fallback_when_none_or_empty
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_empty_section_is_omitted
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_direct_group_instantiation
+PASSED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_subgroup_decorating
+FAILED tests/test_tasksmith_categorized_command_sections.py::test_categorized_sections_basic
+1 failed, 7 passed in 0.06s

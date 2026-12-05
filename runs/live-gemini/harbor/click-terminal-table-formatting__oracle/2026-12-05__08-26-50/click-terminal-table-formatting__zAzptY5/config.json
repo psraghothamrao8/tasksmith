@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/live-gemini/tasks/click-terminal-table-formatting"
+    },
+    "trial_name": "click-terminal-table-formatting__zAzptY5",
+    "trials_dir": "runs/live-gemini/harbor/click-terminal-table-formatting__oracle/2026-12-05__08-26-50",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "43b6e2c5-2d37-4110-bb31-326acbaf9e06"
+}

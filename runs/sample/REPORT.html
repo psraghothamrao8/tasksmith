@@ -2258,21 +2258,18 @@ Hint: Run &#x27;tool login&#x27; first.</code></pre>
       </div>
     </div>
     
-        <div class="live-card-warn">
+        <div class="live-card-done">
           <div class="live-head">
-            <div>
-              <h3 class="subblock-title" style="margin-bottom:2px">Live Uncached Gemini Flash Run — In Progress</h3>
-              <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Reads <code>../live-gemini/summary.json</code> automatically when present. Zero fabricated metrics.</p>
-            </div>
-            <div class="live-badge"><span class="pulse-dot"></span>RUN IN PROGRESS — METRICS LOCKED ON COMPLETION</div>
+            <h3 class="subblock-title" style="margin-bottom:0">Uncached Gemini Flash Generation Run</h3>
+            <div class="pill pill-pass">LIVE GEMINI RUN — COMPLETE</div>
           </div>
           <div class="kv-list">
             <div class="kv-row"><span class="kv-k">Target</span><span class="kv-v">pallets/click 8.5.1</span></div>
-            <div class="kv-row"><span class="kv-k">Candidates</span><span class="kv-v">Pending run completion</span></div>
-            <div class="kv-row"><span class="kv-k">Surviving Tasks</span><span class="kv-v">Pending run completion</span></div>
-            <div class="kv-row"><span class="kv-k">Harbor Pass</span><span class="kv-v">Pending run completion</span></div>
-            <div class="kv-row"><span class="kv-k">Mean Mutation</span><span class="kv-v">Pending run completion</span></div>
-            <div class="kv-row"><span class="kv-k">Elapsed</span><span class="kv-v">Pending run completion</span></div>
+            <div class="kv-row"><span class="kv-k">Candidates</span><span class="kv-v">8</span></div>
+            <div class="kv-row"><span class="kv-k">Surviving Tasks</span><span class="kv-v">3</span></div>
+            <div class="kv-row"><span class="kv-k">Harbor Pass</span><span class="kv-v" style="color:var(--pass)">3 / 3</span></div>
+            <div class="kv-row"><span class="kv-k">Mean Mutation</span><span class="kv-v" style="color:var(--pass)">1.00</span></div>
+            <div class="kv-row"><span class="kv-k">Elapsed</span><span class="kv-v">1914.6s</span></div>
           </div>
         </div>
   </div>
@@ -3907,13 +3904,13 @@ python -m tasksmith report runs/sample</code></pre>
   }
  },
  "live_gemini_run": {
-  "status": "in_progress",
+  "status": "complete",
   "target": "pallets/click 8.5.1",
-  "candidates": null,
-  "tasks": null,
-  "harbor_pass": null,
-  "mean_mutation": null,
-  "elapsed": null,
+  "candidates": 8,
+  "tasks": 3,
+  "harbor_pass": "3 / 3",
+  "mean_mutation": "1.00",
+  "elapsed": "1914.6s",
   "model": "Gemini Flash"
  }
 }</script>

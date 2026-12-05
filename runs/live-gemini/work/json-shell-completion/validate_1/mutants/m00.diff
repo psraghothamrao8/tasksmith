@@ -1,0 +1,10 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -39,6 +39,7 @@
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
++pass
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm

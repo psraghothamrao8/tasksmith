@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/live-gemini/harbor/click-json-shell-completion__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/live-gemini/tasks/click-json-shell-completion"
+        }
+    ]
+}

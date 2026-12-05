@@ -1,0 +1,14 @@
+..........                                                               [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic
+PASSED tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner
+10 passed in 0.05s

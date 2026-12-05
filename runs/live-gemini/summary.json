@@ -1,0 +1,182 @@
+{
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "ref": "8.5.1",
+ "tasks": [
+  "click-delimited-list-param-type",
+  "click-terminal-table-formatting",
+  "click-json-shell-completion"
+ ],
+ "harbor_pass": 3,
+ "seconds": 1914.6,
+ "llm_calls": [
+  {
+   "step": "propose",
+   "key": "1ba43d6f4f39daa8216b",
+   "cached": true,
+   "model": "gemini-3.8-flash"
+  },
+  {
+   "step": "propose-jsonfix1",
+   "key": "a8a09a13a3a2c99d0136",
+   "cached": true,
+   "model": "gemini-3.8-flash"
+  },
+  {
+   "step": "build:delimited-list-param-type",
+   "key": "d388761ea344dd04c150",
+   "cached": true,
+   "model": "gemini-3-flash-preview"
+  },
+  {
+   "step": "repair1:delimited-list-param-type",
+   "key": "069629b9560bd22ca36f",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:delimited-list-param-type",
+   "key": "bab42f4885035e7c92ba",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair3:delimited-list-param-type",
+   "key": "c50a45360e571dd994b8",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:option-conflicts-with",
+   "key": "80bf9e9844f636929328",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:option-conflicts-with",
+   "key": "4a29b7efc66603033d7b",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:option-conflicts-with",
+   "key": "4d072c6d402279ca3cdf",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair3:option-conflicts-with",
+   "key": "7cf882379ce6b7ba4349",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:result-context-and-json",
+   "key": "41d1f96c04c4167e4124",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:result-context-and-json",
+   "key": "9ff39d1281552623129c",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:result-context-and-json",
+   "key": "a252487afcc494bfdf42",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair3:result-context-and-json",
+   "key": "0cdbdb2bef218a0ff63d",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:categorized-command-sections",
+   "key": "bfecef705418b1c5503c",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:categorized-command-sections",
+   "key": "18eebe0c5c03b6b5d128",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:categorized-command-sections",
+   "key": "52450aca8bfa90a79255",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair3:categorized-command-sections",
+   "key": "66ba634b821f58109704",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:terminal-table-formatting",
+   "key": "fd3b808bdf832de3cd9d",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:terminal-table-formatting",
+   "key": "ca295ef89d1db1baff42",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:terminal-table-formatting",
+   "key": "2d9d206d1be01cb0893e",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair3:terminal-table-formatting",
+   "key": "b321ef6f0fbd069f80d9",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:json-shell-completion",
+   "key": "78d778f75b37d24f78dd",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:json-shell-completion",
+   "key": "89895ab7bcac4d0f1346",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "build:group-subcommand-aliases",
+   "key": "ba77a28955fe668a8c23",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair1:group-subcommand-aliases",
+   "key": "554a6762ea9a3c892fd9",
+   "cached": false,
+   "model": "gemini-3.6-flash"
+  },
+  {
+   "step": "repair2:group-subcommand-aliases",
+   "key": "a5baafb1ef5314eb25bc",
+   "cached": false,
+   "model": "gemini-3.8-flash"
+  },
+  {
+   "step": "repair3:group-subcommand-aliases",
+   "key": "d58838e47383d18f3d81",
+   "cached": false,
+   "model": "gemini-3.8-flash"
+  }
+ ]
+}

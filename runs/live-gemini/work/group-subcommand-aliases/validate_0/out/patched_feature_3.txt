@@ -1,0 +1,224 @@
+FFFFFF.FF                                                                [100%]
+=================================== FAILURES ===================================
+_______________________ test_group_accepts_aliases_dict ________________________
+
+    def test_group_accepts_aliases_dict():
+        @click.group(aliases={"co": "checkout"})
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout ran")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["co"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_tasksmith_group_subcommand_aliases.py:16: AssertionError
+____________________ test_command_decorator_accepts_aliases ____________________
+
+    def test_command_decorator_accepts_aliases():
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(aliases=["st", "stat"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_group_subcommand_aliases.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1856: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_command_decorator_accepts_aliases.<locals>.status at 0x7c718af60ae0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+_____________ test_get_command_returns_canonical_command_for_alias _____________
+
+    def test_get_command_returns_canonical_command_for_alias():
+        @click.group(aliases={"co": "checkout"})
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            pass
+    
+        ctx = click.Context(cli)
+        cmd = cli.get_command(ctx, "co")
+>       assert cmd is cli.commands["checkout"]
+E       assert None is <Command checkout>
+
+tests/test_tasksmith_group_subcommand_aliases.py:48: AssertionError
+____________ test_resolve_command_resolves_alias_to_canonical_name _____________
+
+    def test_resolve_command_resolves_alias_to_canonical_name():
+        @click.group(aliases={"co": "checkout"})
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            pass
+    
+        ctx = click.Context(cli)
+>       cmd_name, cmd, args = cli.resolve_command(ctx, ["co", "extra_arg"])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_group_subcommand_aliases.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Group cli>, ctx = <click.core.Context object at 0x7c718b0cb380>
+args = ['co', 'extra_arg']
+
+    def resolve_command(
+        self, ctx: Context, args: list[str]
+    ) -> tuple[str | None, Command | None, list[str]]:
+        cmd_name = make_str(args[0])
+    
+        # Get the command
+        cmd = self.get_command(ctx, cmd_name)
+    
+        # If we can't find the command but there is a normalization
+        # function available, we try with that one.
+        if cmd is None and ctx.token_normalize_func is not None:
+            cmd_name = ctx.token_normalize_func(cmd_name)
+            cmd = self.get_command(ctx, cmd_name)
+    
+        # If we don't find the command we want to show an error message
+        # to the user that it was not provided.  However, there is
+        # something else we should do: if the first argument looks like
+        # an option we want to kick off parsing again for arguments to
+        # resolve things like --help which now should go to the main
+        # place.
+        if cmd is None and not ctx.resilient_parsing:
+            if _split_opt(cmd_name)[0]:
+                self.parse_args(ctx, args)
+>           raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+E           click.exceptions.NoSuchCommand: No such command 'co'.
+
+src/click/core.py:2114: NoSuchCommand
+_____________________ test_add_alias_dynamic_registration ______________________
+
+    def test_add_alias_dynamic_registration():
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout ran")
+    
+>       cli.add_alias("co", "checkout")
+        ^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'add_alias'
+
+tests/test_tasksmith_group_subcommand_aliases.py:74: AttributeError
+_________ test_add_alias_raises_value_error_if_command_not_registered __________
+
+    def test_add_alias_raises_value_error_if_command_not_registered():
+        @click.group()
+        def cli():
+            pass
+    
+        with pytest.raises(ValueError, match="Target command 'nonexistent' is not registered."):
+>           cli.add_alias("ne", "nonexistent")
+            ^^^^^^^^^^^^^
+E           AttributeError: 'Group' object has no attribute 'add_alias'
+
+tests/test_tasksmith_group_subcommand_aliases.py:87: AttributeError
+___________ test_invoking_alias_sets_invoked_subcommand_to_canonical ___________
+
+    def test_invoking_alias_sets_invoked_subcommand_to_canonical():
+        invoked = []
+    
+        @click.group(aliases={"co": "checkout"})
+        @click.pass_context
+        def cli(ctx):
+            invoked.append(ctx.invoked_subcommand)
+    
+        @cli.command()
+        def checkout():
+            pass
+    
+        runner = CliRunner()
+        runner.invoke(cli, ["co"])
+>       assert invoked == ["checkout"]
+E       AssertionError: assert [] == ['checkout']
+E         
+E         Right contains one more item: 'checkout'
+E         Use -v to get more diff
+
+tests/test_tasksmith_group_subcommand_aliases.py:121: AssertionError
+_____________________ test_shell_complete_includes_aliases _____________________
+
+    def test_shell_complete_includes_aliases():
+        @click.group(aliases={"co": "checkout"})
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            """Checkout command."""
+            pass
+    
+        ctx = click.Context(cli)
+        completions = cli.shell_complete(ctx, "c")
+        completion_names = [c.value for c in completions]
+        assert "checkout" in completion_names
+>       assert "co" in completion_names
+E       AssertionError: assert 'co' in ['checkout']
+
+tests/test_tasksmith_group_subcommand_aliases.py:137: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_group_subcommand_aliases.py::test_command_takes_precedence_over_alias
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_group_accepts_aliases_dict
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_command_decorator_accepts_aliases
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_get_command_returns_canonical_command_for_alias
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_resolve_command_resolves_alias_to_canonical_name
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_add_alias_dynamic_registration
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_add_alias_raises_value_error_if_command_not_registered
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_invoking_alias_sets_invoked_subcommand_to_canonical
+FAILED tests/test_tasksmith_group_subcommand_aliases.py::test_shell_complete_includes_aliases
+8 failed, 1 passed in 0.13s

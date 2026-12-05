@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "runs/live-gemini/tasks/click-json-shell-completion"
+    },
+    "trial_name": "click-json-shell-completion__XNJRB5h",
+    "trials_dir": "runs/live-gemini/harbor/click-json-shell-completion__nop/2026-12-05__08-27-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7fe3ca30-b254-4d26-9bf7-21e85de36672"
+}

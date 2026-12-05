@@ -1,0 +1,5 @@
+{
+ "app_dir": "/app",
+ "feature_test_dir": "tests",
+ "suite_cmd": "python -m pytest -p no:cacheprovider -q -rA tests"
+}

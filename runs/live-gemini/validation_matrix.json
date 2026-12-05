@@ -1,0 +1,227 @@
+[
+ {
+  "task": "click-delimited-list-param-type",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 55.8,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 12,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_already_list",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_basic",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_cli_integration",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_consecutive_delimiters",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_custom_delimiter",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_empty_string",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_item_error",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_max_items",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_metavar",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_min_items_empty_string",
+      "tests/test_tasksmith_delimited_list_param_type.py::test_delimited_list_no_strip"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-delimited-list-param-type__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 49.4,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 12,
+     "passed": 12,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-delimited-list-param-type__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-terminal-table-formatting",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 48.3,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 10,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values",
+      "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-terminal-table-formatting__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 48.6,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 10,
+     "passed": 10,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-terminal-table-formatting__oracle"
+  },
+  "lint": [],
+  "pass": true
+ },
+ {
+  "task": "click-json-shell-completion",
+  "nop": {
+   "agent": "nop",
+   "reward": 0.0,
+   "seconds": 43.8,
+   "exit_code": 0,
+   "grading": {
+    "reward": 0.0,
+    "agent_patch": "agent patch is empty",
+    "fail_to_pass": {
+     "total": 8,
+     "passed": 0,
+     "not_passed": [
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_cli_invocation",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_custom_completion_type",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_format_completion",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_no_matches",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_registered",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_source",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_special_chars_and_newlines",
+      "tests/test_tasksmith_json_shell_completion.py::test_json_complete_subcommands"
+     ]
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 2434,
+     "failed_examples": [
+      "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]",
+      "tests/test_abort_interrupt.py::test_interrupt_while_reporting_error",
+      "tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]",
+      "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]",
+      "tests/test_arguments.py::test_argument_get_help_record_never_none[None]",
+      "tests/test_arguments.py::test_argument_get_help_record_never_none[documented]",
+      "tests/test_arguments.py::test_argument_get_help_record_never_none[empty]",
+      "tests/test_arguments.py::test_argument_help",
+      "tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all",
+      "tests/test_arguments.py::test_argument_help_empty_string_lists_all",
+      "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+      "tests/test_arguments.py::test_argument_help_optional_metavar",
+      "tests/test_arguments.py::test_argument_help_options_only_no_arguments_section",
+      "tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]",
+      "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default11-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default12-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default13-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default14-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default15-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default16-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default17-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default18-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default19-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+      "tests/test_arguments.py::test_bad_defaults_for_nargs[default20-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]"
+     ]
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-json-shell-completion__nop"
+  },
+  "oracle": {
+   "agent": "oracle",
+   "reward": 1.0,
+   "seconds": 48.2,
+   "exit_code": 0,
+   "grading": {
+    "reward": 1.0,
+    "agent_patch": "agent patch applied",
+    "fail_to_pass": {
+     "total": 8,
+     "passed": 8,
+     "not_passed": []
+    },
+    "pass_to_pass": {
+     "total": 2434,
+     "failed": 0,
+     "failed_examples": []
+    }
+   },
+   "out_dir": "runs/live-gemini/harbor/click-json-shell-completion__oracle"
+  },
+  "lint": [],
+  "pass": true
+ }
+]

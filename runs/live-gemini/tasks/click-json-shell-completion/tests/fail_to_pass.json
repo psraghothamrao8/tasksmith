@@ -1,0 +1,10 @@
+[
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_cli_invocation",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_custom_completion_type",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_format_completion",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_no_matches",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_registered",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_source",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_special_chars_and_newlines",
+ "tests/test_tasksmith_json_shell_completion.py::test_json_complete_subcommands"
+]

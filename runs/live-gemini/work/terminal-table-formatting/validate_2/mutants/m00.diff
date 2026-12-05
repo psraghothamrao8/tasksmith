@@ -1,0 +1,12 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,7 +68,9 @@
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++pass
+ from .utils import format_filename as format_filename
++from .utils import format_table as format_table
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+ 

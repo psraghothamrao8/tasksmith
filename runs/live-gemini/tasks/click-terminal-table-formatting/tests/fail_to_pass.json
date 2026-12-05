@@ -1,0 +1,12 @@
+[
+ "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_basic",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_echo_table_cli_runner",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_ansi_lengths",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_basic",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_col_spacing",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_headers",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_per_column",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_justify_string",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_none_values",
+ "tests/test_tasksmith_terminal_table_formatting.py::test_format_table_padding_short_rows"
+]

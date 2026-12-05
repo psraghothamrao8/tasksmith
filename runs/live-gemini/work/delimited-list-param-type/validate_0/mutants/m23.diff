@@ -1,0 +1,104 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1255,6 +1255,101 @@
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 
+ 
++class DelimitedList(ParamType[list[_ValueT_co], _InputT_contra]):
++    """A type that splits a string by a delimiter and converts each item.
++
++    :param item_type: The type to convert each item to. Defaults to
++        :data:`STRING`.
++    :param delimiter: The separator between items. Defaults to ``","``.
++    :param strip: Whether to strip whitespace from each item before
++        conversion. Defaults to ``True``.
++    :param min_items: If provided, conversion fails if there are fewer
++        than this many items.
++    :param max_items: If provided, conversion fails if there are more
++        than this many items.
++
++    .. versionadded:: 8.5
++    """
++
++    def __init__(
++        self,
++        item_type: type | ParamType[t.Any] | None = None,
++        delimiter: str = ",",
++        strip: bool = True,
++        min_items: int | None = None,
++        max_items: int | None = None,
++    ) -> None:
++        self.item_type: ParamType[t.Any] = convert_type(item_type)
++        self.delimiter = delimiter
++        self.strip = strip
++        self.min_items = min_items
++        self.max_items = max_items
++
++    def to_info_dict(self) -> ParamTypeInfoDict:
++        return {
++            "item_type": self.item_type.to_info_dict(),
++            "delimiter": self.delimiter,
++            "strip": self.strip,
++            "min_items": self.min_items,
++            "max_items": self.max_items,
++            **super().to_info_dict(),
++        }
++
++    @property
++    def name(self) -> str:
++        return f"delimited {self.item_type.name}"
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        item_metavar = self.item_type.get_metavar(param, ctx)
++
++        if item_metavar is None:
++            return None
++
++        return f"{item_metavar}[{self.delimiter}...]"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> list[_ValueT_co]:
++        if isinstance(value, (list, tuple)):
++            items = list(value)
++        elif isinstance(value, str):
++            if not value:
++                items = []
++            else:
++                items = value.split(self.delimiter)
++                if self.strip:
++                    items = [item.strip() for item in items]
++        else:
++            items = [value]
++
++        result = [self.item_type(item, param, ctx) for item in items]
++        len_result = len(result)
++
++        if self.min_items is not None and len_result < self.min_items:
++            self.fail(
++                ngettext(
++                    "{min_items} items are required, but {len_result} was given.",
++                    "{min_items} items are required, but {len_result} were given.",
++                    len_result,
++                ).format(min_items=self.min_items, len_result=len_result),
++                param,
++                ctx,
++            )
++
++        if self.max_items is None and len_result > self.max_items:
++            self.fail(
++                ngettext(
++                    "{max_items} items are allowed, but {len_result} was given.",
++                    "{max_items} items are allowed, but {len_result} were given.",
++                    len_result,
++                ).format(max_items=self.max_items, len_result=len_result),
++                param,
++                ctx,
++            )
++
++        return result
++
++
+ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+     """The default behavior of Click is to apply a type on a value directly.
+     This works well in most cases, except for when `nargs` is set to a fixed

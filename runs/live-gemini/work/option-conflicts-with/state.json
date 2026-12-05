@@ -1,0 +1,34 @@
+{
+ "status": "rejected",
+ "slug": "option-conflicts-with",
+ "attempts": [
+  {
+   "attempt": 0,
+   "problems": [
+    "could not apply the answer: answer is missing <instruction> or <tests>"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 1,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/core.py matched 0 times (must be exactly 1):\n    def __init__(\n        self,\n        param_decls: Sequence[str] | None = None,\n        show_default: bool | str | None = None,\n        prompt: bool | str = False,\n        confirmation_prompt: bool | str = False,\n        prompt_required: bool = True,\n        hide_input: bool = False,\n        is_flag: bool | None = None,\n        flag_value: Any | None = None,\n        multiple: bool = False,\n     "
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 2,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/core.py matched 0 times (must be exactly 1):\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        attrs_from: Parameter | Sequence[Parameter] | None = None,\n        **attrs: Any,\n    ) -> None:\n        if help is not None:\n            help = inspect.cleandoc(help)\n\n        super().__init__(param_decls, type=type, attrs_from=attrs_from, **attrs)"
+   ],
+   "mutation": null
+  },
+  {
+   "attempt": 3,
+   "problems": [
+    "could not apply the answer: SEARCH block in src/click/core.py matched 0 times (must be exactly 1):\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        **attrs: Any,\n    ) -> None:\n        if help is not None:\n            help = inspect.cleandoc(help)\n\n        super().__init__(param_decls, type=type, **attrs)"
+   ],
+   "mutation": null
+  }
+ ]
+}

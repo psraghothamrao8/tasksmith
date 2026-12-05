@@ -1,3 +1,10 @@
 {
-  "status": "in_progress"
+  "status": "complete",
+  "tasks_emitted": 3,
+  "harbor_pass": "3/3",
+  "mean_mutation": 1.0,
+  "elapsed_min": 32,
+  "candidates": 7,
+  "rejected": 4,
+  "model": "Gemini flash (free tier)"
 }

@@ -1,0 +1,249 @@
+F.FF.FFFF.                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_result_context_captured _________________________
+
+    def test_result_context_captured():
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = {"foo": "bar"}
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       assert result.context is not None
+E       assert None is not None
+E        +  where None = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>.context
+
+tests/test_tasksmith_result_context_and_json.py:14: AssertionError
+____________________________ test_result_json_valid ____________________________
+
+self = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>
+kwargs = {}
+
+    def json(self, **kwargs: t.Any) -> t.Any:
+        """Parse :attr:`stdout` as JSON.
+    
+        :param kwargs: Keyword arguments passed to :func:`json.loads`.
+        """
+        try:
+>           return json.loads(self.stdout, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/click/testing.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7b287d456780>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.12/json/decoder.py:356: JSONDecodeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_result_json_valid():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1, "b": [2, 3]}')
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       assert result.json() == {"a": 1, "b": [2, 3]}
+               ^^^^^^^^^^^^^
+
+tests/test_tasksmith_result_context_and_json.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>
+kwargs = {}
+
+    def json(self, **kwargs: t.Any) -> t.Any:
+        """Parse :attr:`stdout` as JSON.
+    
+        :param kwargs: Keyword arguments passed to :func:`json.loads`.
+        """
+        try:
+            return json.loads(self.stdout, **kwargs)
+        except Exception as e:
+>           raise ValueError(
+                f"Could not parse JSON from stdout {self.stdout!r}: {e}"
+            ) from e
+E           ValueError: Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)
+
+src/click/testing.py:294: ValueError
+_______________________ test_result_json_forward_kwargs ________________________
+
+self = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>
+kwargs = {'parse_float': <class 'decimal.Decimal'>}
+
+    def json(self, **kwargs: t.Any) -> t.Any:
+        """Parse :attr:`stdout` as JSON.
+    
+        :param kwargs: Keyword arguments passed to :func:`json.loads`.
+        """
+        try:
+>           return json.loads(self.stdout, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/click/testing.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/json/__init__.py:359: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/json/decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7b287d056510>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/usr/local/lib/python3.12/json/decoder.py:356: JSONDecodeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_result_json_forward_kwargs():
+        @click.command()
+        def cli():
+            click.echo('{"a": 1, "b": 2.5}')
+    
+        from decimal import Decimal
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+>       res = result.json(parse_float=Decimal)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tasksmith_result_context_and_json.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>
+kwargs = {'parse_float': <class 'decimal.Decimal'>}
+
+    def json(self, **kwargs: t.Any) -> t.Any:
+        """Parse :attr:`stdout` as JSON.
+    
+        :param kwargs: Keyword arguments passed to :func:`json.loads`.
+        """
+        try:
+            return json.loads(self.stdout, **kwargs)
+        except Exception as e:
+>           raise ValueError(
+                f"Could not parse JSON from stdout {self.stdout!r}: {e}"
+            ) from e
+E           ValueError: Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)
+
+src/click/testing.py:294: ValueError
+_______________ test_result_json_invalid_json_raises_valueerror ________________
+
+    def test_result_json_invalid_json_raises_valueerror():
+        @click.command()
+        def cli():
+            click.echo("not valid json")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        with pytest.raises(ValueError) as exc_info:
+            result.json()
+>       assert "Could not parse JSON from stdout 'not valid json\\n'" in str(exc_info.value)
+E       assert "Could not parse JSON from stdout 'not valid json\\n'" in "Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)"
+E        +  where "Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)" = str(ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)"))
+E        +    where ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)") = <ExceptionInfo ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)") tblen=2>.value
+
+tests/test_tasksmith_result_context_and_json.py:76: AssertionError
+_____________ test_result_json_surrounding_text_raises_valueerror ______________
+
+    def test_result_json_surrounding_text_raises_valueerror():
+        @click.command()
+        def cli():
+            click.echo("Log message\n{\"status\": \"ok\"}\nDone")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        with pytest.raises(ValueError) as exc_info:
+            result.json()
+        assert "Could not parse JSON from stdout" in str(exc_info.value)
+>       assert "'Log message\\n{\"status\": \"ok\"}\\nDone\\n'" in str(exc_info.value)
+E       assert '\'Log message\\n{"status": "ok"}\\nDone\\n\'' in "Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)"
+E        +  where "Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)" = str(ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)"))
+E        +    where ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)") = <ExceptionInfo ValueError("Could not parse JSON from stdout '': Expecting value: line 1 column 1 (char 0)") tblen=2>.value
+
+tests/test_tasksmith_result_context_and_json.py:89: AssertionError
+____________ test_result_context_retained_on_standalone_false_abort ____________
+
+    def test_result_context_retained_on_standalone_false_abort():
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            ctx.obj = "initial"
+            raise click.Abort()
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [], standalone_mode=False)
+>       assert result.context is not None
+E       assert None is not None
+E        +  where None = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>.context
+
+tests/test_tasksmith_result_context_and_json.py:101: AssertionError
+______________ test_result_context_retained_on_command_exception _______________
+
+    def test_result_context_retained_on_command_exception():
+        @click.command()
+        @click.option("--count", type=int, required=True)
+        @click.pass_context
+        def cli(ctx, count):
+            pass
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--count", "invalid"])
+>       assert result.context is not None
+E       assert None is not None
+E        +  where None = <Result TypeError("Context.__init__() got an unexpected keyword argument 'modify_context'")>.context
+
+tests/test_tasksmith_result_context_and_json.py:115: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_tasksmith_result_context_and_json.py::test_result_context_none_on_failure_before_creation
+PASSED tests/test_tasksmith_result_context_and_json.py::test_result_json_empty_stdout_raises_valueerror
+PASSED tests/test_tasksmith_result_context_and_json.py::test_result_init_context_default_none
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_captured
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_valid
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_forward_kwargs
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_invalid_json_raises_valueerror
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_json_surrounding_text_raises_valueerror
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_retained_on_standalone_false_abort
+FAILED tests/test_tasksmith_result_context_and_json.py::test_result_context_retained_on_command_exception
+7 failed, 3 passed in 0.23s

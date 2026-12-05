@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "runs/live-gemini/harbor/click-terminal-table-formatting__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/live-gemini/tasks/click-terminal-table-formatting"
+        }
+    ]
+}

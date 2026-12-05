@@ -32,3 +32,9 @@ def run_in(image: str, script: str, mounts: dict[str, str] | None = None, timeou
         cmd += ["-v", f"{host}:{ctr}"]
     cmd += [image, "bash", "-c", script]
     return sh(cmd, timeout=timeout, check=False)
+
+
+def image_exists(image: str) -> bool:
+    """True when the local Docker daemon has this image."""
+    return subprocess.run(["docker", "image", "inspect", image], stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL).returncode == 0

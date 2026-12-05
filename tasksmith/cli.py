@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import build, harbor_check, package, propose, scan, validate
+from . import build, docker, harbor_check, package, propose, scan, validate
 from .llm import LLM, AwaitingResponse
 from .profiles import PROFILES
 
@@ -98,8 +98,14 @@ def cmd_run(a) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     llm = LLM(a.backend, Path(a.cache), a.model)
     t0 = time.time()
-    if (run_dir / "scan.json").exists():
-        sc = json.loads((run_dir / "scan.json").read_text())
+    sc_prev = json.loads((run_dir / "scan.json").read_text()) if (run_dir / "scan.json").exists() else None
+    if sc_prev and not docker.image_exists(sc_prev["image"]):
+        # A resumed run on a fresh Docker daemon (new container, new machine) has the
+        # scan record but not its environment image: rebuild instead of failing later.
+        log("scan: environment image missing on this Docker daemon, rebuilding")
+        sc_prev = None
+    if sc_prev:
+        sc = sc_prev
         scan.ensure_clone(profile, Path(sc["repo_path"]), sc["base_commit"])
         log("scan: reused")
     else:

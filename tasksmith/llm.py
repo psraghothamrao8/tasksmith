@@ -133,11 +133,21 @@ class LLM:
         import urllib.error
         key = os.environ["GEMINI_API_KEY"]
         chain = [self.model] + [m for m in GEMINI_FALLBACKS if m != self.model]
-        body = {"systemInstruction": {"parts": [{"text": system}]},
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
         last = None
         for model in chain:
+            # Thinking tokens count against maxOutputTokens on Gemini 2.5/3 flash
+            # models. Left at the default, a flash model spent ~15k of a 16k budget
+            # thinking and cut the answer off mid-edit (finishReason MAX_TOKENS), so
+            # every live task was rejected for a missing <tests> block. Cap the
+            # thinking and give the visible answer its own room.
+            gen = {"maxOutputTokens": max(max_tokens, 32000) + 8000, "temperature": 0.4}
+            if "2.5" in model:
+                gen["thinkingConfig"] = {"thinkingBudget": 4096}
+            else:
+                gen["thinkingConfig"] = {"thinkingLevel": "low"}
+            body = {"systemInstruction": {"parts": [{"text": system}]},
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": gen}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             req = urllib.request.Request(url, data=json.dumps(body).encode(),
                                          headers={"content-type": "application/json", "x-goog-api-key": key})
@@ -145,8 +155,12 @@ class LLM:
                 try:
                     with urllib.request.urlopen(req, timeout=600) as r:
                         data = json.loads(r.read())
-                    parts = data["candidates"][0]["content"].get("parts", [])
+                    cand = data["candidates"][0]
+                    parts = cand["content"].get("parts", [])
                     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                    if cand.get("finishReason") == "MAX_TOKENS":
+                        # A truncated answer is worse than none: never cache it.
+                        raise ValueError(f"answer truncated at {len(text)} chars (MAX_TOKENS)")
                     if model != self.model:
                         print(f"[llm] {self.model} unavailable, answered by {model}", flush=True)
                     self.served_by = data.get("modelVersion", model)

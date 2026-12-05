@@ -1,0 +1,18 @@
+{
+ "reward": 0.0,
+ "agent_patch": "agent patch applied",
+ "fail_to_pass": {
+  "total": 38,
+  "passed": 37,
+  "not_passed": [
+   "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "failed": 1,
+  "failed_examples": [
+   "tests/test_imports.py::test_light_imports"
+  ]
+ }
+}

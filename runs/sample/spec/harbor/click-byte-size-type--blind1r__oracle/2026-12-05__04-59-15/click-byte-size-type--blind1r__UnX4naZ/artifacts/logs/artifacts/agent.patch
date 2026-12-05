@@ -1,0 +1,143 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..cf93c4d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from fractions import Fraction
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -885,6 +887,112 @@ class BoolParamType(ParamType[bool]):
+         return "BOOL"
+ 
+ 
++_BYTE_SIZE_UNITS: dict[str, int] = {
++    "B": 1,
++    "K": 1000,
++    "KB": 1000,
++    "M": 1000**2,
++    "MB": 1000**2,
++    "G": 1000**3,
++    "GB": 1000**3,
++    "T": 1000**4,
++    "TB": 1000**4,
++    "KI": 1024,
++    "KIB": 1024,
++    "MI": 1024**2,
++    "MIB": 1024**2,
++    "GI": 1024**3,
++    "GIB": 1024**3,
++    "TI": 1024**4,
++    "TIB": 1024**4,
++}
++
++_BYTE_SIZE_RE = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*([a-zA-Z]+)?\s*$")
++
++
++class ByteSize(ParamType[int]):
++    """Converts a human-readable size string into an integer number of bytes.
++
++    :param min: Minimum allowed size in bytes (inclusive).
++    :param max: Maximum allowed size in bytes (inclusive).
++    """
++
++    name = "size"
++
++    min: int | None
++    max: int | None
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, bool):
++            self.fail(
++                _("{value!r} is not a valid size.").format(value=value), param, ctx
++            )
++
++        if isinstance(value, int):
++            if value < 0:
++                self.fail(
++                    _("{value!r} is not a valid size.").format(value=value), param, ctx
++                )
++            bytes_val = value
++        elif isinstance(value, str):
++            match = _BYTE_SIZE_RE.match(value)
++            if match is None:
++                self.fail(
++                    _("{value!r} is not a valid size.").format(value=value), param, ctx
++                )
++
++            number_str, unit = match.groups()
++            if unit is None:
++                multiplier = 1
++            else:
++                unit_key = unit.upper()
++                if unit_key not in _BYTE_SIZE_UNITS:
++                    self.fail(
++                        _("{value!r} has an unknown size unit {unit!r}.").format(
++                            value=value, unit=unit
++                        ),
++                        param,
++                        ctx,
++                    )
++                multiplier = _BYTE_SIZE_UNITS[unit_key]
++
++            fraction = Fraction(number_str) * multiplier
++            bytes_val = fraction.numerator // fraction.denominator
++        else:
++            self.fail(
++                _("{value!r} is not a valid size.").format(value=value), param, ctx
++            )
++
++        if self.min is not None and bytes_val < self.min:
++            self.fail(
++                _("{size} bytes is less than the minimum of {min} bytes.").format(
++                    size=bytes_val, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and bytes_val > self.max:
++            self.fail(
++                _("{size} bytes is greater than the maximum of {max} bytes.").format(
++                    size=bytes_val, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return bytes_val
++
++    def __repr__(self) -> str:
++        return "ByteSize"
++
++
+ class UUIDParameterType(ParamType[uuid.UUID]):
+     name = "uuid"
+ 

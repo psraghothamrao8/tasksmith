@@ -1,0 +1,161 @@
+{
+ "task": "click-style-hyperlinks",
+ "solver_files": [
+  "src/click/_compat.py",
+  "src/click/termui.py"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "instruction_clarified": false,
+   "applied": true,
+   "error": null,
+   "reward": 1.0,
+   "failing": [],
+   "f2p_passed": 16,
+   "f2p_total": 16,
+   "p2p_failed": 0,
+   "p2p_failed_examples": []
+  }
+ ],
+ "trace": {
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Add a `link` parameter (default `None`) to `click.style` after `reset`, and ensure `click.secho` forwards `link` to `click.style`."
+   },
+   {
+    "id": "R2",
+    "text": "When `link` is `None` (default), `click.style` output is unchanged."
+   },
+   {
+    "id": "R3",
+    "text": "When `link` is specified, `click.style` wraps the normally styled text (including color/style codes and reset) as `ESC + \"]8;;\" + url + ESC + \"\\\\\" + <styled_text> + ESC + \"]8;;\" + ESC + \"\\\\\"`."
+   },
+   {
+    "id": "R4",
+    "text": "Passing `link=\"\"` to `click.style` raises `ValueError`."
+   },
+   {
+    "id": "R5",
+    "text": "Passing a `link` containing any control character (code points < 32 or 127) to `click.style` raises `ValueError`."
+   },
+   {
+    "id": "R6",
+    "text": "`click.unstyle` and ANSI stripping (e.g., `click.echo` when color is disabled) strip OSC 8 hyperlink sequences (`ESC \\` terminated, `BEL` terminated, and sequences with parameters) while keeping visible text."
+   },
+   {
+    "id": "R7",
+    "text": "When color output is enabled (e.g. `CliRunner(color=True)`), hyperlink sequences in output are preserved unchanged."
+   }
+  ],
+  "tests": [
+   {
+    "test": "test_link_wraps_text_and_reset",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_link_is_outermost_around_colours",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_link_with_several_styles",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_link_without_reset",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_no_link_is_unchanged",
+    "checks": [
+     "R2"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_non_string_text_is_converted",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_invalid_links_raise",
+    "checks": [
+     "R4",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_unstyle_removes_hyperlink_and_colours",
+    "checks": [
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_unstyle_bel_terminated_and_params",
+    "checks": [
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_echo_strips_links_when_no_colour",
+    "checks": [
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_echo_keeps_links_with_colour",
+    "checks": [
+     "R7"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_secho_forwards_link",
+    "checks": [
+     "R1",
+     "R6",
+     "R7"
+    ],
+    "unstated": null
+   }
+  ],
+  "tests_total": 12,
+  "tests_mapped": 12,
+  "unstated": [],
+  "untested_requirements": []
+ },
+ "clarifications": [],
+ "summary": {
+  "requirements": 7,
+  "tests": 12,
+  "untested_requirements": 0,
+  "unstated_tests_found": 0,
+  "gaps_found": 0,
+  "clarifications_added": 0,
+  "blind_f2p_first": "16/16",
+  "blind_f2p_final": "16/16",
+  "blind_regressions_final": [],
+  "blind_reward_first": 1.0,
+  "blind_reward_final": 1.0,
+  "open_gaps": 0
+ }
+}

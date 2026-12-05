@@ -1,0 +1,82 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5d7e884 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,47 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            params = self.get_params(ctx)
++            for param in params:
++                if not isinstance(param, Option) or not param.conflicts_with:
++                    continue
++                source = ctx.get_parameter_source(param.name)
++                if source is None or source >= ParameterSource.DEFAULT_MAP:
++                    continue
++                if source is ParameterSource.COMMANDLINE:
++                    same_name_in_order = [p for p in param_order if p.name == param.name]
++                    if same_name_in_order and param not in same_name_in_order:
++                        continue
++                for conflict_name in param.conflicts_with:
++                    if conflict_name == param.name:
++                        continue
++                    conflict_source = ctx.get_parameter_source(conflict_name)
++                    if (
++                        conflict_source is not None
++                        and conflict_source < ParameterSource.DEFAULT_MAP
++                    ):
++                        target_param = next(
++                            (p for p in param_order if p.name == conflict_name), None
++                        )
++                        if target_param is None:
++                            target_param = next(
++                                (p for p in params if p.name == conflict_name), None
++                            )
++                        other_hint = (
++                            target_param.get_error_hint(ctx)
++                            if target_param is not None
++                            else f"'{conflict_name}'"
++                        )
++                        ctx.fail(
++                            _(
++                                "Option {hint} cannot be used together with {other_hint}."
++                            ).format(
++                                hint=param.get_error_hint(ctx),
++                                other_hint=other_hint,
++                            )
++                        )
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2979,6 +3020,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...] = ()
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3041,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3097,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            self.conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

@@ -1,0 +1,7 @@
+# Task packages run inside Linux containers: keep LF everywhere, also on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.mp4 binary
+*.gif binary

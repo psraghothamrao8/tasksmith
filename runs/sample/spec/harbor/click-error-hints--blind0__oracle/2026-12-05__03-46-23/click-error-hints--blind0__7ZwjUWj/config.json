@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpu598yruu/click-error-hints--blind0"
+    },
+    "trial_name": "click-error-hints--blind0__7ZwjUWj",
+    "trials_dir": "runs/sample/spec/harbor/click-error-hints--blind0__oracle/2026-12-05__03-46-23",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c5cf7bd4-6130-47ee-bc04-71ee1297048f"
+}

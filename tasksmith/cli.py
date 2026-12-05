@@ -165,7 +165,34 @@ def main(argv=None) -> int:
     sc = sub.add_parser("scorecard", help="one-screen validation table for a run (no Docker needed)")
     sc.add_argument("run_dir", help="a run directory, e.g. runs/sample")
     sc.add_argument("--no-color", action="store_true")
+    sp = sub.add_parser("spec", help="spec-alignment gate: requirement trace, blind solve by an independent "
+                                     "model, gap diagnosis, instruction clarification (tests stay frozen)")
+    sp.add_argument("run_dir", help="a run directory with packaged tasks, e.g. runs/sample")
+    sp.add_argument("--backend", default="replay", choices=["anthropic", "gemini", "manual", "replay"])
+    sp.add_argument("--model", default=None)
+    sp.add_argument("--cache", default="llm_cache")
+    sp.add_argument("--workdir", default=".tasksmith-work")
+    sp.add_argument("--no-recheck", action="store_true", help="skip the Harbor nop/oracle re-run for clarified tasks")
     a = ap.parse_args(argv)
+    if a.cmd == "spec":
+        from . import spec
+        run_dir = Path(a.run_dir)
+        sc = json.loads((run_dir / "scan.json").read_text())
+        profile = next(p for p in PROFILES.values() if p.name == sc["repo"]) if any(
+            p.name == sc["repo"] for p in PROFILES.values()) else PROFILES["click"]
+        repo = Path(a.workdir) / "spec-repo"
+        scan.ensure_clone(profile, repo, sc["base_commit"])
+        llm = LLM(a.backend, Path(a.cache), a.model)
+        try:
+            s = spec.run(llm, run_dir, repo, sc["base_commit"], recheck=not a.no_recheck)
+        except AwaitingResponse as e:
+            log(f"manual backend: waiting for a response to {e}")
+            return 3
+        log(f"spec: {s['tasks']} tasks, {s['requirements']} requirements, {s['tests']} hidden tests, "
+            f"{s['unstated_tests_found']} unstated checks, {s['gaps_found']} gaps found, "
+            f"{s['clarifications_added']} clarifications, {s['open_gaps']} open; matrix after: "
+            f"{'OK' if s['matrix_after_ok'] else 'FAILED'}")
+        return 0 if s["open_gaps"] == 0 and s["matrix_after_ok"] else 1
     if a.cmd == "scorecard":
         from . import scorecard
         return scorecard.run(Path(a.run_dir), color=not a.no_color)

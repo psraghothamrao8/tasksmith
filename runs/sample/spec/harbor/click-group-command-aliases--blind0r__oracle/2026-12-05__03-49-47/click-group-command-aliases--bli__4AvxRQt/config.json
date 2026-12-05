@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpa3zrlu55/click-group-command-aliases--blind0r"
+    },
+    "trial_name": "click-group-command-aliases--bli__4AvxRQt",
+    "trials_dir": "runs/sample/spec/harbor/click-group-command-aliases--blind0r__oracle/2026-12-05__03-49-47",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e8e7c219-9955-44a7-bb21-e789831b6059"
+}

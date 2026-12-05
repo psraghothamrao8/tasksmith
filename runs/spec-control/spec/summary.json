@@ -1,0 +1,24 @@
+{
+ "tasks": 1,
+ "requirements": 10,
+ "tests": 13,
+ "untested_requirements": 0,
+ "unstated_tests_found": 1,
+ "gaps_found": 1,
+ "clarifications_added": 1,
+ "open_gaps": 0,
+ "blind_solve_first": {
+  "click-option-conflicts": 0.2308
+ },
+ "blind_solve_final": {
+  "click-option-conflicts": 1.0
+ },
+ "blind_feature_tests_final": {
+  "click-option-conflicts": "13/13"
+ },
+ "blind_regressions_final": {
+  "click-option-conflicts": []
+ },
+ "matrix_after_ok": true,
+ "solver_model": "gemini-3.5-flash"
+}

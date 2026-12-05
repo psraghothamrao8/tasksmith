@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/spec/harbor/click-byte-size-type--blind1r__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmp15sye2os/click-byte-size-type--blind1r"
+        }
+    ]
+}

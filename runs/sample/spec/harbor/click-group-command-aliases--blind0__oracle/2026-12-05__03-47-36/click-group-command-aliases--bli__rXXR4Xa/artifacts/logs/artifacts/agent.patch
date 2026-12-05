@@ -1,0 +1,153 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..6929cea 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1054,6 +1055,15 @@ class Command:
+         #: :class:`Context`\'s :attr:`~Context.info_name` attribute.
+         self.name = name
+ 
++        aliases_list: list[str] = []
++        if aliases:
++            seen: set[str] = set()
++            for alias in aliases:
++                if alias not in seen and alias != name:
++                    seen.add(alias)
++                    aliases_list.append(alias)
++        self.aliases = aliases_list
++
+         if context_settings is None:
+             context_settings = {}
+ 
+@@ -1086,6 +1096,7 @@ class Command:
+             "short_help": self.short_help,
+             "hidden": self.hidden,
+             "deprecated": self.deprecated,
++            "aliases": self.aliases,
+         }
+ 
+     def __repr__(self) -> str:
+@@ -1742,13 +1753,17 @@ class Group(Command):
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
+-        if commands is None:
+-            commands = {}
+-        elif isinstance(commands, abc.Sequence):
+-            commands = {c.name: c for c in commands if c.name is not None}
++        self.commands = {}
++        self._alias_to_name: dict[str, str] = {}
+ 
+-        #: The registered subcommands by their exported names.
+-        self.commands = commands
++        if commands is not None:
++            if isinstance(commands, abc.Sequence):
++                for c in commands:
++                    if c.name is not None:
++                        self.add_command(c)
++            else:
++                for cmd_name, c in commands.items():
++                    self.add_command(c, cmd_name)
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1808,7 +1823,50 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++
++        aliases_to_register = []
++        seen = set()
++        for alias in cmd.aliases:
++            if alias != name and alias not in seen:
++                seen.add(alias)
++                aliases_to_register.append(alias)
++
++        existing_cmd_names = set(self.commands.keys()) - {name}
++        existing_alias_map = {
++            alias: target
++            for alias, target in self._alias_to_name.items()
++            if target != name
++        }
++
++        if name in existing_alias_map:
++            other_name = existing_alias_map[name]
++            raise ValueError(
++                f"Command name {name!r} is already an alias of command {other_name!r}."
++            )
++
++        for alias in aliases_to_register:
++            if alias in existing_cmd_names:
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} conflicts with existing command {alias!r}."
++                )
++            if alias in existing_alias_map:
++                other_name = existing_alias_map[alias]
++                raise ValueError(
++                    f"Alias {alias!r} of command {name!r} is already an alias of command {other_name!r}."
++                )
++
++        if name in self.commands:
++            old_aliases = [
++                alias
++                for alias, target in self._alias_to_name.items()
++                if target == name
++            ]
++            for alias in old_aliases:
++                del self._alias_to_name[alias]
++
+         self.commands[name] = cmd
++        for alias in aliases_to_register:
++            self._alias_to_name[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1960,7 +2018,14 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        if cmd_name in self.commands:
++            return self.commands[cmd_name]
++
++        target_name = self._alias_to_name.get(cmd_name)
++        if target_name is not None:
++            return self.commands.get(target_name)
++
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1988,16 +2053,22 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
+-            commands.append((subcommand, cmd))
++            aliases = [a for a in cmd.aliases if a != subcommand]
++            if aliases:
++                subcommand_str = f"{subcommand} ({', '.join(aliases)})"
++            else:
++                subcommand_str = subcommand
++
++            commands.append((subcommand_str, cmd))
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+             rows = []
+-            for subcommand, cmd in commands:
++            for subcommand_str, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                rows.append((subcommand_str, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):

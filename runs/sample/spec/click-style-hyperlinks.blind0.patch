@@ -1,0 +1,56 @@
+diff --git a/src/click/_compat.py b/src/click/_compat.py
+index 8507a50..4c3f53b 100644
+--- a/src/click/_compat.py
++++ b/src/click/_compat.py
+@@ -15,8 +15,8 @@ WIN = sys.platform.startswith("win")
+ # One CSI escape sequence per the ECMA-48 grammar: parameter bytes (0x30-0x3F),
+ # intermediate bytes (0x20-0x2F), then a final byte (0x40-0x7E). Broader than the
+ # SGR codes Click emits, so foreign sequences (colon-delimited true-color, mouse
+-# reporting) are stripped too.
+-_ansi_re = re.compile(r"\033\[[0-?]*[ -/]*[@-~]")
++# reporting) are stripped too. Also matches OSC 8 hyperlink sequences.
++_ansi_re = re.compile(r"\033\[[0-?]*[ -/]*[@-~]|\033\]8;[^\033\x07]*(?:\033\\|\x07)")
+ 
+ 
+ def _make_text_stream(
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..59824db 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -651,6 +651,7 @@ def style(
+     reverse: bool | None = None,
+     strikethrough: bool | None = None,
+     reset: bool = True,
++    link: str | None = None,
+ ) -> str:
+     """Styles a text with ANSI styles and returns the new string.  By
+     default the styling is self contained which means that at the end
+@@ -712,6 +713,8 @@ def style(
+     :param reset: by default a reset-all code is added at the end of the
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
++    :param link: if provided this will wrap the text in a terminal hyperlink
++                 using the OSC 8 escape sequence.
+ 
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+@@ -732,6 +735,10 @@ def style(
+ 
+     .. versionadded:: 2.0
+     """
++    if link is not None:
++        if not link or any(ord(c) < 32 or ord(c) == 127 for c in link):
++            raise ValueError(_("Not a valid link: {link!r}").format(link=link))
++
+     if not isinstance(text, str):
+         text = str(text)
+ 
+@@ -762,6 +769,8 @@ def style(
+     bits.append(text)
+     if reset:
+         bits.append(_ansi_reset_all)
++    if link is not None:
++        return f"\033]8;;{link}\033\\{''.join(bits)}\033]8;;\033\\"
+     return "".join(bits)
+ 
+ 

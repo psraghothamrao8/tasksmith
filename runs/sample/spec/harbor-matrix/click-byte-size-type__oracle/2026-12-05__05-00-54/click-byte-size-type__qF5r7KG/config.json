@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/sample/tasks/click-byte-size-type"
+    },
+    "trial_name": "click-byte-size-type__qF5r7KG",
+    "trials_dir": "runs/sample/spec/harbor-matrix/click-byte-size-type__oracle/2026-12-05__05-00-54",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "93dea0eb-db75-4ec5-9eac-b0f795805362"
+}

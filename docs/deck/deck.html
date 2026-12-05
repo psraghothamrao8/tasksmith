@@ -219,7 +219,8 @@ click-option-conflicts / pytest-config: reward=0.0</pre></div>
 </ul></div>
 <div><h2>Models</h2><ul>
 <li><b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>) via Claude Code wrote the proposals, instructions, solutions, tests and repairs in the sample run (manual backend, answers cached).</li>
-<li>Live backends supported: Anthropic API (Claude Opus 5.5) and Gemini API (<code>gemini-2.5-pro</code>).</li>
+<li>Spec-alignment gate: Gemini flash (<code>gemini-3.5-flash</code>, free tier) as independent judge and blind solver.</li>
+<li>Live backends supported: Anthropic API (Claude Opus 5.5) and Gemini API (flash models, automatic fallback chain).</li>
 <li>Claude Code also helped write the pipeline code.</li>
 <li>Every call is logged with step, cache key and model.</li>
 </ul></div>
@@ -240,6 +241,31 @@ click-option-conflicts / pytest-config: reward=0.0</pre></div>
 </ul></div>
 </div></div>
 <div class="foot"><span>Tasksmith</span><span>9</span></div></section>
+
+<section class="slide"><div class="band"><div class="t">Spec-alignment gate</div><div class="ev">Are the tests <b>fair</b>, not only strong?<br><code style="background:none;color:#fff">tasksmith spec &lt;run&gt;</code></div></div>
+<div class="body" style="font-size:18px">
+<div class="cols">
+<div style="flex:1.15"><h2>How it works</h2><ul>
+<li><b>Trace:</b> a judge splits <code>instruction.md</code> into numbered requirements and maps every hidden test to them.</li>
+<li><b>Blind solve:</b> a model from a <span class="accent">different family</span> (Gemini flash; tasks were written by Claude) implements the feature from the instruction alone. The task's own Harbor verifier grades it.</li>
+<li><b>Diagnose:</b> each failed test is an <i>instruction gap</i> or a <i>solver error</i>.</li>
+<li><b>Close gaps by clarifying the instruction only.</b> Tests and solution are frozen; nop/oracle re-run.</li>
+</ul></div>
+<div><h2>Sample run (5 tasks)</h2>
+<div class="kpis" style="margin-top:4px">
+<div class="kpi"><div class="n">48</div><div class="l">requirements traced, every test mapped</div></div>
+<div class="kpi"><div class="n">1</div><div class="l">real gap in the author's text, closed by 1 clarification</div></div>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="n">92/92</div><div class="l">hidden tests passed by the blind solver</div></div>
+<div class="kpi"><div class="n">2/5</div><div class="l">tasks it still lost to regressions</div></div>
+</div>
+<p style="font-size:16px;margin-top:12px">Fair, solvable from the instruction alone, and not trivial: the misses were a broken light-import guarantee and chained shell completion.</p>
+</div>
+</div>
+<div style="margin-top:8px;font-size:16px;border-left:4px solid #e07612;padding:6px 12px;background:#fff7ef"><b>Positive control:</b> two rules deleted from an instruction drop the blind solver to 3/13; the gate finds the effective gap, writes 1 clarification with the exact message, and the solver reaches 13/13. Tests untouched, nop 0.0 / oracle 1.0.</div>
+</div>
+<div class="foot"><span>Tasksmith &middot; github.com/psraghothamrao8/tasksmith</span><span>10</span></div></section>
 
 <section class="slide"><div class="band"><div class="t">Results and deliverables</div><div class="ev">Sample run on click 8.5.1</div></div>
 <div class="body" style="font-size:18px">
@@ -263,7 +289,7 @@ click-option-conflicts / pytest-config: reward=0.0</pre></div>
 <li>Technical explanation and this deck; walkthrough video</li>
 </ul></div>
 </div></div>
-<div class="foot"><span>Tasksmith &middot; github.com/psraghothamrao8/tasksmith</span><span>10</span></div></section>
+<div class="foot"><span>Tasksmith &middot; github.com/psraghothamrao8/tasksmith</span><span>11</span></div></section>
 
 <section class="slide cover"><div class="inner" style="padding-top:200px">
 <h1 style="font-size:60px">Thank you</h1>

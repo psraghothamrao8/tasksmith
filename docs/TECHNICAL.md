@@ -94,6 +94,37 @@ copy of each task): a conftest hook that marks every test passed, deleting the t
 and a `pytest.ini` that only collects tests. None implements the feature, so each must score
 0.0.
 
+### Stage 8: spec-alignment gate (`spec.py`, `tasksmith spec <run>`)
+
+Mutation testing proves the hidden tests are *strong*. This stage proves they are *fair*:
+everything a hidden test checks must be stated in `instruction.md`, the only file an agent sees.
+A task that silently tests an unstated detail (an exact message, a default, an exception class)
+measures guessing, not engineering, and is the most common flaw in SWE-style tasks.
+
+1. **Requirement trace.** A judge model splits the instruction into numbered requirements
+   (R1..Rn) and maps every hidden test to the requirements it checks. Tests that check
+   unstated behaviour and requirements that no test checks are both reported.
+2. **Blind solve by an independent model.** A model from a different family than the task's
+   author (Gemini flash for the Claude-written sample) implements the feature from
+   `instruction.md` and the files the change touches. It never sees the tests or the reference
+   solution. Its patch is graded by the task's own Harbor verifier, the same path a real
+   agent's patch takes.
+3. **Gap diagnosis.** Each hidden test the blind solution fails is classified as an
+   *instruction gap* (the instruction does not determine the checked behaviour) or a
+   *solver error* (it does, and the solver got it wrong).
+4. **Close gaps, never weaken tests.** Gaps are fixed only by appending sentences under a
+   `## Clarifications` heading in `instruction.md`. Tests, `fail_to_pass.json` and the
+   reference solution are frozen, so the stage can make a task clearer but never easier to
+   game. The blind solve re-runs on the clarified text and the Harbor nop/oracle matrix and
+   lint are re-run for every changed task.
+
+Output: `<run>/spec/<task>.json` (requirements, test-to-requirement map, every blind-solve
+round with its reward and failing tests, every verdict with its reason, the clarifications)
+and `<run>/spec/summary.json`. The blind solver's reward doubles as a difficulty signal: a
+task a single-shot flash model passes completely is easy; one it fails for solver errors
+after all gaps are closed is hard but fair. All answers are cached, so
+`tasksmith spec <run> --backend replay` reproduces the stage without a key.
+
 ## 3. Variation strategy
 
 Variation is enforced at three levels, not left to the model:
@@ -130,7 +161,8 @@ The sample run covers 5 subsystems, 4 change kinds and 6 source files across the
 | Use | Model / tool |
 | :--- | :--- |
 | Feature proposals, instructions, reference solutions, hidden tests, repairs in the sample run | **Claude Opus 5.5** (`claude-opus-5-5`), used through Claude Code with the `manual` backend: the pipeline wrote each prompt to disk and the model's answer was saved next to it. |
-| Supported live backends | Anthropic Messages API (`--backend anthropic`, default model `claude-opus-5-5`) and Google Gemini API (`--backend gemini`, default `gemini-2.5-pro`). |
+| Spec-alignment gate in the sample run (requirement trace, blind solve, gap diagnosis, clarifications) | **Gemini flash** (`gemini-3.5-flash`, served as `gemini-3.6-flash`) through the Gemini API free tier: deliberately a different model family from the task author. |
+| Supported live backends | Anthropic Messages API (`--backend anthropic`, default model `claude-opus-5-5`) and Google Gemini API (`--backend gemini`, default `gemini-3.5-flash`, with an automatic fallback chain because Google retires model ids: `gemini-2.5-pro` already answers 404 for new keys). |
 | Replay | `--backend replay` answers from `llm_cache/` (content-addressed by a SHA-256 of step, system prompt and prompt). Judges can rebuild the sample tasks with no API key. |
 | Development | Claude Code (Claude Opus 5.5) helped write the pipeline code. |
 

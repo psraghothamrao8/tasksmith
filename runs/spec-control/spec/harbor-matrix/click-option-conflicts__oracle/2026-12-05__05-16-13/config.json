@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__05-16-13",
+    "jobs_dir": "runs/spec-control/spec/harbor-matrix/click-option-conflicts__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/spec-control/tasks/click-option-conflicts"
+        }
+    ]
+}

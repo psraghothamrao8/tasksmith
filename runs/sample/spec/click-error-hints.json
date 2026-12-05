@@ -1,0 +1,163 @@
+{
+ "task": "click-error-hints",
+ "solver_files": [
+  "src/click/exceptions.py"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "instruction_clarified": false,
+   "applied": true,
+   "error": null,
+   "reward": 1.0,
+   "failing": [],
+   "f2p_passed": 12,
+   "f2p_total": 12,
+   "p2p_failed": 0,
+   "p2p_failed_examples": []
+  }
+ ],
+ "trace": {
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "`ClickException`, `UsageError`, and `BadParameter` accept a keyword-only parameter `hint=None` of type `str | None`. Passing `hint` positionally must raise a `TypeError`."
+   },
+   {
+    "id": "R2",
+    "text": "`hint` is stored as a public, writable attribute on `ClickException` and all subclasses (defaulting to `None`), which can be modified after construction and is read by `show()` at display time."
+   },
+   {
+    "id": "R3",
+    "text": "`format_message()` and `str(exc)` are unchanged and do not include the `hint`."
+   },
+   {
+    "id": "R4",
+    "text": "`show(file=None)` writes output to the specified `file` stream or stderr by default."
+   },
+   {
+    "id": "R5",
+    "text": "When `hint` is a non-empty string, `show()` appends `Hint: <hint>` after all previously displayed lines (for `UsageError` and subclasses, following the `Error: ...` line)."
+   },
+   {
+    "id": "R6",
+    "text": "For multi-line hints, line breaks are preserved and every line after the first is indented with six spaces."
+   },
+   {
+    "id": "R7",
+    "text": "When `hint` is `None` or an empty string, `show()` outputs no hint line."
+   }
+  ],
+  "tests": [
+   {
+    "test": "test_hint_attribute",
+    "checks": [
+     "R1",
+     "R2"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_hint_is_keyword_only",
+    "checks": [
+     "R1"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_message_and_str_unchanged",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_show_writes_hint_to_given_file",
+    "checks": [
+     "R4",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_click_exception_in_command",
+    "checks": [
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_hint_goes_to_stderr",
+    "checks": [
+     "R4",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_usage_error_hint_after_error_line",
+    "checks": [
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_bad_parameter_hint_from_callback",
+    "checks": [
+     "R1",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_multiline_hint_is_indented",
+    "checks": [
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_empty_hint_prints_nothing",
+    "checks": [
+     "R7"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_hint_assigned_after_construction",
+    "checks": [
+     "R2",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_subclass_hint_attribute_is_shown",
+    "checks": [
+     "R2",
+     "R5"
+    ],
+    "unstated": null
+   }
+  ],
+  "tests_total": 12,
+  "tests_mapped": 12,
+  "unstated": [],
+  "untested_requirements": []
+ },
+ "clarifications": [],
+ "summary": {
+  "requirements": 7,
+  "tests": 12,
+  "untested_requirements": 0,
+  "unstated_tests_found": 0,
+  "gaps_found": 0,
+  "clarifications_added": 0,
+  "blind_f2p_first": "12/12",
+  "blind_f2p_final": "12/12",
+  "blind_regressions_final": [],
+  "blind_reward_first": 1.0,
+  "blind_reward_final": 1.0,
+  "open_gaps": 0
+ }
+}

@@ -32,10 +32,16 @@ class CacheMiss(Exception):
 
 DEFAULT_MODELS = {
     "anthropic": "claude-opus-5-5",
-    "gemini": "gemini-2.5-pro",
+    "gemini": "gemini-3.5-flash",
     "manual": "claude-opus-5-5 (via Claude Code)",
     "replay": "replay",
 }
+
+
+# Tried in order when the chosen Gemini model is retired (404), out of quota (429)
+# or overloaded (503). Google retires model ids often; gemini-2.5-pro already
+# answers 404 for new keys, so the chain keeps live runs working.
+GEMINI_FALLBACKS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"]
 
 
 class LLM:
@@ -90,8 +96,9 @@ class LLM:
             text = self._gemini(system, prompt, max_tokens)
         else:
             raise ValueError(f"unknown backend {self.backend}")
-        self._store(path, step, system, prompt, text, self.model, time.time() - t0)
-        self.calls.append({"step": step, "key": k, "cached": False, "model": self.model})
+        model = getattr(self, "served_by", None) or self.model
+        self._store(path, step, system, prompt, text, model, time.time() - t0)
+        self.calls.append({"step": step, "key": k, "cached": False, "model": model})
         return text
 
     def _store(self, path, step, system, prompt, text, model, secs=None):
@@ -123,13 +130,39 @@ class LLM:
         return "".join(b.get("text", "") for b in data["content"])
 
     def _gemini(self, system, prompt, max_tokens):
+        import urllib.error
         key = os.environ["GEMINI_API_KEY"]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
-        data = self._post(
-            url,
-            {"systemInstruction": {"parts": [{"text": system}]},
-             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}},
-            {"content-type": "application/json", "x-goog-api-key": key},
-        )
-        return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        chain = [self.model] + [m for m in GEMINI_FALLBACKS if m != self.model]
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.4}}
+        last = None
+        for model in chain:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                                         headers={"content-type": "application/json", "x-goog-api-key": key})
+            for attempt in range(4):
+                try:
+                    with urllib.request.urlopen(req, timeout=600) as r:
+                        data = json.loads(r.read())
+                    parts = data["candidates"][0]["content"].get("parts", [])
+                    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                    if model != self.model:
+                        print(f"[llm] {self.model} unavailable, answered by {model}", flush=True)
+                    self.served_by = data.get("modelVersion", model)
+                    return text
+                except urllib.error.HTTPError as e:
+                    last = f"{model}: HTTP {e.code}"
+                    if e.code == 404:
+                        break                      # retired id: next model now
+                    if e.code in (429, 500, 503) and attempt < 3:
+                        time.sleep(10 * (attempt + 1))
+                        continue
+                    break
+                except Exception as e:  # network hiccup, malformed answer
+                    last = f"{model}: {e}"
+                    if attempt < 3:
+                        time.sleep(5 * (attempt + 1))
+                        continue
+                    break
+        raise RuntimeError(f"no Gemini model answered ({last})")

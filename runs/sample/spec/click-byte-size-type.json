@@ -1,0 +1,222 @@
+{
+ "task": "click-byte-size-type",
+ "solver_files": [
+  "src/click/__init__.py",
+  "src/click/types.py"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "instruction_clarified": false,
+   "applied": true,
+   "error": null,
+   "reward": 0.0,
+   "failing": [
+    "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]"
+   ],
+   "f2p_passed": 37,
+   "f2p_total": 38,
+   "p2p_failed": 1,
+   "p2p_failed_examples": [
+    "tests/test_imports.py::test_light_imports"
+   ],
+   "verdicts": [
+    {
+     "test": "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]",
+     "verdict": "instruction_gap",
+     "why": "The instruction does not specify the syntax of a unit (such as consisting only of letters), so trailing non-numeric characters like ',5K' could reasonably be treated as an unknown unit rather than an invalid size.",
+     "clarification": "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "instruction_clarified": true,
+   "applied": true,
+   "error": null,
+   "self_repair": {
+    "p2p_failed_before": 2434,
+    "error": "\n",
+    "applied": true
+   },
+   "reward": 0.0,
+   "failing": [],
+   "f2p_passed": 38,
+   "f2p_total": 38,
+   "p2p_failed": 1,
+   "p2p_failed_examples": [
+    "tests/test_imports.py::test_light_imports"
+   ]
+  }
+ ],
+ "trace": {
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "`click.ByteSize` constructor accepts optional `min` and `max` ints, exported at top-level `click.ByteSize` and `click.types.ByteSize`."
+   },
+   {
+    "id": "R2",
+    "text": "`ByteSize.name` is `'size'`, metavar is `'SIZE'`, and `repr(click.ByteSize())` is `'ByteSize'`."
+   },
+   {
+    "id": "R3",
+    "text": "Whitespace around input string and between number and unit is ignored."
+   },
+   {
+    "id": "R4",
+    "text": "No unit or unit `B` converts directly to bytes."
+   },
+   {
+    "id": "R5",
+    "text": "Decimal units (`K`/`KB`, `M`/`MB`, `G`/`GB`, `T`/`TB`) are powers of 1000 and case-insensitive."
+   },
+   {
+    "id": "R6",
+    "text": "Binary units (`Ki`/`KiB`, `Mi`/`MiB`, `Gi`/`GiB`, `Ti`/`TiB`) are powers of 1024 and case-insensitive."
+   },
+   {
+    "id": "R7",
+    "text": "Numbers with decimal fractions are computed exactly and rounded down (truncated) to an integer."
+   },
+   {
+    "id": "R8",
+    "text": "Integer inputs are accepted as byte counts and range checked; booleans are not valid."
+   },
+   {
+    "id": "R9",
+    "text": "Invalid size strings (negative numbers, empty strings, non-numeric) raise `BadParameter` with message `\"{value!r} is not a valid size.\"`."
+   },
+   {
+    "id": "R10",
+    "text": "Inputs with unknown units raise `BadParameter` with message `\"{value!r} has an unknown size unit {unit!r}.\"`."
+   },
+   {
+    "id": "R11",
+    "text": "Inclusive bounds checking raises `BadParameter` with `\"{size} bytes is less than the minimum of {min} bytes.\"` or `\"{size} bytes is greater than the maximum of {max} bytes.\"`."
+   }
+  ],
+  "tests": [
+   {
+    "test": "test_exported_and_named",
+    "checks": [
+     "R1",
+     "R2"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_plain_bytes",
+    "checks": [
+     "R3",
+     "R4"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_decimal_units",
+    "checks": [
+     "R3",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_binary_units",
+    "checks": [
+     "R3",
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_fractions_round_down_exactly",
+    "checks": [
+     "R7"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_int_passthrough_is_range_checked",
+    "checks": [
+     "R8",
+     "R11"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_malformed_values",
+    "checks": [
+     "R9"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_unknown_unit_message_keeps_typed_unit",
+    "checks": [
+     "R10"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_bounds_are_inclusive",
+    "checks": [
+     "R11"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_command_line_success_and_default",
+    "checks": [
+     "R1",
+     "R5",
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_command_line_error_exit_code_and_message",
+    "checks": [
+     "R11"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_metavar_in_help",
+    "checks": [
+     "R2"
+    ],
+    "unstated": null
+   }
+  ],
+  "tests_total": 12,
+  "tests_mapped": 12,
+  "unstated": [],
+  "untested_requirements": []
+ },
+ "clarifications": [
+  "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+ ],
+ "summary": {
+  "requirements": 11,
+  "tests": 12,
+  "untested_requirements": 0,
+  "unstated_tests_found": 0,
+  "gaps_found": 1,
+  "clarifications_added": 1,
+  "blind_f2p_first": "37/38",
+  "blind_f2p_final": "38/38",
+  "blind_regressions_final": [
+   "tests/test_imports.py::test_light_imports"
+  ],
+  "blind_reward_first": 0.0,
+  "blind_reward_final": 0.0,
+  "open_gaps": 0
+ },
+ "matrix_after": {
+  "nop": 0.0,
+  "oracle": 1.0,
+  "lint": [],
+  "pass": true
+ }
+}

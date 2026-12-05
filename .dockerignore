@@ -1,0 +1,9 @@
+.git
+.venv
+runs/replay
+runs/spec-control
+out
+**/__pycache__
+docs/video
+docs/deck
+.tasksmith-work

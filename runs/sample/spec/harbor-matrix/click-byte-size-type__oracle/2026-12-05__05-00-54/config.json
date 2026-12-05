@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/sample/spec/harbor-matrix/click-byte-size-type__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-byte-size-type"
+        }
+    ]
+}

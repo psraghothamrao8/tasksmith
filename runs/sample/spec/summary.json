@@ -1,0 +1,44 @@
+{
+ "tasks": 5,
+ "requirements": 48,
+ "tests": 62,
+ "untested_requirements": 0,
+ "unstated_tests_found": 0,
+ "gaps_found": 1,
+ "clarifications_added": 1,
+ "open_gaps": 0,
+ "blind_solve_first": {
+  "click-byte-size-type": 0.0,
+  "click-error-hints": 1.0,
+  "click-group-command-aliases": 0.0,
+  "click-option-conflicts": 1.0,
+  "click-style-hyperlinks": 1.0
+ },
+ "blind_solve_final": {
+  "click-byte-size-type": 0.0,
+  "click-error-hints": 1.0,
+  "click-group-command-aliases": 0.0,
+  "click-option-conflicts": 1.0,
+  "click-style-hyperlinks": 1.0
+ },
+ "blind_feature_tests_final": {
+  "click-byte-size-type": "38/38",
+  "click-error-hints": "12/12",
+  "click-group-command-aliases": "13/13",
+  "click-option-conflicts": "13/13",
+  "click-style-hyperlinks": "16/16"
+ },
+ "blind_regressions_final": {
+  "click-byte-size-type": [
+   "tests/test_imports.py::test_light_imports"
+  ],
+  "click-error-hints": [],
+  "click-group-command-aliases": [
+   "tests/test_shell_completion.py::test_chained"
+  ],
+  "click-option-conflicts": [],
+  "click-style-hyperlinks": []
+ },
+ "matrix_after_ok": true,
+ "solver_model": "gemini-3.5-flash"
+}

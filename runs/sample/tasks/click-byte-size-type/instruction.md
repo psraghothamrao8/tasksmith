@@ -57,3 +57,7 @@ def upload(limit):
 
 `upload --limit 1.5MiB` prints `1572864`; `upload --limit 2GiB` fails with
 `Error: Invalid value for '--limit': 2147483648 bytes is greater than the maximum of 1073741824 bytes.`
+
+## Clarifications
+
+* Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with "'1,5K' is not a valid size.").

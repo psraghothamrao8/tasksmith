@@ -23,8 +23,14 @@ def run_agent(task_dir: Path, agent: str, out_root: Path) -> dict:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     t0 = time.time()
-    p = subprocess.run([harbor_bin(), "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(out),
-                        "--no-delete", "-y"], capture_output=True, text=True, timeout=3600)
+    for attempt in range(4):
+        p = subprocess.run([harbor_bin(), "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(out),
+                            "--no-delete", "-y"], capture_output=True, text=True, timeout=3600)
+        # Harbor's preflight gives `docker info` 10 s; a busy or just-started daemon can miss
+        # that. Nothing ran yet in that case, so retrying is safe.
+        if "Docker daemon is not running" not in (p.stdout + p.stderr) or attempt == 3:
+            break
+        time.sleep(15 * (attempt + 1))
     secs = round(time.time() - t0, 1)
     (out / "harbor-cli.log").write_text(p.stdout + "\n" + p.stderr)
     rewards = [f.read_text().strip() for f in out.glob("*/*/verifier/reward.txt")]

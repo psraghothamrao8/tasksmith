@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__03-46-23",
+    "jobs_dir": "runs/sample/spec/harbor/click-error-hints--blind0__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpu598yruu/click-error-hints--blind0"
+        }
+    ]
+}

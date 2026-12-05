@@ -1,0 +1,15 @@
+[
+ "tests/test_tasksmith_option_conflicts.py::test_attribute_normalised",
+ "tests/test_tasksmith_option_conflicts.py::test_conflict_is_usage_error",
+ "tests/test_tasksmith_option_conflicts.py::test_conflict_with_argument",
+ "tests/test_tasksmith_option_conflicts.py::test_defaults_and_default_map_do_not_conflict",
+ "tests/test_tasksmith_option_conflicts.py::test_each_option_alone_works",
+ "tests/test_tasksmith_option_conflicts.py::test_environment_counts_as_given",
+ "tests/test_tasksmith_option_conflicts.py::test_first_conflict_in_declared_order_is_reported",
+ "tests/test_tasksmith_option_conflicts.py::test_flag_given_as_false_still_counts",
+ "tests/test_tasksmith_option_conflicts.py::test_group_options_are_checked",
+ "tests/test_tasksmith_option_conflicts.py::test_help_is_eager_and_unchanged",
+ "tests/test_tasksmith_option_conflicts.py::test_hint_lists_all_option_names",
+ "tests/test_tasksmith_option_conflicts.py::test_message_from_declaring_side_regardless_of_order",
+ "tests/test_tasksmith_option_conflicts.py::test_unknown_name_raises_value_error_on_every_invocation"
+]

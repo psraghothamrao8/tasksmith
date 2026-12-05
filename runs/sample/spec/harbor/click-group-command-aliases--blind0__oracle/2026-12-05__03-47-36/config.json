@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__03-47-36",
+    "jobs_dir": "runs/sample/spec/harbor/click-group-command-aliases--blind0__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpyrmbx8xl/click-group-command-aliases--blind0"
+        }
+    ]
+}

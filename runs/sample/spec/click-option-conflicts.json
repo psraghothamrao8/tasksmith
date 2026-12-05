@@ -1,0 +1,181 @@
+{
+ "task": "click-option-conflicts",
+ "solver_files": [
+  "src/click/core.py"
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "instruction_clarified": false,
+   "applied": true,
+   "error": null,
+   "reward": 1.0,
+   "failing": [],
+   "f2p_passed": 13,
+   "f2p_total": 13,
+   "p2p_failed": 0,
+   "p2p_failed_examples": []
+  }
+ ],
+ "trace": {
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "click.Option accepts `conflicts_with: Sequence[str] | str | None = None` and stores it as attribute `conflicts_with` as a tuple of strings in given order, defaulting to `()`."
+   },
+   {
+    "id": "R2",
+    "text": "If a name in `conflicts_with` is not a parameter of the command, parsing raises a ValueError with message `Option '<name>' declares a conflict with unknown parameter '<other>'.` on every invocation."
+   },
+   {
+    "id": "R3",
+    "text": "If an option and a listed conflicting parameter are both given explicitly (COMMANDLINE or ENVIRONMENT source), the command exits with code 2 and message `Option <hint> cannot be used together with <other_hint>.`."
+   },
+   {
+    "id": "R4",
+    "text": "Parameter hints in error messages use `Parameter.get_error_hint`."
+   },
+   {
+    "id": "R5",
+    "text": "Defaults and default_map values do not count as explicitly given, but boolean flags passed in off form (e.g. --no-csv) do count as given."
+   },
+   {
+    "id": "R6",
+    "text": "The error message is written from the declaring option's point of view. Parameters are checked in command parameter order, and `conflicts_with` items in declared order, reporting the first conflict found."
+   },
+   {
+    "id": "R7",
+    "text": "`conflicts_with` can name arguments as well as options."
+   },
+   {
+    "id": "R8",
+    "text": "Eager parameters like `--help` process before conflict checks and help output is unchanged."
+   },
+   {
+    "id": "R9",
+    "text": "Commands without conflicts behave normally, and group options are checked when group options are parsed."
+   }
+  ],
+  "tests": [
+   {
+    "test": "test_attribute_normalised",
+    "checks": [
+     "R1"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_each_option_alone_works",
+    "checks": [
+     "R3",
+     "R9"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_conflict_is_usage_error",
+    "checks": [
+     "R3"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_message_from_declaring_side_regardless_of_order",
+    "checks": [
+     "R3",
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_hint_lists_all_option_names",
+    "checks": [
+     "R3",
+     "R4"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_defaults_and_default_map_do_not_conflict",
+    "checks": [
+     "R3",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_environment_counts_as_given",
+    "checks": [
+     "R3",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_flag_given_as_false_still_counts",
+    "checks": [
+     "R3",
+     "R5"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_conflict_with_argument",
+    "checks": [
+     "R3",
+     "R7"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_first_conflict_in_declared_order_is_reported",
+    "checks": [
+     "R3",
+     "R6"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_unknown_name_raises_value_error_on_every_invocation",
+    "checks": [
+     "R2"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_help_is_eager_and_unchanged",
+    "checks": [
+     "R8"
+    ],
+    "unstated": null
+   },
+   {
+    "test": "test_group_options_are_checked",
+    "checks": [
+     "R3",
+     "R9"
+    ],
+    "unstated": null
+   }
+  ],
+  "tests_total": 13,
+  "tests_mapped": 13,
+  "unstated": [],
+  "untested_requirements": []
+ },
+ "clarifications": [],
+ "summary": {
+  "requirements": 9,
+  "tests": 13,
+  "untested_requirements": 0,
+  "unstated_tests_found": 0,
+  "gaps_found": 0,
+  "clarifications_added": 0,
+  "blind_f2p_first": "13/13",
+  "blind_f2p_final": "13/13",
+  "blind_regressions_final": [],
+  "blind_reward_first": 1.0,
+  "blind_reward_final": 1.0,
+  "open_gaps": 0
+ }
+}

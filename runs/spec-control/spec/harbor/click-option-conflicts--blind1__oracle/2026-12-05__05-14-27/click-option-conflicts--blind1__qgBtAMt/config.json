@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmpwkv1jwpq/click-option-conflicts--blind1"
+    },
+    "trial_name": "click-option-conflicts--blind1__qgBtAMt",
+    "trials_dir": "runs/spec-control/spec/harbor/click-option-conflicts--blind1__oracle/2026-12-05__05-14-27",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9e5f5586-a903-4983-b22e-faeaa18180bb"
+}

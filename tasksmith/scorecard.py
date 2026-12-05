@@ -27,6 +27,12 @@ def build(run_dir: Path) -> tuple[list[dict], dict]:
         name = meta.get("name", toml_path.parent.name)
         m = matrix.get(name, {})
         c = cheats.get(name, [])
+        sp = (_load(run_dir / "spec" / f"{name}.json") or {}).get("summary")
+        if sp:
+            m2 = (_load(run_dir / "spec" / f"{name}.json") or {}).get("matrix_after")
+            if m2:  # instruction clarified: the re-run matrix is the current one
+                m = {**m, "nop": {"reward": m2["nop"]}, "oracle": {"reward": m2["oracle"]},
+                     "lint": m2["lint"], "pass": m2["pass"]}
         rows.append({
             "task": name,
             "title": meta.get("title", ""),
@@ -37,7 +43,10 @@ def build(run_dir: Path) -> tuple[list[dict], dict]:
             "oracle": (m.get("oracle") or {}).get("reward"),
             "lint": "clean" if m and not m.get("lint") else ("n/a" if not m else f"{len(m['lint'])} findings"),
             "cheats": f"{sum(1 for x in c if x == 0.0)}/{len(c)} at 0" if c else "not run",
-            "ok": bool(m.get("pass")) and all(x == 0.0 for x in c) and bool(c),
+            "spec": (f"R{sp['requirements']} +{sp['clarifications_added']} blind "
+                     f"{sp.get('blind_f2p_final') or '-'}"
+                     + (" +regr" if sp.get("blind_regressions_final") else "")) if sp else "not run",
+            "ok": bool(m.get("pass")) and all(x == 0.0 for x in c) and bool(c) and (not sp or sp["open_gaps"] == 0),
         })
     totals = {
         "tasks": len(rows),
@@ -46,6 +55,7 @@ def build(run_dir: Path) -> tuple[list[dict], dict]:
         "mean_mutation": round(sum(r["mutation"] or 0 for r in rows) / len(rows), 2) if rows else 0,
         "cheat_runs": sum(len(v) for v in cheats.values()),
         "cheat_zero": sum(1 for v in cheats.values() for x in v if x == 0.0),
+        "spec": _load(run_dir / "spec" / "summary.json"),
     }
     return rows, totals
 
@@ -59,9 +69,9 @@ def _fmt(v, nd=2):
 def render(rows: list[dict], totals: dict, color: bool = True) -> str:
     g = (lambda s: f"\033[32m{s}\033[0m") if color else (lambda s: s)
     r_ = (lambda s: f"\033[31m{s}\033[0m") if color else (lambda s: s)
-    head = ["task", "F2P", "P2P", "mutation", "nop", "oracle", "lint", "cheats", "verdict"]
+    head = ["task", "F2P", "P2P", "mutation", "nop", "oracle", "lint", "cheats", "spec: reqs +clarif blind-solve", "verdict"]
     body = [[r["task"], _fmt(r["f2p"]), _fmt(r["p2p"]), _fmt(r["mutation"]), _fmt(r["nop"], 1),
-             _fmt(r["oracle"], 1), r["lint"], r["cheats"], "VERIFIED" if r["ok"] else "CHECK"] for r in rows]
+             _fmt(r["oracle"], 1), r["lint"], r["cheats"], r["spec"], "VERIFIED" if r["ok"] else "CHECK"] for r in rows]
     w = [max(len(h), *(len(b[i]) for b in body)) if body else len(h) for i, h in enumerate(head)]
     line = lambda cells: "  ".join(c.ljust(w[i]) for i, c in enumerate(cells))
     out = [line(head), line(["-" * x for x in w])]
@@ -71,23 +81,38 @@ def render(rows: list[dict], totals: dict, color: bool = True) -> str:
     t = totals
     out += ["", f"{t['verified']}/{t['tasks']} tasks verified · {t['hidden_tests']} hidden fail-to-pass tests · "
                 f"mean mutation score {t['mean_mutation']} · {t['cheat_zero']}/{t['cheat_runs']} cheat runs scored 0"]
+    if t.get("spec"):
+        out.append(spec_line(t["spec"]))
     return "\n".join(out)
+
+
+def spec_line(sp: dict) -> str:
+    full = sum(1 for v in sp["blind_solve_final"].values() if v == 1.0)
+    return (f"spec alignment: {sp['requirements']} requirements traced over {sp['tests']} hidden test functions · "
+            f"{sp['unstated_tests_found']} unstated checks · {sp['gaps_found']} gaps found by an independent "
+            f"blind solver ({sp['solver_model']}) · {sp['clarifications_added']} clarifications · "
+            f"{sp['open_gaps']} open · blind solver full reward on {full}/{sp['tasks']} tasks")
 
 
 def markdown(rows: list[dict], totals: dict, run_dir: Path) -> str:
     t = totals
-    md = [f"# Tasksmith scorecard: `{run_dir}`", "",
+    md = [f"# Tasksmith scorecard: `{Path(run_dir).as_posix()}`", "",
           f"**{t['verified']}/{t['tasks']} tasks verified** · {t['hidden_tests']} hidden fail-to-pass tests · "
           f"mean mutation score {t['mean_mutation']} · {t['cheat_zero']}/{t['cheat_runs']} cheat runs scored 0", "",
-          "| Task | Feature | F2P | P2P | Mutation | nop | oracle | lint | Cheats | Verdict |",
-          "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- |"]
+          *(["**" + spec_line(t["spec"]) + "**", ""] if t.get("spec") else []),
+          "| Task | Feature | F2P | P2P | Mutation | nop | oracle | lint | Cheats | Spec alignment | Verdict |",
+          "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |"]
     for r in rows:
         md.append(f"| `{r['task']}` | {r['title']} | {_fmt(r['f2p'])} | {_fmt(r['p2p'])} | {_fmt(r['mutation'])} | "
-                  f"{_fmt(r['nop'], 1)} | {_fmt(r['oracle'], 1)} | {r['lint']} | {r['cheats']} | "
+                  f"{_fmt(r['nop'], 1)} | {_fmt(r['oracle'], 1)} | {r['lint']} | {r['cheats']} | {r['spec']} | "
                   f"{'verified' if r['ok'] else 'check'} |")
     md += ["", "F2P: hidden tests that fail on the base commit and pass with the reference solution (3 runs). "
                "P2P: baseline tests that must keep passing. nop/oracle: Harbor rewards for an empty agent and the "
-               "reference solution. Cheats: forced-pass conftest, deleted tests, collect-only pytest config.", ""]
+               "reference solution. Cheats: forced-pass conftest, deleted tests, collect-only pytest config. "
+               "Spec alignment (`tasksmith spec`): R = requirements traced in instruction.md, + = clarification "
+               "sentences added after an independent model's blind solve exposed a gap, blind = hidden feature tests "
+               "that model's single-shot solution passed, +regr = it also broke an existing test (Harbor reward 0). "
+               "A difficulty signal, not expected to be perfect.", ""]
     return "\n".join(md)
 
 
@@ -97,6 +122,6 @@ def run(run_dir: Path, color: bool = True) -> int:
         print(f"no packaged tasks under {run_dir}/tasks")
         return 1
     print(render(rows, totals, color))
-    (run_dir / "SCORECARD.md").write_text(markdown(rows, totals, run_dir))
+    (run_dir / "SCORECARD.md").write_text(markdown(rows, totals, run_dir), encoding="utf-8")
     print(f"\nwrote {run_dir / 'SCORECARD.md'}")
     return 0 if totals["verified"] == totals["tasks"] else 1

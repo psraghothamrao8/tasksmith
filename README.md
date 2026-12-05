@@ -16,7 +16,11 @@ regression guard. Every task it emits has passed:
 * the official Harbor matrix: `nop` agent scores 0.0, `oracle` agent scores 1.0,
 * `harbor lint` with no findings, and
 * an adversarial check: three cheating agents (forced-pass conftest, deleted test suite,
-  collect-only pytest config) all score 0.0.
+  collect-only pytest config) all score 0.0, and
+* a **spec-alignment gate**: every hidden test is traced to a requirement stated in
+  `instruction.md`, and a model from a *different family* than the author implements the feature
+  blind (instruction only, no tests) and is graded by the task's own Harbor verifier. Gaps it
+  exposes are closed by clarifying the instruction; tests and solutions are frozen.
 
 The sample run in [`runs/sample`](runs/sample) targets **pallets/click 8.5.1**
 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and contains five tasks:
@@ -29,13 +33,36 @@ The sample run in [`runs/sample`](runs/sample) targets **pallets/click 8.5.1**
 | `click-option-conflicts` | parameters | new validation rule (`Option(conflicts_with=...)`) | 13 | 0.90 |
 | `click-error-hints` | exceptions | new keyword on existing API (`hint=`) | 12 | 0.89 |
 
+**Spec alignment of the sample** ([details](docs/VALIDATION.md#8-spec-alignment-gate-stage-8-tasksmith-spec)):
+48 requirements traced over all 92 hidden tests, 0 unstated checks. One real ambiguity in the
+author's own instruction was found and closed with a single clarification (tests untouched).
+A blind Gemini flash solver that never saw the tests then passed all 92 hidden feature tests,
+yet still lost 2 of 5 tasks to regressions in existing behaviour: the tasks are fair, solvable
+from the instruction alone, and not trivial. A positive control with rules deleted from an
+instruction shows the gate finds and closes planted gaps.
+
 Walkthrough video: [YouTube](https://youtu.be/4AJaexYmLgE) (2:38), also in the repo at [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4).
 Slides: [docs/deck/Tasksmith_deck.pdf](docs/deck/Tasksmith_deck.pdf).
 
 Details: [docs/TECHNICAL.md](docs/TECHNICAL.md) (design, assumptions, models) and
 [docs/VALIDATION.md](docs/VALIDATION.md) (logs, metrics, failure cases).
 
-## Quick start
+## Judge quickstart: Docker only (Linux, macOS or Windows)
+
+```bash
+git clone https://github.com/psraghothamrao8/tasksmith && cd tasksmith
+docker build -t tasksmith .
+docker run --rm --privileged tasksmith scorecard                       # every gate for every task, 30 s
+docker run --rm --privileged -v "$PWD/out:/out" tasksmith replay       # whole pipeline from recorded answers, no key
+docker run --rm --privileged -v "$PWD/out:/out" tasksmith adversarial  # cheating agents against the replayed tasks
+```
+
+The image runs its own Docker daemon (Docker-in-Docker, hence `--privileged`), so Harbor and
+the pipeline see ordinary local paths on any host. Tested on Windows 11 with Docker Desktop
+and in a Linux cloud container. With a key, `-e GEMINI_API_KEY tasksmith live` generates new
+tasks and `tasksmith spec <run>` re-runs the spec-alignment gate (below).
+
+## Quick start without the container
 
 Requirements: Linux or macOS with Docker, Python 3.11+, git.
 
@@ -57,6 +84,9 @@ harbor run -p runs/replay/tasks/click-option-conflicts -a oracle -k 1 -o /tmp/h 
 # Try to cheat every packaged task (all runs must score 0.0)
 tasksmith adversarial runs/replay
 
+# Spec-alignment gate from the recorded judge/solver answers (no key; GEMINI_API_KEY + --backend gemini for live)
+tasksmith spec runs/replay --backend replay
+
 # The same scorecard for your own run
 tasksmith scorecard runs/replay
 ```
@@ -64,7 +94,7 @@ tasksmith scorecard runs/replay
 To generate **new** tasks with a live model, set a key and pick a backend:
 
 ```bash
-export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY=... with --backend gemini
+export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY=... with --backend gemini (free tier works: flash models, automatic fallback)
 tasksmith run --backend anthropic --out runs/new --cache llm_cache_new
 ```
 
@@ -95,6 +125,7 @@ scan ──► propose ──► build ──► validate ──► package ─�
 | `tasksmith/package.py` + `templates/grade.py` | Harbor task layout and the in-container grader |
 | `tasksmith/harbor_check.py` | `harbor run` nop/oracle matrix and `harbor lint` |
 | `tasksmith/adversarial.py` | cheating agents that must all score 0.0 |
+| `tasksmith/spec.py` | spec-alignment gate: requirement trace, blind solve, gap diagnosis, clarifications |
 | `tasksmith/llm.py` | Anthropic, Gemini, manual and replay backends with a content-addressed cache |
 
 ## Output layout

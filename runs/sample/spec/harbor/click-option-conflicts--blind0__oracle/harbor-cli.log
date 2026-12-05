@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:50 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 50s
+Results written to 
+runs/sample/spec/harbor/click-option-conflicts--blind0__oracle/2026-12-05__03-50
+-51/result.json
+Inspect results by running `harbor view 
+runs/sample/spec/harbor/click-option-conflicts--blind0__oracle`
+Share results by running `harbor upload 
+runs/sample/spec/harbor/click-option-conflicts--blind0__oracle/2026-12-05__03-50
+-51`
+
+

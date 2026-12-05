@@ -104,3 +104,61 @@ answers served from `llm_cache/`) took 537 s end to end and gave:
 * Harbor matrix 5 of 5 (nop 0.0, oracle 1.0).
 
 Source: `runs/replay/summary.json`, `runs/replay/validation_matrix.json`.
+
+## 8. Spec-alignment gate (stage 8, `tasksmith spec`)
+
+Run on the five sample tasks on 5 Dec 2026 with `tasksmith spec runs/sample --backend gemini`
+inside the Docker runner on Windows 11 (Docker Desktop). Judge and blind solver:
+`gemini-3.5-flash` (served as `gemini-3.6-flash`), a different model family from the task
+author (Claude Opus 5.5). Source: `runs/sample/spec/*.json`, `runs/sample/spec/summary.json`.
+
+| Task | Requirements traced | Test functions | Unstated checks | Blind solve: feature tests | Blind solve: existing tests broken | Harbor reward |
+| :--- | ---: | ---: | ---: | :--- | :--- | ---: |
+| `click-byte-size-type` | 11 | 12 | 0 | 37/38, then 38/38 after 1 clarification (`1,5K` must be rejected: units are letters only) | `test_imports.py::test_light_imports` | 0.0 |
+| `click-error-hints` | 7 | 12 | 0 | 12/12 | none | 1.0 |
+| `click-group-command-aliases` | 14 | 13 | 0 | 13/13 (after one self-repair turn: first patch dropped `Group.chain`) | `test_shell_completion.py::test_chained` | 0.0 |
+| `click-option-conflicts` | 9 | 13 | 0 | 13/13 | none | 1.0 |
+| `click-style-hyperlinks` | 7 | 12 | 0 | 16/16 | none | 1.0 |
+
+* **48 requirements, 62 test functions (92 test cases), every test mapped to a stated
+  requirement, every requirement tested, 0 unstated checks.**
+* **One real gap found and closed in the author's own instruction.** The blind solver accepted
+  `1,5K`; the judge ruled the instruction did not say whether `,5K` could be a unit. The stage
+  appended one sentence to `click-byte-size-type/instruction.md` under `## Clarifications`;
+  on the clarified text the blind solver passed 38/38. Tests and solution are unchanged and the
+  re-run Harbor matrix is still nop 0.0 / oracle 1.0, lint clean.
+* **Solvable from the instruction alone.** A single-shot model that never saw the tests passed
+  92 of 92 hidden feature tests across the five tasks (one task needed one self-repair turn
+  after its first patch broke `import click`, as an agent running the suite would see).
+* **Not trivial.** It still lost two of five tasks, both to regressions in existing behaviour
+  (light-import guarantee, chained shell completion). Those are the subtle mistakes the
+  `pass_to_pass` guard exists for, and a real agent has to run the existing suite to avoid them.
+* The judge/solver model fell back automatically from `gemini-3.5-flash` to
+  `gemini-flash-latest` when the former stopped answering mid-run; every answer is cached either way.
+
+### Positive control: does the gate find gaps?
+
+`python scripts/make_spec_control.py runs/sample click-option-conflicts runs/spec-control 1 3`
+copies one task and deletes two stated rules from its instruction (rule 1: unknown names raise
+`ValueError` with an exact message; rule 3: which parameter sources count as given). Then
+`tasksmith spec runs/spec-control --backend gemini`. Tests and solution are untouched.
+Source: `runs/spec-control/`.
+
+| Round | Instruction | Blind solve: feature tests | Harbor reward |
+| :--- | :--- | :--- | ---: |
+| 0 | rules 1 and 3 deleted | 3/13 | 0.23 |
+| 1 | + 1 clarification written by the gate | 13/13 | 1.0 |
+
+* The trace flagged `test_unknown_name_raises_value_error_on_every_invocation` as checking
+  unstated behaviour, and the diagnosis classified its failure as an instruction gap. The gate
+  appended one sentence that restores deleted rule 1 with the exact message text copied from the
+  test assertion. The other nine round-0 failures were judged solver errors and needed no change.
+* Deleted rule 3 (which parameter sources count as given) was **not** an effective gap: the
+  remaining text ("given explicitly") was enough, and the round-1 solver passed all its tests.
+  The gate correctly added nothing for it.
+* Tests and solution untouched; Harbor matrix after the change nop 0.0, oracle 1.0, lint clean.
+* An earlier version of the stage let a judge's wrongly copied message (a stray space before the
+  period) accumulate next to its own correction and stopped after two rounds with the gap still
+  open. Fixed: one clarification per test (later rounds replace earlier sentences), exact strings
+  copied verbatim from assertions, up to three rounds.
+

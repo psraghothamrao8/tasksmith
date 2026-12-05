@@ -212,6 +212,49 @@ export const Scene10: React.FC = () => {
                 RUN IN PROGRESS — METRICS LOCKED ON COMPLETION
               </div>
             )}
+            {isComplete && liveRun.candidates !== undefined && liveRun.tasks_emitted !== undefined ? (
+              <div style={{ marginTop: 26 }}>
+                <div style={{ display: "flex", gap: 6, height: 34 }}>
+                  {Array.from({ length: liveRun.candidates }).map((_, i) => {
+                    const ok = i < (liveRun.tasks_emitted ?? 0);
+                    const appear = interpolate(frame, [40 + i * 6, 52 + i * 6], [0, 1], {
+                      extrapolateLeft: "clamp",
+                      extrapolateRight: "clamp",
+                    });
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          flex: 1,
+                          borderRadius: 6,
+                          opacity: appear,
+                          backgroundColor: ok ? "rgba(16, 185, 129, 0.85)" : "rgba(248, 113, 113, 0.22)",
+                          border: ok ? `1.5px solid ${PALETTE.passGreen}` : "1.5px solid rgba(248, 113, 113, 0.7)",
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                <div
+                  style={{
+                    marginTop: 12,
+                    fontFamily: FONTS.mono,
+                    fontSize: 22,
+                    color: PALETTE.textPrimary,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {liveRun.candidates} proposed → {liveRun.tasks_emitted} accepted ·{" "}
+                  <span style={{ color: "#f87171" }}>
+                    {liveRun.candidates - liveRun.tasks_emitted} rejected by the gates
+                  </span>
+                  <br />
+                  <span style={{ color: PALETTE.textSecondary ?? PALETTE.textPrimary, fontSize: 18 }}>
+                    Weaker model, fewer tasks. Never worse ones.
+                  </span>
+                </div>
+              </div>
+            ) : null}
           </div>
 
           {/* Telemetry rows */}

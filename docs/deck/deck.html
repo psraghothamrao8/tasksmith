@@ -219,7 +219,7 @@ click-option-conflicts / pytest-config: reward=0.0</pre></div>
 </ul></div>
 <div><h2>Models</h2><ul>
 <li><b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>) via Claude Code wrote the proposals, instructions, solutions, tests and repairs in the sample run (manual backend, answers cached).</li>
-<li>Spec-alignment gate: Gemini flash (<code>gemini-3.5-flash</code>, free tier) as independent judge and blind solver.</li>
+<li>Spec-alignment gate: Gemini flash (<code>gemini-3.x-flash</code>, free tier) as independent judge and blind solver.</li>
 <li>Live backends supported: Anthropic API (Claude Opus 5.5) and Gemini API (flash models, automatic fallback chain).</li>
 <li>Claude Code also helped write the pipeline code.</li>
 <li>Every call is logged with step, cache key and model.</li>
@@ -236,7 +236,7 @@ click-option-conflicts / pytest-config: reward=0.0</pre></div>
 </ul></div>
 <div><ul>
 <li>Runs on a laptop or a single small VM with Docker; no GPU.</li>
-<li>No paid services needed beyond the chosen model API; Gemini's free tier also works as a backend.</li>
+<li>No paid services needed beyond the chosen model API. <b>Free Gemini tier, live and uncached:</b> 7 proposals, 3 tasks accepted (3/3 Harbor PASS, mutation 1.00), 4 rejected by the gates, 32 min.</li>
 <li>Adding a repository costs one profile (Dockerfile and test commands) and, for non-pytest runners, a result parser.</li>
 </ul></div>
 </div></div>

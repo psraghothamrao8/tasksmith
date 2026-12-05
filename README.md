@@ -1,8 +1,8 @@
 # Tasksmith
 
-[![Tasksmith: verified, tamper-proof coding tasks from real repositories. Watch the walkthrough](docs/media/tasksmith_keyart.png)](https://youtu.be/4AJaexYmLgE)
+[![Tasksmith: verified, tamper-proof coding tasks from real repositories. Watch the walkthrough](docs/media/tasksmith_keyart.png)](https://youtu.be/WIfNXgcqAIU)
 
-**[Watch the 2:38 walkthrough](https://youtu.be/4AJaexYmLgE)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Scorecard](runs/sample/SCORECARD.md) · [Quick start](#quick-start)
+**[Watch the 2:30 film](https://youtu.be/WIfNXgcqAIU)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Scorecard](runs/sample/SCORECARD.md) · [Quick start](#quick-start)
 
 > Tasksmith mutation-tests its own tests, tries to cheat its own verifiers, and cross-examines
 > every spec with a rival model, turning a raw repository into audit-grade Harbor tasks.
@@ -44,7 +44,7 @@ yet still lost 2 of 5 tasks to regressions in existing behaviour: the tasks are 
 from the instruction alone, and not trivial. A positive control with rules deleted from an
 instruction shows the gate finds and closes planted gaps.
 
-Walkthrough video: [YouTube](https://youtu.be/4AJaexYmLgE) (2:38), also in the repo at [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4).
+Demo film: [YouTube](https://youtu.be/WIfNXgcqAIU) (2:30, source in [docs/film](docs/film), built with Remotion). The first walkthrough is still at [YouTube](https://youtu.be/4AJaexYmLgE) and [docs/video/tasksmith_walkthrough.mp4](docs/video/tasksmith_walkthrough.mp4).
 Slides: [docs/deck/Tasksmith_deck.pdf](docs/deck/Tasksmith_deck.pdf).
 
 Details: [docs/TECHNICAL.md](docs/TECHNICAL.md) (design, assumptions, models) and

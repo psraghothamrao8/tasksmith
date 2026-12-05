@@ -182,8 +182,16 @@ def grade(task_dir: Path, diff: str, out_root: Path, tag: str) -> dict:
     return {"reward": r["reward"], "failing": failing,
             "f2p_passed": f2p.get("passed"), "f2p_total": f2p.get("total"),
             "p2p_failed": p2p.get("failed", 0), "p2p_failed_examples": p2p.get("failed_examples", []),
-            "p2p_total": p2p.get("total"), "first_error": first_error(suite),
-            "failure_text": failure_excerpts(suite, failing)}
+            "p2p_total": p2p.get("total"), "first_error": stable(first_error(suite)),
+            "failure_text": {t: stable(x) for t, x in failure_excerpts(suite, failing).items()}}
+
+
+def stable(text: str) -> str:
+    """Drop run-to-run noise (timings, object addresses) from test output before it goes into
+    a prompt, so the prompt, its cache key and therefore `--backend replay` are deterministic."""
+    text = re.sub(r"0x[0-9a-fA-F]{6,}", "0x?", text)
+    text = re.sub(r" in \d+(?:\.\d+)?s\b", " in ?s", text)
+    return re.sub(r"\(\d+:\d\d:\d\d(?:\.\d+)?\)", "(?)", text)
 
 
 def first_error(suite: str, width: int = 2500) -> str:
@@ -320,8 +328,9 @@ def check_task(llm, task_dir: Path, run_dir: Path, repo: Path, base: str) -> dic
     clarifications = list(clar.values())
 
     rec["clarifications"] = clarifications
-    if clarifications:
-        (task_dir / "instruction.md").write_text(instruction)
+    final = instruction if clarifications else original
+    if (task_dir / "instruction.md").read_text() != final:  # also undoes a stale earlier clarification
+        (task_dir / "instruction.md").write_text(final)
     last = rec["rounds"][-1]
     gaps = sum(1 for r in rec["rounds"] for v in r.get("verdicts", []) if v.get("verdict") == "instruction_gap")
     rec["summary"] = {

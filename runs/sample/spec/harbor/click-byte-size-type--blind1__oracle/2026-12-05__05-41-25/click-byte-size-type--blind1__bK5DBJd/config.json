@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/tmp/tmp4b1v87ca/click-byte-size-type--blind1"
+    },
+    "trial_name": "click-byte-size-type--blind1__bK5DBJd",
+    "trials_dir": "runs/sample/spec/harbor/click-byte-size-type--blind1__oracle/2026-12-05__05-41-25",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7b56d455-9beb-41e7-b14e-3d5d064e63a7"
+}

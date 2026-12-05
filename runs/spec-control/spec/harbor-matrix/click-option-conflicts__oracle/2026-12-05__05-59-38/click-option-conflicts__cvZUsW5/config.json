@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "runs/spec-control/tasks/click-option-conflicts"
+    },
+    "trial_name": "click-option-conflicts__cvZUsW5",
+    "trials_dir": "runs/spec-control/spec/harbor-matrix/click-option-conflicts__oracle/2026-12-05__05-59-38",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cd815fde-49ab-4ae7-8b12-1124b215564a"
+}

@@ -24,7 +24,7 @@
  "blind_feature_tests_final": {
   "click-byte-size-type": "38/38",
   "click-error-hints": "12/12",
-  "click-group-command-aliases": "13/13",
+  "click-group-command-aliases": "12/13",
   "click-option-conflicts": "13/13",
   "click-style-hyperlinks": "16/16"
  },

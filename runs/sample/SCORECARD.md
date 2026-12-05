@@ -8,7 +8,7 @@
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |
 | `click-byte-size-type` | Add a ByteSize parameter type for human-readable sizes | 38 | 2434 | 1.00 | 0.0 | 1.0 | clean | 3/3 at 0 | R11 +1 blind 38/38 +regr | verified |
 | `click-error-hints` | Actionable hints on ClickException | 12 | 2434 | 0.89 | 0.0 | 1.0 | clean | 3/3 at 0 | R7 +0 blind 12/12 | verified |
-| `click-group-command-aliases` | Command aliases for groups | 13 | 2434 | 1.00 | 0.0 | 1.0 | clean | 3/3 at 0 | R14 +0 blind 13/13 +regr | verified |
+| `click-group-command-aliases` | Command aliases for groups | 13 | 2434 | 1.00 | 0.0 | 1.0 | clean | 3/3 at 0 | R14 +0 blind 12/13 +regr | verified |
 | `click-option-conflicts` | Declare options that cannot be used together | 13 | 2434 | 0.90 | 0.0 | 1.0 | clean | 3/3 at 0 | R9 +0 blind 13/13 | verified |
 | `click-style-hyperlinks` | Terminal hyperlinks in click.style | 16 | 2434 | 1.00 | 0.0 | 1.0 | clean | 3/3 at 0 | R7 +0 blind 16/16 | verified |
 

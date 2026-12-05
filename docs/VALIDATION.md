@@ -116,7 +116,7 @@ author (Claude Opus 5.5). Source: `runs/sample/spec/*.json`, `runs/sample/spec/s
 | :--- | ---: | ---: | ---: | :--- | :--- | ---: |
 | `click-byte-size-type` | 11 | 12 | 0 | 37/38, then 38/38 after 1 clarification (`1,5K` must be rejected: units are letters only) | `test_imports.py::test_light_imports` | 0.0 |
 | `click-error-hints` | 7 | 12 | 0 | 12/12 | none | 1.0 |
-| `click-group-command-aliases` | 14 | 13 | 0 | 13/13 (after one self-repair turn: first patch dropped `Group.chain`) | `test_shell_completion.py::test_chained` | 0.0 |
+| `click-group-command-aliases` | 14 | 13 | 0 | 12/13 after one self-repair turn (first patch dropped `Group.chain`); missed the help format, judged a solver error | `test_shell_completion.py::test_chained` | 0.0 |
 | `click-option-conflicts` | 9 | 13 | 0 | 13/13 | none | 1.0 |
 | `click-style-hyperlinks` | 7 | 12 | 0 | 16/16 | none | 1.0 |
 
@@ -128,8 +128,10 @@ author (Claude Opus 5.5). Source: `runs/sample/spec/*.json`, `runs/sample/spec/s
   on the clarified text the blind solver passed 38/38. Tests and solution are unchanged and the
   re-run Harbor matrix is still nop 0.0 / oracle 1.0, lint clean.
 * **Solvable from the instruction alone.** A single-shot model that never saw the tests passed
-  92 of 92 hidden feature tests across the five tasks (one task needed one self-repair turn
-  after its first patch broke `import click`, as an agent running the suite would see).
+  91 of 92 hidden feature tests across the five tasks (one task needed one self-repair turn
+  after its first patch broke `import click`, as an agent running the suite would see). Its one
+  miss, the help-output format of command aliases, is spelled out in the instruction and was
+  judged a solver error.
 * **Not trivial.** It still lost two of five tasks, both to regressions in existing behaviour
   (light-import guarantee, chained shell completion). Those are the subtle mistakes the
   `pass_to_pass` guard exists for, and a real agent has to run the existing suite to avoid them.

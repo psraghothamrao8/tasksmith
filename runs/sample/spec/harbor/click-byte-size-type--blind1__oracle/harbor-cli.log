@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:32 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:28 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,14 +13,14 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 32s
+Total runtime: 28s
 Results written to 
-runs/sample/spec/harbor/click-byte-size-type--blind1__oracle/2026-12-05__04-54-5
+runs/sample/spec/harbor/click-byte-size-type--blind1__oracle/2026-12-05__05-41-2
 5/result.json
 Inspect results by running `harbor view 
 runs/sample/spec/harbor/click-byte-size-type--blind1__oracle`
 Share results by running `harbor upload 
-runs/sample/spec/harbor/click-byte-size-type--blind1__oracle/2026-12-05__04-54-5
+runs/sample/spec/harbor/click-byte-size-type--blind1__oracle/2026-12-05__05-41-2
 5`
 
 

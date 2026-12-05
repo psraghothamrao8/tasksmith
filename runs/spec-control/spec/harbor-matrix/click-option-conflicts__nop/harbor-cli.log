@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:42 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:02 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,14 +13,14 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 42s
+Total runtime: 1m 3s
 Results written to 
 runs/spec-control/spec/harbor-matrix/click-option-conflicts__nop/2026-12-05__05-
-15-22/result.json
+58-23/result.json
 Inspect results by running `harbor view 
 runs/spec-control/spec/harbor-matrix/click-option-conflicts__nop`
 Share results by running `harbor upload 
 runs/spec-control/spec/harbor-matrix/click-option-conflicts__nop/2026-12-05__05-
-15-22`
+58-23`
 
 

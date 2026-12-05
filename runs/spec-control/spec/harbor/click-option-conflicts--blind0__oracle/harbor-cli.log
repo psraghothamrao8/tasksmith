@@ -1,7 +1,7 @@
 Tip: There are many benchmarks available in Harbor's registry.
 Run `harbor datasets list` to see all available datasets.
 
-  1/1 Mean: 0.231 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:46 0:00:00
+  1/1 Mean: 0.231 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:23 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -16,14 +16,14 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 1m 46s
+Total runtime: 2m 23s
 Results written to 
 runs/spec-control/spec/harbor/click-option-conflicts--blind0__oracle/2026-12-05_
-_05-01-50/result.json
+_05-54-36/result.json
 Inspect results by running `harbor view 
 runs/spec-control/spec/harbor/click-option-conflicts--blind0__oracle`
 Share results by running `harbor upload 
 runs/spec-control/spec/harbor/click-option-conflicts--blind0__oracle/2026-12-05_
-_05-01-50`
+_05-54-36`
 
 

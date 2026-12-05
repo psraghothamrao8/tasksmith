@@ -36,7 +36,7 @@ The sample run in [`runs/sample`](runs/sample) targets **pallets/click 8.5.1**
 **Spec alignment of the sample** ([details](docs/VALIDATION.md#8-spec-alignment-gate-stage-8-tasksmith-spec)):
 48 requirements traced over all 92 hidden tests, 0 unstated checks. One real ambiguity in the
 author's own instruction was found and closed with a single clarification (tests untouched).
-A blind Gemini flash solver that never saw the tests then passed all 92 hidden feature tests,
+A blind Gemini flash solver that never saw the tests then passed 91 of 92 hidden feature tests,
 yet still lost 2 of 5 tasks to regressions in existing behaviour: the tasks are fair, solvable
 from the instruction alone, and not trivial. A positive control with rules deleted from an
 instruction shows the gate finds and closes planted gaps.

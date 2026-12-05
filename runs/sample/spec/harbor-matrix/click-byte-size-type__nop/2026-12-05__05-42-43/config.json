@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__05-42-43",
+    "jobs_dir": "runs/sample/spec/harbor-matrix/click-byte-size-type__nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "runs/sample/tasks/click-byte-size-type"
+        }
+    ]
+}

@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:52 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:39 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,14 +13,14 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 52s
+Total runtime: 39s
 Results written to 
 runs/sample/spec/harbor/click-group-command-aliases--blind0r__oracle/2026-12-05_
-_03-49-47/result.json
+_05-51-09/result.json
 Inspect results by running `harbor view 
 runs/sample/spec/harbor/click-group-command-aliases--blind0r__oracle`
 Share results by running `harbor upload 
 runs/sample/spec/harbor/click-group-command-aliases--blind0r__oracle/2026-12-05_
-_03-49-47`
+_05-51-09`
 
 

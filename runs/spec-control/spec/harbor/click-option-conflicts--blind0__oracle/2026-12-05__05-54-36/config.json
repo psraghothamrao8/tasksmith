@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "runs/spec-control/spec/harbor/click-option-conflicts--blind0__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpv1783b5b/click-option-conflicts--blind0"
+        }
+    ]
+}

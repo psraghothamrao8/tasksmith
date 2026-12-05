@@ -1,0 +1,19 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_info_dict.py ___________________
+tests/test_info_dict.py:80: in <module>
+    click.Group("cli", [HELLO_COMMAND[0]]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1763: in __init__
+    self.add_command(c)
+src/click/core.py:1825: in add_command
+    _check_nested_chain(self, name, cmd, register=True)
+src/click/core.py:85: in _check_nested_chain
+    if not base_command.chain or not isinstance(cmd, Group):
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'chain'. Did you mean: 'main'?
+=========================== short test summary info ============================
+ERROR tests/test_info_dict.py - AttributeError: 'Group' object has no attribu...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 2.69s
+

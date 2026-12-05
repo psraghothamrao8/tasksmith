@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__05-41-58",
+    "jobs_dir": "runs/sample/spec/harbor/click-byte-size-type--blind1r__oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/tmp/tmpzgpk3o52/click-byte-size-type--blind1r"
+        }
+    ]
+}

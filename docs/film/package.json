@@ -1,0 +1,25 @@
+{
+  "name": "tasksmith-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tasksmith demo film (Deliverable A) and 15s vertical cut-down (Deliverable C) in Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:film": "remotion render TasksmithFilm out/tasksmith_film.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "render:short": "remotion render TasksmithShort out/tasksmith_short.mp4 --codec=h264 --crf=20 --concurrency=2"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.1",
+    "@fontsource/jetbrains-mono": "^5.1.1",
+    "@fontsource/space-grotesk": "^5.1.1",
+    "@remotion/cli": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}

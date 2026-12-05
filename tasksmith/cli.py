@@ -165,6 +165,8 @@ def main(argv=None) -> int:
     sc = sub.add_parser("scorecard", help="one-screen validation table for a run (no Docker needed)")
     sc.add_argument("run_dir", help="a run directory, e.g. runs/sample")
     sc.add_argument("--no-color", action="store_true")
+    rep = sub.add_parser("report", help="self-contained offline HTML evidence dashboard")
+    rep.add_argument("run_dir", help="a run directory, e.g. runs/sample")
     sp = sub.add_parser("spec", help="spec-alignment gate: requirement trace, blind solve by an independent "
                                      "model, gap diagnosis, instruction clarification (tests stay frozen)")
     sp.add_argument("run_dir", help="a run directory with packaged tasks, e.g. runs/sample")
@@ -196,6 +198,9 @@ def main(argv=None) -> int:
     if a.cmd == "scorecard":
         from . import scorecard
         return scorecard.run(Path(a.run_dir), color=not a.no_color)
+    if a.cmd == "report":
+        from . import report
+        return report.run(Path(a.run_dir))
     if a.cmd == "adversarial":
         from . import adversarial
         run_dir = Path(a.run_dir)

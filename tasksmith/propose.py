@@ -110,9 +110,36 @@ def select(cands: list[dict], k: int) -> list[dict]:
     return chosen
 
 
+JSON_REPAIR = """Your previous answer could not be parsed as JSON:
+
+{error}
+
+Here it is again:
+<previous>
+{answer}
+</previous>
+
+Return the same content as ONE valid JSON array and nothing else (no prose, no code fences).
+Escape double quotes and backslashes inside strings; no trailing commas."""
+
+
+def ask_json_array(llm: LLM, step: str, system: str, user_prompt: str, tries: int = 2) -> list[dict]:
+    """Ask, parse; on malformed JSON send the parse error back for a corrected answer (logged
+    and cached like every other call, so replays take the same path)."""
+    raw = llm.ask(step, system, user_prompt)
+    for n in range(tries + 1):
+        try:
+            return parse_json_array(raw)
+        except (ValueError, json.JSONDecodeError) as e:
+            if n == tries:
+                raise
+            print(f"[propose] answer for {step} is not valid JSON ({e}); asking for a corrected answer", flush=True)
+            raw = llm.ask(f"{step}-jsonfix{n + 1}", system, JSON_REPAIR.format(error=e, answer=raw[:60000]))
+    raise RuntimeError("unreachable")
+
+
 def run_propose(llm: LLM, scan: dict, run_dir: Path, source_dirs: list[str], n_candidates: int = 10, k: int = 5) -> list[dict]:
-    raw = llm.ask("propose", SYSTEM, prompt(scan, n_candidates))
-    cands = parse_json_array(raw)
+    cands = ask_json_array(llm, "propose", SYSTEM, prompt(scan, n_candidates))
     report = []
     ok = []
     for c in cands:

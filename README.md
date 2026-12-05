@@ -4,6 +4,9 @@
 
 **[Watch the 2:38 walkthrough](https://youtu.be/4AJaexYmLgE)** · [Slides (PDF)](docs/deck/Tasksmith_deck.pdf) · [Validation evidence](docs/VALIDATION.md) · [Technical notes](docs/TECHNICAL.md) · [Scorecard](runs/sample/SCORECARD.md) · [Quick start](#quick-start)
 
+> Tasksmith mutation-tests its own tests, tries to cheat its own verifiers, and cross-examines
+> every spec with a rival model, turning a raw repository into audit-grade Harbor tasks.
+
 Tasksmith is an automated factory for **feature-development coding tasks**. Point it at a
 Python repository at a release commit and it produces Harbor 0.25 task packages, each one a
 realistic feature request with a hidden test suite, a verified reference solution and a

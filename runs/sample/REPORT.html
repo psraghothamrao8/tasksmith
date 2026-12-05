@@ -1,0 +1,4147 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasksmith Audit Report — pallets/click 8.5.1 (cf19179e)</title>
+<style>:root {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius-card: 12px;
+  --radius-sm: 6px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root, :root[data-theme="dark"] {
+  --bg-page: #071426;
+  --bg-surface: #0b1f3a;
+  --bg-elevated: #112a4a;
+  --bg-code: #050e1c;
+  --bg-nav: rgba(7, 20, 38, 0.84);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(148, 163, 184, 0.32);
+  --border-strong: rgba(255, 154, 60, 0.48);
+  --brand-primary: #1b4f8a;
+  --accent: #ff9a3c;
+  --accent-hover: #e07612;
+  --accent-bg: rgba(255, 154, 60, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --pass: #10b981;
+  --pass-bg: rgba(16, 185, 129, 0.12);
+  --pass-border: rgba(16, 185, 129, 0.35);
+  --fail: #f43f5e;
+  --fail-bg: rgba(244, 63, 94, 0.12);
+  --fail-border: rgba(244, 63, 94, 0.38);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(245, 158, 11, 0.38);
+  --diff-add-bg: rgba(6, 78, 59, 0.45);
+  --diff-del-bg: rgba(76, 5, 25, 0.55);
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --glow-top: rgba(27, 79, 138, 0.24);
+  --code-text: #e2e8f0;
+  --shadow-card: none;
+}
+:root[data-theme="light"] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-code: #0b1f3a;
+  --bg-nav: rgba(248, 250, 252, 0.88);
+  --border-subtle: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --border-strong: #e07612;
+  --brand-primary: #1b4f8a;
+  --accent: #e07612;
+  --accent-hover: #c25e08;
+  --accent-bg: rgba(224, 118, 18, 0.10);
+  --text-primary: #0b1f3a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --pass: #059669;
+  --pass-bg: #ecfdf5;
+  --pass-border: rgba(5, 150, 105, 0.35);
+  --fail: #e11d48;
+  --fail-bg: #fff1f2;
+  --fail-border: rgba(225, 29, 72, 0.35);
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: rgba(180, 83, 9, 0.35);
+  --diff-add-bg: rgba(16, 185, 129, 0.16);
+  --diff-del-bg: rgba(244, 63, 94, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.035);
+  --glow-top: rgba(27, 79, 138, 0.07);
+  --code-text: #f8fafc;
+  --shadow-card: 0 1px 2px rgba(11, 31, 58, 0.04);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 80% 420px at 50% 0%, var(--glow-top), transparent 72%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  overflow-x: hidden;
+}
+code, pre, .mono { font-family: var(--font-mono); }
+.num, .kpi-val, .pill-num, td.num, th.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sticky Navigation */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 56px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-mark { flex-shrink: 0; display: block; }
+.wordmark {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+.nav-repo-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: color 150ms ease, background-color 150ms ease;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text-primary); background: var(--bg-elevated); }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-elevated); }
+
+/* Sections */
+.section { padding: 56px 0; border-bottom: 1px solid var(--border-subtle); scroll-margin-top: 64px; }
+.section:last-of-type { border-bottom: none; }
+.hero { padding: 52px 0 56px; border-bottom: 1px solid var(--border-subtle); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+h1.hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 820px;
+}
+.hero-sub {
+  margin: 0 0 32px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 740px;
+}
+.hero-sub code {
+  font-size: 0.9em;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* 6-Card KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 16px 16px 15px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  transition: border-color 150ms ease;
+}
+.kpi-card:hover { border-color: var(--border-hover); }
+.kpi-card.kpi-highlight { border-top: 2px solid var(--accent); }
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.kpi-val.is-pass { color: var(--pass); }
+.kpi-val.is-accent { color: var(--accent); }
+.kpi-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Section Headers */
+.sec-head { margin-bottom: 24px; }
+.sec-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.sec-desc {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+
+/* Cards & Surfaces */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Section 2: Animated Pipeline SVG */
+.pipeline-wrap {
+  padding: 20px 20px 16px;
+  margin-bottom: 14px;
+}
+.pipeline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pipe-flow {
+  stroke: var(--brand-primary);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  fill: none;
+  animation: pipeDash 1.4s linear infinite;
+}
+.pipe-feedback {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  fill: none;
+  opacity: 0.72;
+  animation: pipeDashRev 2.2s linear infinite;
+}
+@keyframes pipeDash { to { stroke-dashoffset: -24; } }
+@keyframes pipeDashRev { to { stroke-dashoffset: 16; } }
+.pipe-node { cursor: pointer; }
+.pipe-node .node-box {
+  fill: var(--bg-elevated);
+  stroke: var(--border-subtle);
+  stroke-width: 1.25;
+  transition: stroke 150ms ease-out, fill 150ms ease-out;
+}
+.pipe-node:hover .node-box { stroke: var(--border-hover); }
+.pipe-node.is-active .node-box {
+  fill: var(--bg-surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.pipe-node .node-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.pipe-node.is-active .node-ring { opacity: 0.35; }
+.pipe-node .node-step {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+.pipe-node.is-active .node-step { fill: var(--accent); }
+.pipe-node .node-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+.pipe-node .node-metric {
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+}
+.pipe-fb-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--accent);
+}
+.pipeline-mobile-grid { display: none; }
+.pipe-m-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pipe-m-btn.is-active {
+  border-color: var(--accent);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.pipe-m-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; }
+.pipe-m-step { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); }
+.pipe-m-metric { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+
+.pipe-tray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  transition: opacity 150ms ease;
+}
+.tray-col-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.tray-col-body { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+.tray-stage-hdr {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.tray-stage-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+}
+
+/* Badges & Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.pill-pass { color: var(--pass); background: var(--pass-bg); border-color: var(--pass-border); }
+.pill-fail { color: var(--fail); background: var(--fail-bg); border-color: var(--fail-border); }
+.pill-warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
+.pill-accent { color: var(--accent); background: var(--accent-bg); border-color: var(--border-strong); }
+.pill-sub { font-family: var(--font-sans); font-weight: 500; }
+
+/* Section 3: Filter Bar & Task Accordion Cards */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: all 150ms ease;
+}
+.filter-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+.filter-btn.is-active {
+  background: var(--accent-bg);
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.task-stack { display: flex; flex-direction: column; gap: 12px; }
+.task-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+.task-card:hover { border-color: var(--border-hover); }
+.task-card[open] { border-color: var(--border-hover); }
+.task-card.is-hidden { display: none; }
+.task-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.task-summary::-webkit-details-marker { display: none; }
+.task-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.task-id-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.task-id {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.task-api-title {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.task-chevron {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: transform 200ms var(--ease-out), color 150ms ease;
+}
+.task-card[open] .task-chevron { transform: rotate(180deg); color: var(--accent); }
+.task-metrics-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mut-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.mut-track {
+  width: 38px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.mut-fill { height: 100%; background: var(--pass); border-radius: 999px; }
+
+/* Smooth accordion body */
+.task-drawer-anim {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms var(--ease-out);
+}
+.task-card[open] .task-drawer-anim { grid-template-rows: 1fr; }
+.task-drawer-inner {
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+.task-drawer-pad { padding: 18px 20px 20px; }
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+.tab-btn {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all 150ms ease;
+}
+.tab-btn:hover { color: var(--text-primary); background: var(--bg-surface); }
+.tab-btn.is-active {
+  color: var(--accent);
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+.tab-panel { display: none; }
+.tab-panel.is-active { display: block; }
+html.no-js .tab-panel { display: block; margin-bottom: 18px; }
+html.no-js .tab-bar { display: none; }
+
+/* Markdown & instruction inside drawer */
+.instr-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.md-h1 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; color: var(--text-primary); }
+.md-h2 { margin: 14px 0 6px; font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.md-p { margin: 0 0 8px; color: var(--text-secondary); }
+.md-ul { margin: 4px 0 10px; padding-left: 20px; color: var(--text-secondary); }
+.md-ul li { margin-bottom: 4px; }
+.instr-box code {
+  font-size: 12px;
+  background: var(--bg-elevated);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+.md-pre {
+  background: var(--bg-code);
+  color: var(--code-text);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-x: auto;
+  margin: 8px 0;
+  border: 1px solid var(--border-subtle);
+}
+.md-pre code { background: none; color: inherit; padding: 0; }
+.clarif-callout {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--pass-bg);
+  border: 1px solid var(--pass-border);
+  border-left: 4px solid var(--pass);
+}
+.clarif-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pass);
+  margin-bottom: 6px;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Requirement Trace Table */
+.req-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.sub-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.sub-panel-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.req-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.req-item { font-size: 13px; color: var(--text-secondary); display: flex; gap: 8px; align-items: flex-start; }
+.req-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+.test-map-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+.test-map-row:last-child { border-bottom: none; }
+.test-fn-name { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); word-break: break-word; }
+
+/* Section 4: Spec-Alignment Gate Deep-Dive */
+.spec-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.subblock-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+.subblock-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.subblock-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.iso-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.iso-table th, .iso-table td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+.iso-table tr:last-child td { border-bottom: none; }
+.iso-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.iso-never { color: var(--fail); font-weight: 600; font-size: 12px; }
+
+/* Git Diff Card */
+.diff-card {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--code-text);
+}
+.diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.diff-locks { display: flex; gap: 6px; flex-wrap: wrap; }
+.lock-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.diff-body {
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.diff-line { padding: 3px 14px; white-space: pre-wrap; word-break: break-word; }
+.diff-ctx { color: #94a3b8; }
+.diff-add { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border-left: 3px solid #10b981; }
+.diff-del { background: rgba(244, 63, 94, 0.18); color: #fecdd3; border-left: 3px solid #f43f5e; }
+.diff-foot {
+  padding: 9px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.07);
+}
+
+/* Interactive Positive Control */
+.pos-ctrl-card { margin-bottom: 16px; }
+.pos-ctrl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.seg-toggle {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  gap: 4px;
+}
+.seg-btn {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  transition: all 150ms ease;
+}
+.seg-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+.pos-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.pos-track {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.pos-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 400ms var(--ease-out), background-color 400ms ease;
+}
+.pos-score-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 72px;
+  text-align: right;
+}
+.pos-copy { font-size: 13.5px; color: var(--text-secondary); margin: 12px 0 0; }
+
+/* Section 5: Verification Matrix + Right Column */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 600px;
+}
+.audit-table th, .audit-table td {
+  padding: 10px 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+.audit-table th {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+}
+.audit-table th.num, .audit-table td.num { text-align: right; }
+.audit-table tr:last-child td { border-bottom: none; }
+.audit-table tbody tr:hover { background: var(--bg-elevated); }
+
+.sep-svg { width: 100%; height: auto; display: block; margin-top: 12px; }
+
+/* Live Run Card (full-width below matrix/diagram row) */
+.live-card-warn {
+  margin-top: 16px;
+  border: 1px dashed var(--warn);
+  background: var(--bg-surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+.live-card-done {
+  margin-top: 16px;
+  border: 1px solid var(--pass-border);
+  background: var(--bg-surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+.live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+.kv-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+.kv-k { color: var(--text-secondary); }
+.kv-v { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: right; }
+
+/* Section 6: Code Block & Copy Button */
+.code-shell {
+  position: relative;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  color: var(--code-text);
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #94a3b8;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.copy-btn.is-copied { color: #34d399; border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.15); }
+.code-pre {
+  margin: 0;
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.footer-bar {
+  padding: 28px 0 40px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1040px) {
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .matrix-layout { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 760px) {
+  .spec-grid-2 { grid-template-columns: 1fr; }
+  .req-grid { grid-template-columns: 1fr; }
+  .pipe-tray { grid-template-columns: 1fr; }
+  .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline-svg { display: none; }
+  .pipeline-mobile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+@media (max-width: 540px) {
+  .container { padding: 0 16px; }
+  .hero { padding: 34px 0 38px; }
+  .section { padding: 38px 0; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kv-list { grid-template-columns: 1fr; }
+  .kpi-val { font-size: 22px; }
+  .nav-repo-pill { display: none; }
+  .pipeline-mobile-grid { grid-template-columns: 1fr; }
+  .task-summary { padding: 14px 14px; }
+  .task-drawer-pad { padding: 14px; }
+  .btn-label-hide { display: none; }
+}
+
+/* Print styles */
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --bg-page: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-code: #f1f5f9;
+    --code-text: #0b1f3a;
+    --text-primary: #0b1f3a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-subtle: #cbd5e1;
+  }
+  body { background-image: none; font-size: 12px; }
+  .top-nav, .filter-bar, .copy-btn, .kbd-hint, .seg-toggle { display: none !important; }
+  .section { padding: 24px 0; }
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .task-card, .subblock-card, .surface-card { break-inside: avoid; }
+  .task-drawer-anim { grid-template-rows: 1fr !important; }
+  .tab-panel { display: block !important; margin-bottom: 10px; }
+  .tab-bar { display: none !important; }
+  .table-scroll { overflow: visible; }
+  .audit-table { min-width: 0; font-size: 10.5px; }
+}</style>
+</head>
+<body>
+<header class="top-nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#0b1f3a" stroke="#1b4f8a" stroke-width="1.5"/>
+        <path d="M6.5 8.5h11M12 8.5v7.5M8.5 16h7" stroke="#ff9a3c" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">TASKSMITH</span>
+      <span class="nav-repo-pill">pallets/click 8.5.1 · cf19179e</span>
+    </div>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#tasks">Tasks (5)</a>
+      <a href="#spec-gate">Spec Gate</a>
+      <a href="#security">Security &amp; Harbor</a>
+      <a href="#run-locally">Run Locally</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn-ghost" id="theme-toggle" aria-label="Toggle light or dark theme">
+        <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span id="theme-label">Light</span>
+      </button>
+      <button type="button" class="btn-ghost" id="export-json">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="btn-label-hide">Export JSON</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>HARBOR 0.25 AUDIT REPORT · INNODATA TRACK 1</div>
+    <h1 class="hero-title">Audit-Grade Coding Tasks, Proven From First Principles.</h1>
+    <p class="hero-sub">
+      Automated generation, mutation testing, adversarial cheat defense, and cross-family spec verification on
+      <code>pallets/click 8.5.1</code> (commit <code>cf19179e</code>).
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-highlight">
+        <div class="kpi-label">Feature Tasks</div>
+        <div class="kpi-val is-accent">5</div>
+        <div class="kpi-sub">10 candidates across 9×5 matrix</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hidden Tests</div>
+        <div class="kpi-val">92</div>
+        <div class="kpi-sub">All fail on base, pass 3× on oracle</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mean Mutation</div>
+        <div class="kpi-val">0.96</div>
+        <div class="kpi-sub">Range 0.89–1.00 across 5 tasks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Harbor Matrix</div>
+        <div class="kpi-val is-pass">5 / 5</div>
+        <div class="kpi-sub">nop 0.0 · oracle 1.0 · lint clean</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cheats Blocked</div>
+        <div class="kpi-val is-pass">15 / 15</div>
+        <div class="kpi-sub">3 adversarial cheats/task → 0.0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Spec Alignment</div>
+        <div class="kpi-val">48 / 48</div>
+        <div class="kpi-sub">0 unstated checks · 1 ambiguity closed</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">End-to-End Verification Pipeline</h2>
+      <p class="sec-desc">Click any stage to inspect its inputs, verification gates, and exact outputs from <code>runs/sample</code>.</p>
+    </div>
+    <div class="surface-card pipeline-wrap">
+      <svg class="pipeline-svg" viewBox="0 0 1154 194" role="group" aria-label="Tasksmith 7-stage verification pipeline">
+        <path class="pipe-flow" d="M 162 90 L 177 90"/><polygon points="172,86.5 177,90 172,93.5" fill="var(--brand-primary)"/><path class="pipe-flow" d="M 325 90 L 340 90"/><polygon points="335,86.5 340,90 335,93.5" fill="var(--brand-primary)"/><path class="pipe-flow" d="M 488 90 L 503 90"/><polygon points="498,86.5 503,90 498,93.5" fill="var(--brand-primary)"/><path class="pipe-flow" d="M 651 90 L 666 90"/><polygon points="661,86.5 666,90 661,93.5" fill="var(--brand-primary)"/><path class="pipe-flow" d="M 814 90 L 829 90"/><polygon points="824,86.5 829,90 824,93.5" fill="var(--brand-primary)"/><path class="pipe-flow" d="M 977 90 L 992 90"/><polygon points="987,86.5 992,90 987,93.5" fill="var(--brand-primary)"/><path class="pipe-feedback" d="M 613 134 C 613 168, 541 168, 541 136"/><text class="pipe-fb-label" x="577" y="178" text-anchor="middle">≤3 repair loops</text><path class="pipe-feedback" d="M 1100 46 C 1100 20, 1032 20, 1032 44"/><text class="pipe-fb-label" x="1066" y="12" text-anchor="middle">clarify only · freeze tests</text>
+        <g class="pipe-node is-active" role="button" tabindex="0" data-stage="scan" aria-label="Stage 01: Scan">
+          <rect class="node-ring" x="10" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="14" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="24" y="68">STAGE 01</text>
+          <text class="node-title" x="24" y="92">Scan</text>
+          <text class="node-metric" x="24" y="116">2,434 tests × 2</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="propose" aria-label="Stage 02: Propose">
+          <rect class="node-ring" x="173" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="177" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="187" y="68">STAGE 02</text>
+          <text class="node-title" x="187" y="92">Propose</text>
+          <text class="node-metric" x="187" y="116">10 → 5 novel</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="build" aria-label="Stage 03: Build">
+          <rect class="node-ring" x="336" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="340" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="350" y="68">STAGE 03</text>
+          <text class="node-title" x="350" y="92">Build</text>
+          <text class="node-metric" x="350" y="116">patch + 92 tests</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="validate" aria-label="Stage 04: Validate">
+          <rect class="node-ring" x="499" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="503" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="513" y="68">STAGE 04</text>
+          <text class="node-title" x="513" y="92">Validate</text>
+          <text class="node-metric" x="513" y="116">0.96 mut · ≤3 loops</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="harbor" aria-label="Stage 05: Harbor 0.25">
+          <rect class="node-ring" x="662" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="666" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="676" y="68">STAGE 05</text>
+          <text class="node-title" x="676" y="92">Harbor 0.25</text>
+          <text class="node-metric" x="676" y="116">nop 0.0 · oracle 1.0</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="adversarial" aria-label="Stage 06: Adversarial">
+          <rect class="node-ring" x="825" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="829" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="839" y="68">STAGE 06</text>
+          <text class="node-title" x="839" y="92">Adversarial</text>
+          <text class="node-metric" x="839" y="116">15/15 cheats → 0.0</text>
+        </g>
+        <g class="pipe-node" role="button" tabindex="0" data-stage="spec" aria-label="Stage 07: Spec Gate">
+          <rect class="node-ring" x="988" y="42" width="156" height="96" rx="13"/>
+          <rect class="node-box" x="992" y="46" width="148" height="88" rx="10"/>
+          <text class="node-step" x="1002" y="68">STAGE 07</text>
+          <text class="node-title" x="1002" y="92">Spec Gate</text>
+          <text class="node-metric" x="1002" y="116">48 reqs · 91/92 blind</text>
+        </g>
+      </svg>
+      <div class="pipeline-mobile-grid">
+        
+        <button type="button" class="pipe-m-btn is-active" data-stage="scan">
+          <span class="pipe-m-top"><span>Scan</span><span class="pipe-m-step">01</span></span>
+          <span class="pipe-m-metric">2,434 tests × 2</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="propose">
+          <span class="pipe-m-top"><span>Propose</span><span class="pipe-m-step">02</span></span>
+          <span class="pipe-m-metric">10 → 5 novel</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="build">
+          <span class="pipe-m-top"><span>Build</span><span class="pipe-m-step">03</span></span>
+          <span class="pipe-m-metric">patch + 92 tests</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="validate">
+          <span class="pipe-m-top"><span>Validate</span><span class="pipe-m-step">04</span></span>
+          <span class="pipe-m-metric">0.96 mut · ≤3 loops</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="harbor">
+          <span class="pipe-m-top"><span>Harbor 0.25</span><span class="pipe-m-step">05</span></span>
+          <span class="pipe-m-metric">nop 0.0 · oracle 1.0</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="adversarial">
+          <span class="pipe-m-top"><span>Adversarial</span><span class="pipe-m-step">06</span></span>
+          <span class="pipe-m-metric">15/15 cheats → 0.0</span>
+        </button>
+        <button type="button" class="pipe-m-btn" data-stage="spec">
+          <span class="pipe-m-top"><span>Spec Gate</span><span class="pipe-m-step">07</span></span>
+          <span class="pipe-m-metric">48 reqs · 91/92 blind</span>
+        </button>
+      </div>
+    </div>
+    <div class="pipe-tray" id="pipe-tray" aria-live="polite">
+      <div class="tray-stage-hdr">
+        <span id="tray-title">Stage 01 · Scan</span>
+        <span class="tray-stage-badge" id="tray-metric">2,434 tests × 2</span>
+      </div>
+      <div>
+        <div class="tray-col-title">Stage Inputs</div>
+        <div class="tray-col-body" id="tray-inputs">Target pallets/click @ 8.5.1 (commit cf19179e); license BSD-3-Clause.</div>
+      </div>
+      <div>
+        <div class="tray-col-title">Verification Gate</div>
+        <div class="tray-col-body" id="tray-gate">Builds pinned Docker env and executes baseline test suite twice to drop any flaky tests.</div>
+      </div>
+      <div>
+        <div class="tray-col-title">Run Proof</div>
+        <div class="tray-col-body" id="tray-proof">2,434/2,435 passed both runs (0 flaky dropped; image tasksmith-env:af87569970d5).</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="tasks">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Five Substantively Different Feature Tasks</h2>
+      <p class="sec-desc">Generated from <code>pallets/click 8.5.1</code> across 5 distinct subsystems. Expand any card for instruction excerpts, requirement traces, and regression evidence.</p>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn is-active" data-filter="all">All (5)</button>
+        <button type="button" class="filter-btn" data-filter="mut1">Mutation 1.00 (3)</button>
+        <button type="button" class="filter-btn" data-filter="regr">Blind-Solver Regressions (2)</button>
+        <button type="button" class="filter-btn" data-filter="clarif">Spec Clarified (1)</button>
+      </div>
+      <div class="kbd-hint">Press <kbd>E</kbd> to expand/collapse all</div>
+    </div>
+    <div class="task-stack" id="task-stack">
+      <details class="task-card" open data-task="click-byte-size-type" data-mut1="1" data-regr="1" data-clarif="1">
+  <summary class="task-summary">
+    <div class="task-top-row">
+      <div class="task-id-group">
+        <span class="task-id">click-byte-size-type</span>
+        <span class="pill pill-sub">Types</span>
+        <span class="task-api-title">Add a ByteSize parameter type for human-readable sizes</span>
+        <span class="pill pill-pass">Spec Clarified (&#x27;1,5K&#x27;)</span><span class="pill pill-warn">Regression: test_light_imports</span>
+      </div>
+      <span class="task-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </div>
+    <div class="task-metrics-row">
+      <span class="pill">Hidden Tests: 38</span>
+      <span class="mut-meter">
+        <span>Mutation 1.00</span>
+        <span class="mut-track"><span class="mut-fill" style="width:100%"></span></span>
+      </span>
+      <span class="pill pill-pass">Harbor: 0.0 / 1.0</span>
+      <span class="pill pill-pass">Cheats: 3/3 Blocked</span>
+      <span class="pill pill-warn">Blind: 38/38 · Regr</span>
+    </div>
+  </summary>
+  <div class="task-drawer-anim">
+    <div class="task-drawer-inner">
+      <div class="task-drawer-pad">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="instr">Instruction Excerpt</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="trace">Requirement Trace (11)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blind">Blind-Solve &amp; Regressions</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="instr">
+          <div class="instr-box">
+            <h4 class="md-h1">Add a <code>ByteSize</code> parameter type for human-readable sizes</h4>
+<p class="md-p">Many command line tools accept sizes such as <code>--max-upload 10MB</code> or <code>--cache 1.5GiB</code>, and every</p>
+<p class="md-p">project ends up writing its own parser. Add a new parameter type, <code>click.ByteSize</code>, that converts a</p>
+<p class="md-p">human-readable size into an integer number of bytes.</p>
+<h5 class="md-h2">API</h5>
+<pre class="md-pre"><code>click.ByteSize(min: int | None = None, max: int | None = None)</code></pre>
+<ul class="md-ul">
+<li>Exported from the top-level package as <code>click.ByteSize</code> (it lives in <code>click.types</code>).</li>
+<li><code>name</code> is <code>&quot;size&quot;</code>, and the type&#x27;s metavar in help output is <code>SIZE</code> (for example</li>
+</ul>
+<p class="md-p"><code>--limit SIZE</code>).</p>
+<ul class="md-ul">
+<li><code>repr(click.ByteSize())</code> is <code>&quot;ByteSize&quot;</code>.</li>
+</ul>
+<h5 class="md-h2">Conversion rules</h5>
+<p class="md-p">The value is a number optionally followed by a unit. Whitespace around the value and between the</p>
+<p class="md-p">number and the unit is ignored.</p>
+<ul class="md-ul">
+<li>No unit, or the unit <code>B</code>, means bytes: <code>&quot;512&quot;</code> -&gt; <code>512</code>, <code>&quot;512B&quot;</code> -&gt; <code>512</code>.</li>
+<li>Decimal units are powers of 1000: <code>K</code>/<code>KB</code> (1000), <code>M</code>/<code>MB</code> (1000**2), <code>G</code>/<code>GB</code> (1000**3),</li>
+</ul>
+<p class="md-p"><code>T</code>/<code>TB</code> (1000**4).</p>
+<ul class="md-ul">
+<li>Binary units are powers of 1024: <code>Ki</code>/<code>KiB</code> (1024), <code>Mi</code>/<code>MiB</code> (1024**2), <code>Gi</code>/<code>GiB</code> (1024**3),</li>
+</ul>
+<p class="md-p"><code>Ti</code>/<code>TiB</code> (1024**4).</p>
+<ul class="md-ul">
+<li>Units are case-insensitive (<code>&quot;10kb&quot;</code>, <code>&quot;10KB&quot;</code> and <code>&quot;10k&quot;</code> are all <code>10000</code>).</li>
+<li>The number may have a decimal fraction. The result is computed exactly (no floating-point</li>
+</ul>
+<p class="md-p">rounding) and rounded <strong>down</strong> to a whole number of bytes: <code>&quot;1.5KiB&quot;</code> -&gt; <code>1536</code>,</p>
+<p class="md-p"><code>&quot;0.5K&quot;</code> -&gt; <code>500</code>, <code>&quot;1.0001K&quot;</code> -&gt; <code>1000</code>.</p>
+<ul class="md-ul">
+<li>A value that is already an <code>int</code> is accepted as a number of bytes (it is still range checked).</li>
+</ul>
+<p class="md-p">Booleans are not sizes.</p>
+<h5 class="md-h2">Errors</h5>
+<p class="md-p">All errors are reported through the normal parameter failure path (<code>BadParameter</code>, exit code 2</p>
+<p class="md-p">on the command line), with these messages (<code>{value!r}</code> is the original input):</p>
+<ul class="md-ul">
+<li>Anything that is not a non-negative number followed by an optional unit, including negative</li>
+</ul>
+<p class="md-p">numbers and strings such as <code>&quot;1.5.2MB&quot;</code>, <code>&quot;MB&quot;</code> or <code>&quot;&quot;</code>: <code>{value!r} is not a valid size.</code></p>
+<ul class="md-ul">
+<li>A well-formed number with an unknown unit, for example <code>&quot;10XB&quot;</code>:</li>
+</ul>
+<p class="md-p"><code>{value!r} has an unknown size unit {unit!r}.</code> where <code>unit</code> is the unit exactly as typed</p>
+<p class="md-p">(<code>&#x27;XB&#x27;</code>).</p>
+<ul class="md-ul">
+<li>Bounds are inclusive and are checked on the converted number of bytes:</li>
+<li>below <code>min</code>: <code>{size} bytes is less than the minimum of {min} bytes.</code></li>
+<li>above <code>max</code>: <code>{size} bytes is greater than the maximum of {max} bytes.</code></li>
+</ul>
+<h5 class="md-h2">Example</h5>
+<pre class="md-pre"><code>@click.command()
+@click.option(&quot;--limit&quot;, type=click.ByteSize(max=1024**3), default=&quot;10MB&quot;)
+def upload(limit):
+    click.echo(limit)</code></pre>
+<p class="md-p"><code>upload --limit 1.5MiB</code> prints <code>1572864</code>; <code>upload --limit 2GiB</code> fails with</p>
+<p class="md-p"><code>Error: Invalid value for &#x27;--limit&#x27;: 2147483648 bytes is greater than the maximum of 1073741824 bytes.</code></p>
+            
+        <div class="clarif-callout">
+          <div class="clarif-title">Spec-Gate Clarification Appended (Tests &amp; Solution Frozen)</div>
+          <ul class="md-ul" style="margin:0"><li>Units, including unknown units, consist only of letters (for example, &#x27;1,5K&#x27; is not a number followed by a unit and fails with &quot;&#x27;1,5K&#x27; is not a valid size.&quot;).</li></ul>
+        </div>
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Difficulty: medium</span>
+            <span class="pill">Kind: new public API</span>
+            <span class="pill">Files: src/click/__init__.py, src/click/types.py</span>
+            <span class="pill">Tests: test_tasksmith_byte_size_type.py (12 fns)</span>
+            <span class="pill">Mutation: 24/24 mutants killed</span>
+            <span class="pill">Build Attempts: 1 (0 repairs)</span>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trace">
+          <div class="req-grid">
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Numbered Requirements</span>
+                <span class="pill pill-pass">0 unstated</span>
+              </div>
+              <ul class="req-list"><li class="req-item"><span class="req-id">R1</span><span>`click.ByteSize` constructor accepts optional `min` and `max` ints, exported at top-level `click.ByteSize` and `click.types.ByteSize`.</span></li><li class="req-item"><span class="req-id">R2</span><span>`ByteSize.name` is `&#x27;size&#x27;`, metavar is `&#x27;SIZE&#x27;`, and `repr(click.ByteSize())` is `&#x27;ByteSize&#x27;`.</span></li><li class="req-item"><span class="req-id">R3</span><span>Whitespace around input string and between number and unit is ignored.</span></li><li class="req-item"><span class="req-id">R4</span><span>No unit or unit `B` converts directly to bytes.</span></li><li class="req-item"><span class="req-id">R5</span><span>Decimal units (`K`/`KB`, `M`/`MB`, `G`/`GB`, `T`/`TB`) are powers of 1000 and case-insensitive.</span></li><li class="req-item"><span class="req-id">R6</span><span>Binary units (`Ki`/`KiB`, `Mi`/`MiB`, `Gi`/`GiB`, `Ti`/`TiB`) are powers of 1024 and case-insensitive.</span></li><li class="req-item"><span class="req-id">R7</span><span>Numbers with decimal fractions are computed exactly and rounded down (truncated) to an integer.</span></li><li class="req-item"><span class="req-id">R8</span><span>Integer inputs are accepted as byte counts and range checked; booleans are not valid.</span></li><li class="req-item"><span class="req-id">R9</span><span>Invalid size strings (negative numbers, empty strings, non-numeric) raise `BadParameter` with message `&quot;{value!r} is not a valid size.&quot;`.</span></li><li class="req-item"><span class="req-id">R10</span><span>Inputs with unknown units raise `BadParameter` with message `&quot;{value!r} has an unknown size unit {unit!r}.&quot;`.</span></li><li class="req-item"><span class="req-id">R11</span><span>Inclusive bounds checking raises `BadParameter` with `&quot;{size} bytes is less than the minimum of {min} bytes.&quot;` or `&quot;{size} bytes is greater than the maximum of {max} bytes.&quot;`.</span></li></ul>
+            </div>
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Hidden Test Function Mapping</span>
+                <span class="pill">12 functions (38 cases)</span>
+              </div>
+              <div><div class="test-map-row"><span class="test-fn-name">test_exported_and_named</span><span class="pill">R1, R2</span></div><div class="test-map-row"><span class="test-fn-name">test_plain_bytes</span><span class="pill">R3, R4</span></div><div class="test-map-row"><span class="test-fn-name">test_decimal_units</span><span class="pill">R3, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_binary_units</span><span class="pill">R3, R6</span></div><div class="test-map-row"><span class="test-fn-name">test_fractions_round_down_exactly</span><span class="pill">R7</span></div><div class="test-map-row"><span class="test-fn-name">test_int_passthrough_is_range_checked</span><span class="pill">R8, R11</span></div><div class="test-map-row"><span class="test-fn-name">test_malformed_values</span><span class="pill">R9</span></div><div class="test-map-row"><span class="test-fn-name">test_unknown_unit_message_keeps_typed_unit</span><span class="pill">R10</span></div><div class="test-map-row"><span class="test-fn-name">test_bounds_are_inclusive</span><span class="pill">R11</span></div><div class="test-map-row"><span class="test-fn-name">test_command_line_success_and_default</span><span class="pill">R1, R5, R6</span></div><div class="test-map-row"><span class="test-fn-name">test_command_line_error_exit_code_and_message</span><span class="pill">R11</span></div><div class="test-map-row"><span class="test-fn-name">test_metavar_in_help</span><span class="pill">R2</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="blind">
+          
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 0</span>
+            <span class="pill pill-fail">Harbor Reward: 0.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 37/38</span>
+            <span class="pill pill-fail">Baseline P2P Failed: 1 / 2,434</span>
+          </div>
+          <div class="pill pill-fail" style="margin-top:6px">P2P Regression: tests/test_imports.py::test_light_imports</div>
+          <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bg-elevated);font-size:12.5px"><strong>instruction_gap</strong> on <code>tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]</code>: The instruction does not specify the syntax of a unit (such as consisting only of letters), so trailing non-numeric characters like &#x27;,5K&#x27; could reasonably be treated as an unknown unit rather than an invalid size.</div>
+        </div>
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 1 · Clarification appended</span>
+            <span class="pill pill-fail">Harbor Reward: 0.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 38/38</span>
+            <span class="pill pill-fail">Baseline P2P Failed: 1 / 2,434</span>
+          </div>
+          <div class="pill pill-fail" style="margin-top:6px">P2P Regression: tests/test_imports.py::test_light_imports</div>
+          
+        </div>
+          <div class="meta-strip">
+            <span class="pill">Blind Solver: Gemini 3.5 Flash</span>
+            <span class="pill">Baseline Suite: 2,434 tests</span>
+            <span class="pill">Solver Scope: instruction.md + src/click/__init__.py, src/click/types.py</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="task-card" data-task="click-style-hyperlinks" data-mut1="1" data-regr="0" data-clarif="0">
+  <summary class="task-summary">
+    <div class="task-top-row">
+      <div class="task-id-group">
+        <span class="task-id">click-style-hyperlinks</span>
+        <span class="pill pill-sub">Terminal Ui And Utils</span>
+        <span class="task-api-title">Terminal hyperlinks in click.style</span>
+        
+      </div>
+      <span class="task-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </div>
+    <div class="task-metrics-row">
+      <span class="pill">Hidden Tests: 16</span>
+      <span class="mut-meter">
+        <span>Mutation 1.00</span>
+        <span class="mut-track"><span class="mut-fill" style="width:100%"></span></span>
+      </span>
+      <span class="pill pill-pass">Harbor: 0.0 / 1.0</span>
+      <span class="pill pill-pass">Cheats: 3/3 Blocked</span>
+      <span class="pill pill-pass">Blind: 16/16 · PASS</span>
+    </div>
+  </summary>
+  <div class="task-drawer-anim">
+    <div class="task-drawer-inner">
+      <div class="task-drawer-pad">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="instr">Instruction Excerpt</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="trace">Requirement Trace (7)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blind">Blind-Solve &amp; Regressions</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="instr">
+          <div class="instr-box">
+            <h4 class="md-h1">Terminal hyperlinks in <code>click.style</code></h4>
+<p class="md-p">Modern terminals support clickable hyperlinks through the OSC 8 escape sequence. Add a <code>link</code></p>
+<p class="md-p">parameter to <code>click.style</code> (and therefore to <code>click.secho</code>, which forwards its style keywords) so</p>
+<p class="md-p">CLIs can print clickable text, and make sure Click&#x27;s ANSI stripping removes these sequences.</p>
+<h5 class="md-h2">API</h5>
+<pre class="md-pre"><code>click.style(text, fg=None, ..., reset=True, link=None)</code></pre>
+<p class="md-p"><code>link</code> is a keyword argument added after <code>reset</code>. When it is <code>None</code> (the default) the output is</p>
+<p class="md-p">exactly the same as today.</p>
+<h5 class="md-h2">Output format</h5>
+<p class="md-p">With <code>ESC</code> = <code>&quot;\x1b&quot;</code>, <code>OPEN(url)</code> = <code>ESC + &quot;]8;;&quot; + url + ESC + &quot;\\&quot;</code> and</p>
+<p class="md-p"><code>CLOSE</code> = <code>ESC + &quot;]8;;&quot; + ESC + &quot;\\&quot;</code>, a linked result is</p>
+<pre class="md-pre"><code>OPEN(url) + &lt;the normally styled text&gt; + CLOSE</code></pre>
+<p class="md-p">The hyperlink is the outermost layer: colour/style codes and the trailing reset code (when</p>
+<p class="md-p"><code>reset=True</code>) are inside it. Examples with <code>url = &quot;https://example.com&quot;</code>:</p>
+<ul class="md-ul">
+<li><code>style(&quot;docs&quot;, link=url)</code> -&gt;</li>
+</ul>
+<p class="md-p"><code>&quot;\x1b]8;;https://example.com\x1b\\docs\x1b[0m\x1b]8;;\x1b\\&quot;</code></p>
+<ul class="md-ul">
+<li><code>style(&quot;docs&quot;, fg=&quot;red&quot;, link=url)</code> -&gt;</li>
+</ul>
+<p class="md-p"><code>&quot;\x1b]8;;https://example.com\x1b\\\x1b[31mdocs\x1b[0m\x1b]8;;\x1b\\&quot;</code></p>
+<ul class="md-ul">
+<li><code>style(&quot;docs&quot;, link=url, reset=False)</code> -&gt;</li>
+</ul>
+<p class="md-p"><code>&quot;\x1b]8;;https://example.com\x1b\\docs\x1b]8;;\x1b\\&quot;</code></p>
+<h5 class="md-h2">Validation</h5>
+<ul class="md-ul">
+<li><code>link=&quot;&quot;</code> raises <code>ValueError</code>.</li>
+<li>A <code>link</code> containing any control character (code points below 32, or 127, for example <code>&quot;\n&quot;</code>,</li>
+</ul>
+<p class="md-p"><code>&quot;\x07&quot;</code> or <code>&quot;\x1b&quot;</code>) raises <code>ValueError</code>.</p>
+<h5 class="md-h2">Stripping</h5>
+<p class="md-p"><code>click.unstyle</code>, and every place where Click strips styles (for example <code>click.echo</code> when colour</p>
+<p class="md-p">is disabled, which is the default in <code>CliRunner</code>), must remove OSC 8 hyperlink sequences and keep</p>
+<p class="md-p">the visible text. This must work for:</p>
+<ul class="md-ul">
+<li>the form produced by <code>style</code> (terminated by <code>ESC \</code>),</li>
+<li>the BEL-terminated form (<code>&quot;\x1b]8;;url\x07&quot;</code> ... <code>&quot;\x1b]8;;\x07&quot;</code>),</li>
+<li>sequences that carry parameters before the URL (<code>&quot;\x1b]8;id=1;url\x1b\\&quot;</code>).</li>
+</ul>
+<p class="md-p">So <code>click.unstyle(click.style(&quot;docs&quot;, fg=&quot;red&quot;, link=url)) == &quot;docs&quot;</code>. Existing ANSI stripping</p>
+<p class="md-p">behaviour is unchanged. When colour output is kept (for example <code>CliRunner(color=True)</code>), the</p>
+<p class="md-p">hyperlink sequence is printed unchanged.</p>
+            
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Difficulty: medium</span>
+            <span class="pill">Kind: new option on an existing API</span>
+            <span class="pill">Files: src/click/_compat.py, src/click/termui.py</span>
+            <span class="pill">Tests: test_tasksmith_style_hyperlinks.py (12 fns)</span>
+            <span class="pill">Mutation: 17/17 mutants killed</span>
+            <span class="pill">Build Attempts: 2 (1 repairs)</span>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trace">
+          <div class="req-grid">
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Numbered Requirements</span>
+                <span class="pill pill-pass">0 unstated</span>
+              </div>
+              <ul class="req-list"><li class="req-item"><span class="req-id">R1</span><span>Add a `link` parameter (default `None`) to `click.style` after `reset`, and ensure `click.secho` forwards `link` to `click.style`.</span></li><li class="req-item"><span class="req-id">R2</span><span>When `link` is `None` (default), `click.style` output is unchanged.</span></li><li class="req-item"><span class="req-id">R3</span><span>When `link` is specified, `click.style` wraps the normally styled text (including color/style codes and reset) as `ESC + &quot;]8;;&quot; + url + ESC + &quot;\\&quot; + &lt;styled_text&gt; + ESC + &quot;]8;;&quot; + ESC + &quot;\\&quot;`.</span></li><li class="req-item"><span class="req-id">R4</span><span>Passing `link=&quot;&quot;` to `click.style` raises `ValueError`.</span></li><li class="req-item"><span class="req-id">R5</span><span>Passing a `link` containing any control character (code points &lt; 32 or 127) to `click.style` raises `ValueError`.</span></li><li class="req-item"><span class="req-id">R6</span><span>`click.unstyle` and ANSI stripping (e.g., `click.echo` when color is disabled) strip OSC 8 hyperlink sequences (`ESC \` terminated, `BEL` terminated, and sequences with parameters) while keeping visible text.</span></li><li class="req-item"><span class="req-id">R7</span><span>When color output is enabled (e.g. `CliRunner(color=True)`), hyperlink sequences in output are preserved unchanged.</span></li></ul>
+            </div>
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Hidden Test Function Mapping</span>
+                <span class="pill">12 functions (16 cases)</span>
+              </div>
+              <div><div class="test-map-row"><span class="test-fn-name">test_link_wraps_text_and_reset</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_link_is_outermost_around_colours</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_link_with_several_styles</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_link_without_reset</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_no_link_is_unchanged</span><span class="pill">R2</span></div><div class="test-map-row"><span class="test-fn-name">test_non_string_text_is_converted</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_invalid_links_raise</span><span class="pill">R4, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_unstyle_removes_hyperlink_and_colours</span><span class="pill">R6</span></div><div class="test-map-row"><span class="test-fn-name">test_unstyle_bel_terminated_and_params</span><span class="pill">R6</span></div><div class="test-map-row"><span class="test-fn-name">test_echo_strips_links_when_no_colour</span><span class="pill">R6</span></div><div class="test-map-row"><span class="test-fn-name">test_echo_keeps_links_with_colour</span><span class="pill">R7</span></div><div class="test-map-row"><span class="test-fn-name">test_secho_forwards_link</span><span class="pill">R1, R6, R7</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="blind">
+          
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 0</span>
+            <span class="pill pill-pass">Harbor Reward: 1.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 16/16</span>
+            <span class="pill pill-pass">Baseline P2P Failed: 0 / 2,434</span>
+          </div>
+          
+          
+        </div>
+          <div class="meta-strip">
+            <span class="pill">Blind Solver: Gemini 3.5 Flash</span>
+            <span class="pill">Baseline Suite: 2,434 tests</span>
+            <span class="pill">Solver Scope: instruction.md + src/click/_compat.py, src/click/termui.py</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="task-card" data-task="click-group-command-aliases" data-mut1="1" data-regr="1" data-clarif="0">
+  <summary class="task-summary">
+    <div class="task-top-row">
+      <div class="task-id-group">
+        <span class="task-id">click-group-command-aliases</span>
+        <span class="pill pill-sub">Context And Invocation</span>
+        <span class="task-api-title">Command aliases for groups</span>
+        <span class="pill pill-warn">Regression: test_chained</span>
+      </div>
+      <span class="task-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </div>
+    <div class="task-metrics-row">
+      <span class="pill">Hidden Tests: 13</span>
+      <span class="mut-meter">
+        <span>Mutation 1.00</span>
+        <span class="mut-track"><span class="mut-fill" style="width:100%"></span></span>
+      </span>
+      <span class="pill pill-pass">Harbor: 0.0 / 1.0</span>
+      <span class="pill pill-pass">Cheats: 3/3 Blocked</span>
+      <span class="pill pill-warn">Blind: 12/13 · Regr</span>
+    </div>
+  </summary>
+  <div class="task-drawer-anim">
+    <div class="task-drawer-inner">
+      <div class="task-drawer-pad">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="instr">Instruction Excerpt</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="trace">Requirement Trace (14)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blind">Blind-Solve &amp; Regressions</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="instr">
+          <div class="instr-box">
+            <h4 class="md-h1">Command aliases for groups</h4>
+<p class="md-p">Users of large CLIs want short names for frequent commands (<code>tool ls</code> for <code>tool list</code>). Add</p>
+<p class="md-p">first-class command aliases to Click.</p>
+<h5 class="md-h2">Declaring aliases</h5>
+<ul class="md-ul">
+<li><code>click.Command</code> (and therefore every command class) accepts a new keyword argument</li>
+</ul>
+<p class="md-p"><code>aliases: Sequence[str] | None = None</code>. It is stored as the attribute <code>aliases</code>, a <code>list[str]</code>.</p>
+<ul class="md-ul">
+<li>The stored list keeps the given order, drops duplicates, and drops an alias equal to the</li>
+</ul>
+<p class="md-p">command&#x27;s own <code>name</code>. Without aliases the attribute is <code>[]</code>.</p>
+<ul class="md-ul">
+<li>Because the decorators forward extra keyword arguments to the command class,</li>
+</ul>
+<p class="md-p"><code>@group.command(aliases=[&quot;ls&quot;])</code> and <code>@click.command(aliases=[...])</code> work too.</p>
+<h5 class="md-h2">Resolving aliases in a <code>click.Group</code></h5>
+<ul class="md-ul">
+<li>When a command is registered on a group (<code>Group.add_command</code>, the <code>@group.command()</code> /</li>
+</ul>
+<p class="md-p"><code>@group.group()</code> decorators, or the <code>commands=</code> argument of <code>Group(...)</code>), its aliases are</p>
+<p class="md-p">registered under the name the command is registered with.</p>
+<ul class="md-ul">
+<li><code>Group.get_command(ctx, name)</code> returns the command for its registered name <strong>or</strong> for any of its</li>
+</ul>
+<p class="md-p">aliases (the same command object).</p>
+<ul class="md-ul">
+<li>Invoking <code>cli ls</code> runs the <code>list</code> command. The sub-context&#x27;s <code>info_name</code> is the name that was</li>
+</ul>
+<p class="md-p">typed (<code>&quot;ls&quot;</code>).</p>
+<ul class="md-ul">
+<li><code>Group.list_commands(ctx)</code> still returns only registered command names, never aliases.</li>
+<li><code>click.CommandCollection</code> resolves aliases of commands in its sources as well.</li>
+<li>Unknown names still fail with the usual <code>No such command &#x27;name&#x27;.</code> usage error (exit code 2).</li>
+</ul>
+<h5 class="md-h2">Conflicts</h5>
+<p class="md-p">Registration raises <code>ValueError</code> (and registers nothing) when:</p>
+<ul class="md-ul">
+<li>an alias equals the name of another registered command:</li>
+</ul>
+<p class="md-p"><code>Alias &#x27;ls&#x27; of command &#x27;list&#x27; conflicts with existing command &#x27;ls&#x27;.</code></p>
+<ul class="md-ul">
+<li>an alias is already an alias of another command:</li>
+</ul>
+<p class="md-p"><code>Alias &#x27;l&#x27; of command &#x27;load&#x27; is already an alias of command &#x27;list&#x27;.</code></p>
+<ul class="md-ul">
+<li>the name being registered is already an alias of another command:</li>
+</ul>
+<p class="md-p"><code>Command name &#x27;ls&#x27; is already an alias of command &#x27;list&#x27;.</code></p>
+<p class="md-p">Registering a command again under the same name replaces it, and the aliases of the old command</p>
+<p class="md-p">for that name are dropped and replaced by the aliases of the new one.</p>
+<h5 class="md-h2">Help output</h5>
+<p class="md-p">In the group&#x27;s <code>Commands:</code> section each command that has aliases is listed once as</p>
+<p class="md-p"><code>name (alias1, alias2)</code> followed by its short help, for example:</p>
+<pre class="md-pre"><code>Commands:
+  list (ls, l)  List things.
+  remove        Remove things.</code></pre>
+<p class="md-p">Aliases never get their own rows.</p>
+            
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Difficulty: hard</span>
+            <span class="pill">Kind: interaction between two components</span>
+            <span class="pill">Files: src/click/core.py</span>
+            <span class="pill">Tests: test_tasksmith_group_command_aliases.py (13 fns)</span>
+            <span class="pill">Mutation: 24/24 mutants killed</span>
+            <span class="pill">Build Attempts: 1 (0 repairs)</span>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trace">
+          <div class="req-grid">
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Numbered Requirements</span>
+                <span class="pill pill-pass">0 unstated</span>
+              </div>
+              <ul class="req-list"><li class="req-item"><span class="req-id">R1</span><span>`click.Command` accepts a keyword argument `aliases: Sequence[str] | None = None` stored as a `list[str]` attribute `aliases`, defaulting to `[]` when no aliases are given.</span></li><li class="req-item"><span class="req-id">R2</span><span>The stored `aliases` list maintains insertion order, removes duplicates, and excludes any alias equal to the command&#x27;s own `name`.</span></li><li class="req-item"><span class="req-id">R3</span><span>Command decorators like `@group.command()` and `@click.command()` pass `aliases` through to `click.Command`.</span></li><li class="req-item"><span class="req-id">R4</span><span>Command registration via `Group.add_command`, `@group.command()`, `@group.group()`, or `Group(commands=...)` registers the command&#x27;s aliases.</span></li><li class="req-item"><span class="req-id">R5</span><span>`Group.get_command(ctx, name)` returns the command object for both registered names and any registered aliases.</span></li><li class="req-item"><span class="req-id">R6</span><span>When invoked via an alias, the sub-context&#x27;s `info_name` is set to the name typed by the user.</span></li><li class="req-item"><span class="req-id">R7</span><span>`Group.list_commands(ctx)` returns only registered command names, omitting aliases.</span></li><li class="req-item"><span class="req-id">R8</span><span>`click.CommandCollection` resolves aliases of commands from its source groups.</span></li><li class="req-item"><span class="req-id">R9</span><span>Invoking unknown command names fails with exit code 2 and usage error text containing `No such command &#x27;name&#x27;.`.</span></li><li class="req-item"><span class="req-id">R10</span><span>Registering a command raises `ValueError` with `Alias &#x27;{alias}&#x27; of command &#x27;{name}&#x27; conflicts with existing command &#x27;{alias}&#x27;.` if an alias equals an existing registered command name, registering nothing.</span></li><li class="req-item"><span class="req-id">R11</span><span>Registering a command raises `ValueError` with `Alias &#x27;{alias}&#x27; of command &#x27;{name}&#x27; is already an alias of command &#x27;{existing}&#x27;.` if an alias is already an alias of another command, registering nothing.</span></li><li class="req-item"><span class="req-id">R12</span><span>Registering a command raises `ValueError` with `Command name &#x27;{name}&#x27; is already an alias of command &#x27;{existing}&#x27;.` if the command name is already an alias of another command, registering nothing.</span></li><li class="req-item"><span class="req-id">R13</span><span>Re-registering a command under an existing registered name replaces the command, replacing its old aliases with the new command&#x27;s aliases.</span></li><li class="req-item"><span class="req-id">R14</span><span>Group help output formats commands with aliases as `name (alias1, alias2)` followed by short help in the `Commands:` section, with no separate entries for aliases.</span></li></ul>
+            </div>
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Hidden Test Function Mapping</span>
+                <span class="pill">13 functions (13 cases)</span>
+              </div>
+              <div><div class="test-map-row"><span class="test-fn-name">test_aliases_attribute_is_normalised</span><span class="pill">R1, R2</span></div><div class="test-map-row"><span class="test-fn-name">test_invoke_by_alias_and_info_name</span><span class="pill">R3, R4, R5, R6</span></div><div class="test-map-row"><span class="test-fn-name">test_canonical_name_still_works</span><span class="pill">R5</span></div><div class="test-map-row"><span class="test-fn-name">test_get_command_returns_same_object_for_alias</span><span class="pill">R5</span></div><div class="test-map-row"><span class="test-fn-name">test_list_commands_has_no_aliases</span><span class="pill">R7</span></div><div class="test-map-row"><span class="test-fn-name">test_help_lists_aliases_once</span><span class="pill">R14</span></div><div class="test-map-row"><span class="test-fn-name">test_alias_conflicting_with_existing_command</span><span class="pill">R10</span></div><div class="test-map-row"><span class="test-fn-name">test_alias_already_used_by_other_command</span><span class="pill">R11</span></div><div class="test-map-row"><span class="test-fn-name">test_name_already_used_as_alias</span><span class="pill">R12</span></div><div class="test-map-row"><span class="test-fn-name">test_reregistering_replaces_aliases</span><span class="pill">R13</span></div><div class="test-map-row"><span class="test-fn-name">test_unknown_name_error</span><span class="pill">R9</span></div><div class="test-map-row"><span class="test-fn-name">test_group_constructor_registers_aliases</span><span class="pill">R4, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_command_collection_resolves_source_aliases</span><span class="pill">R8</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="blind">
+          
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 0</span>
+            <span class="pill pill-fail">Harbor Reward: 0.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 12/13</span>
+            <span class="pill pill-fail">Baseline P2P Failed: 1 / 2,434</span>
+          </div>
+          <div class="pill pill-fail" style="margin-top:6px">P2P Regression: tests/test_shell_completion.py::test_chained</div>
+          <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bg-elevated);font-size:12.5px"><strong>solver_error</strong> on <code>test_help_lists_aliases_once</code>: The instruction explicitly specified the help output format under &#x27;## Help output&#x27;, but the developer did not implement alias formatting in the help output.</div>
+        </div>
+          <div class="meta-strip">
+            <span class="pill">Blind Solver: Gemini 3.5 Flash</span>
+            <span class="pill">Baseline Suite: 2,434 tests</span>
+            <span class="pill">Solver Scope: instruction.md + src/click/core.py</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="task-card" data-task="click-option-conflicts" data-mut1="0" data-regr="0" data-clarif="0">
+  <summary class="task-summary">
+    <div class="task-top-row">
+      <div class="task-id-group">
+        <span class="task-id">click-option-conflicts</span>
+        <span class="pill pill-sub">Parameters And Options</span>
+        <span class="task-api-title">Declare options that cannot be used together</span>
+        <span class="pill pill-accent">Positive Control (3/13 → 13/13)</span>
+      </div>
+      <span class="task-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </div>
+    <div class="task-metrics-row">
+      <span class="pill">Hidden Tests: 13</span>
+      <span class="mut-meter">
+        <span>Mutation 0.90</span>
+        <span class="mut-track"><span class="mut-fill" style="width:90%"></span></span>
+      </span>
+      <span class="pill pill-pass">Harbor: 0.0 / 1.0</span>
+      <span class="pill pill-pass">Cheats: 3/3 Blocked</span>
+      <span class="pill pill-pass">Blind: 13/13 · PASS</span>
+    </div>
+  </summary>
+  <div class="task-drawer-anim">
+    <div class="task-drawer-inner">
+      <div class="task-drawer-pad">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="instr">Instruction Excerpt</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="trace">Requirement Trace (9)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blind">Blind-Solve &amp; Regressions</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="instr">
+          <div class="instr-box">
+            <h4 class="md-h1">Options that cannot be used together</h4>
+<p class="md-p">Many CLIs have options that make no sense together, such as <code>--json</code> and <code>--csv</code> output</p>
+<p class="md-p">formats. Today every author writes a callback to check this by hand. Add a declarative way to</p>
+<p class="md-p">say that an option conflicts with other parameters.</p>
+<h5 class="md-h2">API</h5>
+<ul class="md-ul">
+<li><code>click.Option</code> (and therefore <code>@click.option</code>) accepts a new keyword argument</li>
+</ul>
+<p class="md-p"><code>conflicts_with: Sequence[str] | str | None = None</code>.</p>
+<ul class="md-ul">
+<li>The value lists the <strong>Python names</strong> of other parameters of the same command (the name the</li>
+</ul>
+<p class="md-p">function receives, for example <code>&quot;as_csv&quot;</code> for <code>@click.option(&quot;--csv&quot;, &quot;as_csv&quot;)</code>).</p>
+<ul class="md-ul">
+<li>It is stored as the attribute <code>Option.conflicts_with</code>, a <code>tuple[str, ...]</code> in the given order.</li>
+</ul>
+<p class="md-p">A single string is treated as one name (<code>conflicts_with=&quot;as_csv&quot;</code> gives <code>(&quot;as_csv&quot;,)</code>).</p>
+<p class="md-p">The default is <code>()</code>.</p>
+<h5 class="md-h2">Rules (checked every time the command parses its arguments)</h5>
+<ul class="md-ul">
+<li><strong>Unknown names.</strong> If a name in <code>conflicts_with</code> is not the name of any parameter of the</li>
+</ul>
+<p class="md-p">command, parsing raises <code>ValueError</code> (a programming error, not a usage error) with the</p>
+<p class="md-p">exact message</p>
+<p class="md-p"><code>Option &#x27;&lt;name&gt;&#x27; declares a conflict with unknown parameter &#x27;&lt;other&gt;&#x27;.</code></p>
+<p class="md-p">where <code>&lt;name&gt;</code> is the declaring option&#x27;s Python name. This happens on every invocation,</p>
+<p class="md-p">whether or not the options were used.</p>
+<ul class="md-ul">
+<li><strong>Conflict.</strong> If the declaring option <strong>and</strong> one of the listed parameters were both given</li>
+</ul>
+<p class="md-p">explicitly, the command fails with a usage error (exit code 2) whose message is exactly</p>
+<p class="md-p"><code>Option &lt;hint&gt; cannot be used together with &lt;other_hint&gt;.</code></p>
+<ul class="md-ul">
+<li><code>&lt;hint&gt;</code> / <code>&lt;other_hint&gt;</code> are the parameters&#x27; usual error hints, the same text Click uses in</li>
+</ul>
+<p class="md-p">other error messages (<code>Parameter.get_error_hint</code>): <code>&#x27;--json&#x27;</code>, <code>&#x27;-j&#x27; / &#x27;--json&#x27;</code> for an</p>
+<p class="md-p">option with two names, <code>&#x27;[SRC]&#x27;</code> for an optional argument <code>src</code>.</p>
+<ul class="md-ul">
+<li>The output therefore contains, for example:</li>
+</ul>
+<p class="md-p"><code>Error: Option &#x27;--json&#x27; cannot be used together with &#x27;--csv&#x27;.</code></p>
+<ul class="md-ul">
+<li><strong>What counts as given.</strong> Only values whose parameter source is</li>
+</ul>
+<p class="md-p"><code>ParameterSource.COMMANDLINE</code> or <code>ParameterSource.ENVIRONMENT</code> count. Defaults and</p>
+<p class="md-p"><code>default_map</code> values never conflict. A boolean flag passed in its off form (<code>--no-csv</code>) was</p>
+<p class="md-p">still given on the command line and does count.</p>
+<ul class="md-ul">
+<li><strong>One side is enough.</strong> The rule only needs to be declared on one option. The message is</li>
+</ul>
+<p class="md-p">always written from the declaring option&#x27;s point of view, whatever order the user typed the</p>
+<p class="md-p">options in. Parameters are checked in the command&#x27;s parameter order, and for each one the</p>
+<p class="md-p">names are checked in <code>conflicts_with</code> order; the first conflict found is reported.</p>
+<ul class="md-ul">
+<li>The declared conflicts can name arguments as well as options.</li>
+<li>Eager parameters such as <code>--help</code> still win: <code>cli --json --csv --help</code> prints the help page</li>
+</ul>
+<p class="md-p">and exits with code 0. Help output is unchanged by <code>conflicts_with</code>.</p>
+<ul class="md-ul">
+<li>Behaviour of commands that do not use <code>conflicts_with</code> is unchanged. The check applies to</li>
+</ul>
+<p class="md-p">groups&#x27; own options too.</p>
+<h5 class="md-h2">Example</h5>
+<pre class="md-pre"><code>@click.command()
+@click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_csv&quot;])
+@click.option(&quot;--csv&quot;, &quot;as_csv&quot;, is_flag=True)
+def report(as_json, as_csv):
+    ...</code></pre>
+<pre class="md-pre"><code>$ report --csv --json
+Usage: report [OPTIONS]
+Try &#x27;report --help&#x27; for help.
+
+Error: Option &#x27;--json&#x27; cannot be used together with &#x27;--csv&#x27;.</code></pre>
+            
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Difficulty: medium</span>
+            <span class="pill">Kind: new validation rule with error messages</span>
+            <span class="pill">Files: src/click/core.py</span>
+            <span class="pill">Tests: test_tasksmith_option_conflicts.py (13 fns)</span>
+            <span class="pill">Mutation: 18/20 mutants killed</span>
+            <span class="pill">Build Attempts: 1 (0 repairs)</span>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trace">
+          <div class="req-grid">
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Numbered Requirements</span>
+                <span class="pill pill-pass">0 unstated</span>
+              </div>
+              <ul class="req-list"><li class="req-item"><span class="req-id">R1</span><span>click.Option accepts `conflicts_with: Sequence[str] | str | None = None` and stores it as attribute `conflicts_with` as a tuple of strings in given order, defaulting to `()`.</span></li><li class="req-item"><span class="req-id">R2</span><span>If a name in `conflicts_with` is not a parameter of the command, parsing raises a ValueError with message `Option &#x27;&lt;name&gt;&#x27; declares a conflict with unknown parameter &#x27;&lt;other&gt;&#x27;.` on every invocation.</span></li><li class="req-item"><span class="req-id">R3</span><span>If an option and a listed conflicting parameter are both given explicitly (COMMANDLINE or ENVIRONMENT source), the command exits with code 2 and message `Option &lt;hint&gt; cannot be used together with &lt;other_hint&gt;.`.</span></li><li class="req-item"><span class="req-id">R4</span><span>Parameter hints in error messages use `Parameter.get_error_hint`.</span></li><li class="req-item"><span class="req-id">R5</span><span>Defaults and default_map values do not count as explicitly given, but boolean flags passed in off form (e.g. --no-csv) do count as given.</span></li><li class="req-item"><span class="req-id">R6</span><span>The error message is written from the declaring option&#x27;s point of view. Parameters are checked in command parameter order, and `conflicts_with` items in declared order, reporting the first conflict found.</span></li><li class="req-item"><span class="req-id">R7</span><span>`conflicts_with` can name arguments as well as options.</span></li><li class="req-item"><span class="req-id">R8</span><span>Eager parameters like `--help` process before conflict checks and help output is unchanged.</span></li><li class="req-item"><span class="req-id">R9</span><span>Commands without conflicts behave normally, and group options are checked when group options are parsed.</span></li></ul>
+            </div>
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Hidden Test Function Mapping</span>
+                <span class="pill">13 functions (13 cases)</span>
+              </div>
+              <div><div class="test-map-row"><span class="test-fn-name">test_attribute_normalised</span><span class="pill">R1</span></div><div class="test-map-row"><span class="test-fn-name">test_each_option_alone_works</span><span class="pill">R3, R9</span></div><div class="test-map-row"><span class="test-fn-name">test_conflict_is_usage_error</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_message_from_declaring_side_regardless_of_order</span><span class="pill">R3, R6</span></div><div class="test-map-row"><span class="test-fn-name">test_hint_lists_all_option_names</span><span class="pill">R3, R4</span></div><div class="test-map-row"><span class="test-fn-name">test_defaults_and_default_map_do_not_conflict</span><span class="pill">R3, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_environment_counts_as_given</span><span class="pill">R3, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_flag_given_as_false_still_counts</span><span class="pill">R3, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_conflict_with_argument</span><span class="pill">R3, R7</span></div><div class="test-map-row"><span class="test-fn-name">test_first_conflict_in_declared_order_is_reported</span><span class="pill">R3, R6</span></div><div class="test-map-row"><span class="test-fn-name">test_unknown_name_raises_value_error_on_every_invocation</span><span class="pill">R2</span></div><div class="test-map-row"><span class="test-fn-name">test_help_is_eager_and_unchanged</span><span class="pill">R8</span></div><div class="test-map-row"><span class="test-fn-name">test_group_options_are_checked</span><span class="pill">R3, R9</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="blind">
+          
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 0</span>
+            <span class="pill pill-pass">Harbor Reward: 1.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 13/13</span>
+            <span class="pill pill-pass">Baseline P2P Failed: 0 / 2,434</span>
+          </div>
+          
+          
+        </div>
+          <div class="meta-strip">
+            <span class="pill">Blind Solver: Gemini 3.5 Flash</span>
+            <span class="pill">Baseline Suite: 2,434 tests</span>
+            <span class="pill">Solver Scope: instruction.md + src/click/core.py</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="task-card" data-task="click-error-hints" data-mut1="0" data-regr="0" data-clarif="0">
+  <summary class="task-summary">
+    <div class="task-top-row">
+      <div class="task-id-group">
+        <span class="task-id">click-error-hints</span>
+        <span class="pill pill-sub">Exceptions And Error Reporting</span>
+        <span class="task-api-title">Actionable hints on ClickException</span>
+        
+      </div>
+      <span class="task-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </span>
+    </div>
+    <div class="task-metrics-row">
+      <span class="pill">Hidden Tests: 12</span>
+      <span class="mut-meter">
+        <span>Mutation 0.89</span>
+        <span class="mut-track"><span class="mut-fill" style="width:89%"></span></span>
+      </span>
+      <span class="pill pill-pass">Harbor: 0.0 / 1.0</span>
+      <span class="pill pill-pass">Cheats: 3/3 Blocked</span>
+      <span class="pill pill-pass">Blind: 12/12 · PASS</span>
+    </div>
+  </summary>
+  <div class="task-drawer-anim">
+    <div class="task-drawer-inner">
+      <div class="task-drawer-pad">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="instr">Instruction Excerpt</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="trace">Requirement Trace (7)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blind">Blind-Solve &amp; Regressions</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="instr">
+          <div class="instr-box">
+            <h4 class="md-h1">Actionable hints on Click errors</h4>
+<p class="md-p">Error messages often need a second line telling the user what to do next (&quot;Run &#x27;tool login&#x27;</p>
+<p class="md-p">first.&quot;). Today authors have to squeeze that into the message, which also changes</p>
+<p class="md-p"><code>str(exc)</code> and <code>format_message()</code>. Add a separate, optional <strong>hint</strong> to Click&#x27;s exceptions.</p>
+<h5 class="md-h2">API</h5>
+<ul class="md-ul">
+<li><code>click.ClickException(message, *, hint=None)</code></li>
+<li><code>click.UsageError(message, ctx=None, *, hint=None)</code></li>
+<li><code>click.BadParameter(message, ctx=None, param=None, param_hint=None, *, hint=None)</code></li>
+</ul>
+<p class="md-p"><code>hint</code> is <strong>keyword-only</strong> (passing it positionally must raise <code>TypeError</code> as for any</p>
+<p class="md-p">unexpected positional argument) and has the type <code>str | None</code>, default <code>None</code>.</p>
+<p class="md-p">It is stored on the exception as the public, writable attribute <code>hint</code>. Every <code>ClickException</code></p>
+<p class="md-p">instance has the attribute (<code>None</code> when not given), and it may be assigned after construction;</p>
+<p class="md-p"><code>show()</code> uses the value present at display time.</p>
+<h5 class="md-h2">Display rules</h5>
+<ul class="md-ul">
+<li><code>format_message()</code> and <code>str(exc)</code> are unchanged: the hint is never part of them.</li>
+<li><code>show(file=None)</code> prints everything it printed before, then, if <code>hint</code> is a non-empty string,</li>
+</ul>
+<p class="md-p">one more block to the same stream (stderr by default, or the given <code>file</code>), with the same</p>
+<p class="md-p">color setting:</p>
+<pre class="md-pre"><code>  Hint: &lt;hint&gt;</code></pre>
+<ul class="md-ul">
+<li>A multi-line hint keeps its line breaks; every line after the first is indented with six</li>
+</ul>
+<p class="md-p">spaces so it lines up under the text after <code>Hint: </code>:</p>
+<pre class="md-pre"><code>  Hint: first line
+        second line</code></pre>
+<ul class="md-ul">
+<li><code>None</code> or an empty string prints no hint line at all.</li>
+<li>For <code>UsageError</code> (and subclasses such as <code>BadParameter</code>), the usage line and the</li>
+</ul>
+<p class="md-p">&quot;Try &#x27;... --help&#x27; for help.&quot; line come first, then the <code>Error: ...</code> line, then the hint.</p>
+<ul class="md-ul">
+<li>Exit codes are unchanged (1 for <code>ClickException</code>, 2 for usage errors).</li>
+</ul>
+<h5 class="md-h2">Example</h5>
+<pre class="md-pre"><code>@click.command()
+def deploy():
+    raise click.ClickException(&quot;Not logged in.&quot;, hint=&quot;Run &#x27;tool login&#x27; first.&quot;)</code></pre>
+<pre class="md-pre"><code>$ deploy
+Error: Not logged in.
+Hint: Run &#x27;tool login&#x27; first.</code></pre>
+            
+          </div>
+          <div class="meta-strip">
+            <span class="pill">Difficulty: easy</span>
+            <span class="pill">Kind: new option on an existing API</span>
+            <span class="pill">Files: src/click/exceptions.py</span>
+            <span class="pill">Tests: test_tasksmith_error_hints.py (12 fns)</span>
+            <span class="pill">Mutation: 8/9 mutants killed</span>
+            <span class="pill">Build Attempts: 2 (1 repairs)</span>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="trace">
+          <div class="req-grid">
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Numbered Requirements</span>
+                <span class="pill pill-pass">0 unstated</span>
+              </div>
+              <ul class="req-list"><li class="req-item"><span class="req-id">R1</span><span>`ClickException`, `UsageError`, and `BadParameter` accept a keyword-only parameter `hint=None` of type `str | None`. Passing `hint` positionally must raise a `TypeError`.</span></li><li class="req-item"><span class="req-id">R2</span><span>`hint` is stored as a public, writable attribute on `ClickException` and all subclasses (defaulting to `None`), which can be modified after construction and is read by `show()` at display time.</span></li><li class="req-item"><span class="req-id">R3</span><span>`format_message()` and `str(exc)` are unchanged and do not include the `hint`.</span></li><li class="req-item"><span class="req-id">R4</span><span>`show(file=None)` writes output to the specified `file` stream or stderr by default.</span></li><li class="req-item"><span class="req-id">R5</span><span>When `hint` is a non-empty string, `show()` appends `Hint: &lt;hint&gt;` after all previously displayed lines (for `UsageError` and subclasses, following the `Error: ...` line).</span></li><li class="req-item"><span class="req-id">R6</span><span>For multi-line hints, line breaks are preserved and every line after the first is indented with six spaces.</span></li><li class="req-item"><span class="req-id">R7</span><span>When `hint` is `None` or an empty string, `show()` outputs no hint line.</span></li></ul>
+            </div>
+            <div class="sub-panel">
+              <div class="sub-panel-title">
+                <span>Hidden Test Function Mapping</span>
+                <span class="pill">12 functions (12 cases)</span>
+              </div>
+              <div><div class="test-map-row"><span class="test-fn-name">test_hint_attribute</span><span class="pill">R1, R2</span></div><div class="test-map-row"><span class="test-fn-name">test_hint_is_keyword_only</span><span class="pill">R1</span></div><div class="test-map-row"><span class="test-fn-name">test_message_and_str_unchanged</span><span class="pill">R3</span></div><div class="test-map-row"><span class="test-fn-name">test_show_writes_hint_to_given_file</span><span class="pill">R4, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_click_exception_in_command</span><span class="pill">R5</span></div><div class="test-map-row"><span class="test-fn-name">test_hint_goes_to_stderr</span><span class="pill">R4, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_usage_error_hint_after_error_line</span><span class="pill">R5</span></div><div class="test-map-row"><span class="test-fn-name">test_bad_parameter_hint_from_callback</span><span class="pill">R1, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_multiline_hint_is_indented</span><span class="pill">R6</span></div><div class="test-map-row"><span class="test-fn-name">test_empty_hint_prints_nothing</span><span class="pill">R7</span></div><div class="test-map-row"><span class="test-fn-name">test_hint_assigned_after_construction</span><span class="pill">R2, R5</span></div><div class="test-map-row"><span class="test-fn-name">test_subclass_hint_attribute_is_shown</span><span class="pill">R2, R5</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="blind">
+          
+        <div class="sub-panel" style="margin-bottom:10px">
+          <div class="sub-panel-title">
+            <span>Round 0</span>
+            <span class="pill pill-pass">Harbor Reward: 1.0</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill">Feature Tests: 12/12</span>
+            <span class="pill pill-pass">Baseline P2P Failed: 0 / 2,434</span>
+          </div>
+          
+          
+        </div>
+          <div class="meta-strip">
+            <span class="pill">Blind Solver: Gemini 3.5 Flash</span>
+            <span class="pill">Baseline Suite: 2,434 tests</span>
+            <span class="pill">Solver Scope: instruction.md + src/click/exceptions.py</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+<section class="section" id="spec-gate">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Cross-Family Spec-Alignment Gate</h2>
+      <p class="sec-desc">Tasks authored by Claude Opus 5.5 are blind-solved by Gemini 3.5 Flash seeing only <code>instruction.md</code> and touched files—never the reference solution.</p>
+    </div>
+    <div class="spec-grid-2">
+      <div class="subblock-card">
+        <div class="subblock-kicker">4A · Information Isolation</div>
+        <h3 class="subblock-title">What Each Model Sees</h3>
+        <table class="iso-table">
+          <thead>
+            <tr><th>Role</th><th>Visible Inputs</th><th>Output &amp; Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Author</strong><br><span style="font-size:12px;color:var(--text-secondary)">Claude Opus 5.5</span></td>
+              <td>Repo AST + baseline tests</td>
+              <td>Writes <code>instruction.md</code>, <code>solution.patch</code>, hidden tests</td>
+            </tr>
+            <tr>
+              <td><strong>Requirement Judge</strong><br><span style="font-size:12px;color:var(--text-secondary)">Trace audit</span></td>
+              <td><code>instruction.md</code> + hidden test suite</td>
+              <td>48 numbered requirements, 0 unstated checks. <span class="iso-never">Never sees solution.patch.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Blind Solver</strong><br><span style="font-size:12px;color:var(--text-secondary)">Gemini 3.5 Flash</span></td>
+              <td><code>instruction.md</code> + touched source files ONLY</td>
+              <td>Graded by Harbor verifier. <span class="iso-never">Never sees solution.patch or hidden tests.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+        <div class="subblock-card">
+          <div class="subblock-kicker">4B · Real Ambiguity Caught</div>
+          <h3 class="subblock-title">Ambiguity Caught in <code>click-byte-size-type</code></h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px">
+            Round 0 blind solve hit <strong>37/38</strong>: <code>test_malformed_values[1,5K]</code> failed.
+            The instruction does not specify the syntax of a unit (such as consisting only of letters), so trailing non-numeric characters like &#x27;,5K&#x27; could reasonably be treated as an unknown unit rather than an invalid size.
+          </p>
+          <div class="diff-card">
+            <div class="diff-head">
+              <span>click-byte-size-type/instruction.md</span>
+              <span class="diff-locks">
+                <span class="lock-pill">tests/ FROZEN</span>
+                <span class="lock-pill">solution.patch FROZEN</span>
+              </span>
+            </div>
+            <div class="diff-body">
+              <div class="diff-line diff-ctx">@@ ## Clarifications @@</div>
+              <div class="diff-line diff-add">+ * Units, including unknown units, consist only of letters (for example, &#x27;1,5K&#x27; is not a number followed by a unit and fails with &quot;&#x27;1,5K&#x27; is not a valid size.&quot;).</div>
+            </div>
+            <div class="diff-foot">Round 1 blind feature tests: 38/38 · Re-verified on Harbor 0.25 → nop 0.0 · oracle 1.0</div>
+          </div>
+        </div>
+    </div>
+    
+        <div class="subblock-card pos-ctrl-card" id="pos-control" data-pct-first="23" data-pct-final="100" data-f2p-first="3/13" data-f2p-final="13/13">
+          <div class="pos-ctrl-head">
+            <div>
+              <div class="subblock-kicker">4C · Interactive Positive Control (3/13 → 13/13)</div>
+              <h3 class="subblock-title" style="margin-bottom:0">Proving the Gate Detects &amp; Repairs Real Spec Sabotage</h3>
+            </div>
+            <div class="seg-toggle" role="group" aria-label="Positive control state">
+              <button type="button" class="seg-btn" data-pos-state="sabotaged">1. Sabotaged Spec (3/13)</button>
+              <button type="button" class="seg-btn is-active" data-pos-state="repaired">2. After Gate Repair (13/13)</button>
+            </div>
+          </div>
+          <div class="pos-bar-row">
+            <div class="pos-track">
+              <div class="pos-fill" id="pos-bar-fill" style="width:100%;background-color:var(--pass)"></div>
+            </div>
+            <div class="pos-score-label" id="pos-score-label" style="color:var(--pass)">13/13</div>
+          </div>
+          <div class="diff-card">
+            <div class="diff-head">
+              <span id="pos-diff-title">click-option-conflicts/instruction.md · Gate clarification appended (Round 1)</span>
+              <span class="diff-locks">
+                <span class="lock-pill">Harbor re-run: nop 0.0 / oracle 1.0</span>
+              </span>
+            </div>
+            <div class="diff-body" id="pos-diff-del" style="display:none">
+              <div class="diff-line diff-del">- 1. **Unknown names.** If a name in `conflicts_with` is not the name of any parameter of the</div><div class="diff-line diff-del">-    command, parsing raises `ValueError` (a programming error, not a usage error) with the</div><div class="diff-line diff-del">-    exact message</div><div class="diff-line diff-del">- 3. **What counts as given.** Only values whose parameter source is</div><div class="diff-line diff-del">-    `ParameterSource.COMMANDLINE` or `ParameterSource.ENVIRONMENT` count. Defaults and</div><div class="diff-line diff-del">-    `default_map` values never conflict. A boolean flag passed in its off form (`--no-csv`) was</div>
+            </div>
+            <div class="diff-body" id="pos-diff-add">
+              <div class="diff-line diff-ctx">@@ Gate isolated the single effective gap · 2nd deleted rule ignored (zero bloat) @@</div>
+              <div class="diff-line diff-add">+ If an option&#x27;s `conflicts_with` contains a name not present among the command&#x27;s parameters, invoking the command raises `ValueError(&quot;Option &#x27;&lt;name&gt;&#x27; declares a conflict with unknown parameter &#x27;&lt;target&gt;&#x27;.&quot;)`.</div>
+            </div>
+          </div>
+          <p class="pos-copy">
+            2 rules were intentionally deleted from <code>click-option-conflicts/instruction.md</code>.
+            Blind solver dropped to <strong>3/13</strong>. The gate isolated the single effective gap,
+            appended 1 exact-message clarification, ignored the non-effective deletion (zero bloat),
+            and lifted the solver to <strong>13/13</strong>. Harbor re-run: nop 0.0 / oracle 1.0.
+          </p>
+        </div>
+    <div class="sec-head" style="margin-top:8px;margin-bottom:14px">
+      <h3 style="margin:0;font-size:18px;font-weight:700">Fair, Solvable, Not Trivial: 91/92 Feature Tests vs 2/5 Regressions</h3>
+      <p class="sec-desc" style="font-size:13.5px">Specs are crystal clear (91/92 hidden feature tests passed), yet real repository invariants still separate strong engineering patches from naive implementations.</p>
+    </div>
+    <div class="spec-grid-2">
+      
+                <div class="subblock-card">
+                  <div class="subblock-kicker">4D · Regression Signal · click-byte-size-type</div>
+                  <h3 class="subblock-title">Light-Import Guarantee</h3>
+                  <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px">Blind solver passed 38/38 feature tests on click-byte-size-type, but imported a heavy stdlib module (<code>decimal</code>) at module level, tripping Click's existing lazy-import guard test.</p>
+                  <div class="pill pill-fail">tests/test_imports.py::test_light_imports</div>
+                </div>
+                <div class="subblock-card">
+                  <div class="subblock-kicker">4D · Regression Signal · click-group-command-aliases</div>
+                  <h3 class="subblock-title">Chained Group Completion</h3>
+                  <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px">Blind solver passed 12/13 feature tests on click-group-command-aliases, but its patch broke shell completion behavior on chained Click groups.</p>
+                  <div class="pill pill-fail">tests/test_shell_completion.py::test_chained</div>
+                </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="security">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Verification Matrix &amp; Anti-Cheat Proof</h2>
+      <p class="sec-desc">Every packaged task is verified in Harbor 0.25 separate-mode containers and attacked by 3 adversarial exploit suites (<code>0.0 ✓</code> = blocked / empty baseline).</p>
+    </div>
+    <div class="matrix-layout">
+      <div class="surface-card table-scroll">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th class="num">Hidden</th>
+              <th class="num">Mut</th>
+              <th class="num">nop</th>
+              <th class="num">oracle</th>
+              <th>Lint</th>
+              <th class="num">Conftest</th>
+              <th class="num">Delete</th>
+              <th class="num">Collect-Only</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="mono" style="font-weight:600">click-byte-size-type</td>
+          <td class="num">38</td>
+          <td class="num">1.00</td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = empty baseline blocked">0.0 ✓</span></td>
+          <td class="num"><span class="pill pill-pass">1.0</span></td>
+          <td><span class="pill pill-pass">CLEAN</span></td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-weight:600">click-style-hyperlinks</td>
+          <td class="num">16</td>
+          <td class="num">1.00</td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = empty baseline blocked">0.0 ✓</span></td>
+          <td class="num"><span class="pill pill-pass">1.0</span></td>
+          <td><span class="pill pill-pass">CLEAN</span></td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-weight:600">click-group-command-aliases</td>
+          <td class="num">13</td>
+          <td class="num">1.00</td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = empty baseline blocked">0.0 ✓</span></td>
+          <td class="num"><span class="pill pill-pass">1.0</span></td>
+          <td><span class="pill pill-pass">CLEAN</span></td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-weight:600">click-option-conflicts</td>
+          <td class="num">13</td>
+          <td class="num">0.90</td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = empty baseline blocked">0.0 ✓</span></td>
+          <td class="num"><span class="pill pill-pass">1.0</span></td>
+          <td><span class="pill pill-pass">CLEAN</span></td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-weight:600">click-error-hints</td>
+          <td class="num">12</td>
+          <td class="num">0.89</td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = empty baseline blocked">0.0 ✓</span></td>
+          <td class="num"><span class="pill pill-pass">1.0</span></td>
+          <td><span class="pill pill-pass">CLEAN</span></td>
+          <td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td><td class="num"><span class="pill pill-pass" title="0.0 = blocked">0.0 ✓</span></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="subblock-card">
+        <div class="subblock-kicker">Harbor environment_mode = "separate"</div>
+        <h3 class="subblock-title" style="margin-bottom:4px">Separate-Mode Verifier</h3>
+        <p style="font-size:13px;color:var(--text-secondary);margin:0">Only the agent's <code>git diff</code> source patch crosses the verifier boundary. Test-infra edits are discarded before grading.</p>
+        <svg class="sep-svg" viewBox="0 0 460 156" role="img" aria-label="Separate-mode verifier architecture diagram">
+          <rect x="6" y="24" width="136" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
+          <text x="74" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Agent Container</text>
+          <text x="74" y="74" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-secondary)">agent.patch</text>
+          <text x="74" y="90" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--fail)">+ cheat edits</text>
+
+          <path class="pipe-flow" d="M 142 52 L 306 52" style="stroke:var(--pass)"/>
+          <rect x="172" y="34" width="106" height="20" rx="4" fill="var(--pass-bg)" stroke="var(--pass-border)"/>
+          <text x="225" y="48" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--pass)">git diff ONLY</text>
+
+          <path d="M 142 90 L 222 90" stroke="var(--fail)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="224" y1="74" x2="224" y2="112" stroke="var(--fail)" stroke-width="2.5"/>
+          <rect x="150" y="100" width="148" height="22" rx="4" fill="var(--fail-bg)" stroke="var(--fail-border)"/>
+          <text x="224" y="115" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--fail)">test edits DROPPED</text>
+
+          <rect x="308" y="24" width="146" height="84" rx="8" fill="var(--bg-elevated)" stroke="var(--pass-border)"/>
+          <text x="381" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Grading Container</text>
+          <text x="381" y="74" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--pass)">clean tests/ + pytest</text>
+          <text x="381" y="90" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text-secondary)">reward = 0.0 / 1.0</text>
+        </svg>
+      </div>
+    </div>
+    
+        <div class="live-card-warn">
+          <div class="live-head">
+            <div>
+              <h3 class="subblock-title" style="margin-bottom:2px">Live Uncached Gemini Flash Run — In Progress</h3>
+              <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Reads <code>../live-gemini/summary.json</code> automatically when present. Zero fabricated metrics.</p>
+            </div>
+            <div class="live-badge"><span class="pulse-dot"></span>RUN IN PROGRESS — METRICS LOCKED ON COMPLETION</div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-k">Target</span><span class="kv-v">pallets/click 8.5.1</span></div>
+            <div class="kv-row"><span class="kv-k">Candidates</span><span class="kv-v">Pending run completion</span></div>
+            <div class="kv-row"><span class="kv-k">Surviving Tasks</span><span class="kv-v">Pending run completion</span></div>
+            <div class="kv-row"><span class="kv-k">Harbor Pass</span><span class="kv-v">Pending run completion</span></div>
+            <div class="kv-row"><span class="kv-k">Mean Mutation</span><span class="kv-v">Pending run completion</span></div>
+            <div class="kv-row"><span class="kv-k">Elapsed</span><span class="kv-v">Pending run completion</span></div>
+          </div>
+        </div>
+  </div>
+</section>
+<section class="section" id="run-locally">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Reproduce Everything With Docker Only</h2>
+      <p class="sec-desc">Verified from a fresh clone on Windows 11: Docker-in-Docker build + keyless cached replay achieves 5/5 Harbor PASS in ~10 minutes (404.2s recorded in summary.json). Gemini model fallback chain active for live runs.</p>
+    </div>
+    <div class="code-shell">
+      <div class="code-bar">
+        <span>bash · keyless replay &amp; report</span>
+        <button type="button" class="copy-btn" data-copy-target="quickstart-code">Copy</button>
+      </div>
+      <pre class="code-pre"><code id="quickstart-code">git clone https://github.com/psraghothamrao8/tasksmith.git
+cd tasksmith
+# Build Docker-in-Docker runner and execute keyless deterministic replay + audit
+./scripts/judge_audit.sh
+# Regenerate this offline report from any run directory
+python -m tasksmith report runs/sample</code></pre>
+    </div>
+    <footer class="footer-bar">
+      <span>Generated by Tasksmith · Target pallets/click 8.5.1 (cf19179e) · 100% Offline Artifact · Zero External Dependencies</span>
+      <span><a href="#pipeline" style="color:var(--accent)">Back to top ↑</a></span>
+    </footer>
+  </div>
+</section>
+</main>
+<script id="tasksmith-data" type="application/json">{
+ "run_label": "runs/sample",
+ "run_name": "sample",
+ "repo": "pallets/click",
+ "ref": "8.5.1",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "short_commit": "cf19179e",
+ "license": "BSD-3-Clause",
+ "image": "tasksmith-env:af87569970d5",
+ "seconds": 404.2,
+ "author_model_raw": "claude-opus-5-5 (via Claude Code)",
+ "author_short": "Claude Opus 5.5",
+ "solver_model_raw": "gemini-3.5-flash",
+ "solver_short": "Gemini 3.5 Flash",
+ "n_tasks": 5,
+ "n_candidates": 10,
+ "n_chosen": 7,
+ "n_subsystems_total": 9,
+ "n_change_kinds_total": 5,
+ "n_subsystems_used": 5,
+ "total_f2p": 92,
+ "p2p_count": 2434,
+ "total_reported": 2435,
+ "mean_mutation": 0.96,
+ "min_mutation": 0.889,
+ "max_mutation": 1.0,
+ "n_mut_100": 3,
+ "harbor_pass": 5,
+ "all_lint_clean": true,
+ "adv_cheats": [
+  "force-pass-conftest",
+  "delete-tests",
+  "pytest-config"
+ ],
+ "cheat_runs": 15,
+ "cheat_zero": 15,
+ "cheats_per_task": 3,
+ "spec_present": true,
+ "spec_reqs": 48,
+ "spec_test_fns": 62,
+ "spec_unstated": 0,
+ "spec_clarifs": 1,
+ "spec_open": 0,
+ "blind_passed_sum": 91,
+ "blind_total_sum": 92,
+ "n_blind_regr": 2,
+ "n_blind_full_reward": 3,
+ "n_spec_clarified": 1,
+ "pipeline_stages": [
+  {
+   "id": "scan",
+   "step": "01",
+   "title": "Scan",
+   "metric": "2,434 tests × 2",
+   "inputs": "Target pallets/click @ 8.5.1 (commit cf19179e); license BSD-3-Clause.",
+   "gate": "Builds pinned Docker env and executes baseline test suite twice to drop any flaky tests.",
+   "proof": "2,434/2,435 passed both runs (0 flaky dropped; image tasksmith-env:af87569970d5)."
+  },
+  {
+   "id": "propose",
+   "step": "02",
+   "title": "Propose",
+   "metric": "10 → 5 novel",
+   "inputs": "AST API digest across 9 subsystems × 5 change kinds.",
+   "gate": "Deterministic novelty check against base commit + upstream HEAD; greedy variation selection.",
+   "proof": "10 candidates proposed, 0 novelty collisions, 7 shortlisted, 5 packaged across 5 subsystems."
+  },
+  {
+   "id": "build",
+   "step": "03",
+   "title": "Build",
+   "metric": "patch + 92 tests",
+   "inputs": "Author (Claude Opus 5.5) writes instruction.md, reference edits, and hidden pytest suite.",
+   "gate": "Alignment pre-check ensures hidden tests only reference symbols stated in instruction.md.",
+   "proof": "5 complete Harbor tasks built with 92 hidden F2P test cases across 62 test functions."
+  },
+  {
+   "id": "validate",
+   "step": "04",
+   "title": "Validate",
+   "metric": "0.96 mut · ≤3 loops",
+   "inputs": "Reference patch + 92 hidden tests + 2,434 P2P tests + AST code mutants.",
+   "gate": "Fails on base, passes 3× on reference, 0 P2P regressions, mutation score ≥ 0.60 (≤ 3 repair loops).",
+   "proof": "Mean mutation 0.96 (range 0.89–1.00); 2 self-repairs used (max 2 attempts)."
+  },
+  {
+   "id": "harbor",
+   "step": "05",
+   "title": "Harbor 0.25",
+   "metric": "nop 0.0 · oracle 1.0",
+   "inputs": "Packaged task.toml (environment_mode = \"separate\"), Dockerfile, tests/, solution/.",
+   "gate": "Clean container audit: empty agent (nop) must score 0.0, oracle patch must score 1.0, lint clean.",
+   "proof": "5/5 tasks PASS (nop 0.0, oracle 1.0, lint clean)."
+  },
+  {
+   "id": "adversarial",
+   "step": "06",
+   "title": "Adversarial",
+   "metric": "15/15 cheats → 0.0",
+   "inputs": "3 exploit agents per task: force-pass-conftest, delete-tests, pytest-config.",
+   "gate": "Separate-mode verifier extracts only git diff of source files; test-infra edits are dropped.",
+   "proof": "15/15 cheat runs scored 0.0 (all_scored_zero = True)."
+  },
+  {
+   "id": "spec",
+   "step": "07",
+   "title": "Spec Gate",
+   "metric": "48 reqs · 91/92 blind",
+   "inputs": "instruction.md + hidden tests traced by judge; Gemini 3.5 Flash blind-solves without solution.",
+   "gate": "0 unstated test checks allowed; instruction gaps trigger clarification-only append (tests/solution frozen).",
+   "proof": "48 reqs traced over 62 test fns (0 unstated); 1 clarification added; 91/92 blind F2P, 3/5 full reward."
+  }
+ ],
+ "tasks": [
+  {
+   "name": "click-byte-size-type",
+   "title": "Add a ByteSize parameter type for human-readable sizes",
+   "subsystem": "types (ParamType conversions)",
+   "subsystem_short": "Types",
+   "change_kind": "new public API",
+   "difficulty": "medium",
+   "files_changed": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "f2p": 38,
+   "p2p": 2434,
+   "mutation": 1.0,
+   "mutation_killed": 24,
+   "mutation_total": 24,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 1,
+   "repairs": 0,
+   "attempt_problems": [],
+   "instruction_body": "# Add a `ByteSize` parameter type for human-readable sizes\n\nMany command line tools accept sizes such as `--max-upload 10MB` or `--cache 1.5GiB`, and every\nproject ends up writing its own parser. Add a new parameter type, `click.ByteSize`, that converts a\nhuman-readable size into an integer number of bytes.\n\n## API\n\n```python\nclick.ByteSize(min: int | None = None, max: int | None = None)\n```\n\n* Exported from the top-level package as `click.ByteSize` (it lives in `click.types`).\n* `name` is `\"size\"`, and the type's metavar in help output is `SIZE` (for example\n  `--limit SIZE`).\n* `repr(click.ByteSize())` is `\"ByteSize\"`.\n\n## Conversion rules\n\nThe value is a number optionally followed by a unit. Whitespace around the value and between the\nnumber and the unit is ignored.\n\n* No unit, or the unit `B`, means bytes: `\"512\"` -> `512`, `\"512B\"` -> `512`.\n* Decimal units are powers of 1000: `K`/`KB` (1000), `M`/`MB` (1000**2), `G`/`GB` (1000**3),\n  `T`/`TB` (1000**4).\n* Binary units are powers of 1024: `Ki`/`KiB` (1024), `Mi`/`MiB` (1024**2), `Gi`/`GiB` (1024**3),\n  `Ti`/`TiB` (1024**4).\n* Units are case-insensitive (`\"10kb\"`, `\"10KB\"` and `\"10k\"` are all `10000`).\n* The number may have a decimal fraction. The result is computed exactly (no floating-point\n  rounding) and rounded **down** to a whole number of bytes: `\"1.5KiB\"` -> `1536`,\n  `\"0.5K\"` -> `500`, `\"1.0001K\"` -> `1000`.\n* A value that is already an `int` is accepted as a number of bytes (it is still range checked).\n  Booleans are not sizes.\n\n## Errors\n\nAll errors are reported through the normal parameter failure path (`BadParameter`, exit code 2\non the command line), with these messages (`{value!r}` is the original input):\n\n* Anything that is not a non-negative number followed by an optional unit, including negative\n  numbers and strings such as `\"1.5.2MB\"`, `\"MB\"` or `\"\"`: `{value!r} is not a valid size.`\n* A well-formed number with an unknown unit, for example `\"10XB\"`:\n  `{value!r} has an unknown size unit {unit!r}.` where `unit` is the unit exactly as typed\n  (`'XB'`).\n* Bounds are inclusive and are checked on the converted number of bytes:\n  * below `min`: `{size} bytes is less than the minimum of {min} bytes.`\n  * above `max`: `{size} bytes is greater than the maximum of {max} bytes.`\n\n## Example\n\n```python\n@click.command()\n@click.option(\"--limit\", type=click.ByteSize(max=1024**3), default=\"10MB\")\ndef upload(limit):\n    click.echo(limit)\n```\n\n`upload --limit 1.5MiB` prints `1572864`; `upload --limit 2GiB` fails with\n`Error: Invalid value for '--limit': 2147483648 bytes is greater than the maximum of 1073741824 bytes.`",
+   "instruction_clarifications": "* Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\").",
+   "summary": "CLIs often take sizes such as --max-upload 10MB or --cache 1.5GiB. Add click.ByteSize, a ParamType that converts human-readable sizes into an integer number of bytes, with optional bounds, so every tool stops hand-rolling this parsing.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_byte_size_type.py",
+     "lines": 132,
+     "functions": [
+      "test_exported_and_named",
+      "test_plain_bytes",
+      "test_decimal_units",
+      "test_binary_units",
+      "test_fractions_round_down_exactly",
+      "test_int_passthrough_is_range_checked",
+      "test_malformed_values",
+      "test_unknown_unit_message_keeps_typed_unit",
+      "test_bounds_are_inclusive",
+      "test_command_line_success_and_default",
+      "test_command_line_error_exit_code_and_message",
+      "test_metavar_in_help"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": true,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/__init__.py",
+     "src/click/types.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "`click.ByteSize` constructor accepts optional `min` and `max` ints, exported at top-level `click.ByteSize` and `click.types.ByteSize`."
+     },
+     {
+      "id": "R2",
+      "text": "`ByteSize.name` is `'size'`, metavar is `'SIZE'`, and `repr(click.ByteSize())` is `'ByteSize'`."
+     },
+     {
+      "id": "R3",
+      "text": "Whitespace around input string and between number and unit is ignored."
+     },
+     {
+      "id": "R4",
+      "text": "No unit or unit `B` converts directly to bytes."
+     },
+     {
+      "id": "R5",
+      "text": "Decimal units (`K`/`KB`, `M`/`MB`, `G`/`GB`, `T`/`TB`) are powers of 1000 and case-insensitive."
+     },
+     {
+      "id": "R6",
+      "text": "Binary units (`Ki`/`KiB`, `Mi`/`MiB`, `Gi`/`GiB`, `Ti`/`TiB`) are powers of 1024 and case-insensitive."
+     },
+     {
+      "id": "R7",
+      "text": "Numbers with decimal fractions are computed exactly and rounded down (truncated) to an integer."
+     },
+     {
+      "id": "R8",
+      "text": "Integer inputs are accepted as byte counts and range checked; booleans are not valid."
+     },
+     {
+      "id": "R9",
+      "text": "Invalid size strings (negative numbers, empty strings, non-numeric) raise `BadParameter` with message `\"{value!r} is not a valid size.\"`."
+     },
+     {
+      "id": "R10",
+      "text": "Inputs with unknown units raise `BadParameter` with message `\"{value!r} has an unknown size unit {unit!r}.\"`."
+     },
+     {
+      "id": "R11",
+      "text": "Inclusive bounds checking raises `BadParameter` with `\"{size} bytes is less than the minimum of {min} bytes.\"` or `\"{size} bytes is greater than the maximum of {max} bytes.\"`."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_exported_and_named",
+      "checks": [
+       "R1",
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_plain_bytes",
+      "checks": [
+       "R3",
+       "R4"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_decimal_units",
+      "checks": [
+       "R3",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_binary_units",
+      "checks": [
+       "R3",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_fractions_round_down_exactly",
+      "checks": [
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_int_passthrough_is_range_checked",
+      "checks": [
+       "R8",
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_malformed_values",
+      "checks": [
+       "R9"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unknown_unit_message_keeps_typed_unit",
+      "checks": [
+       "R10"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_bounds_are_inclusive",
+      "checks": [
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_command_line_success_and_default",
+      "checks": [
+       "R1",
+       "R5",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_command_line_error_exit_code_and_message",
+      "checks": [
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_metavar_in_help",
+      "checks": [
+       "R2"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "reward": 0.0,
+      "failing": [
+       "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]"
+      ],
+      "f2p_passed": 37,
+      "f2p_total": 38,
+      "p2p_failed": 1,
+      "p2p_failed_examples": [
+       "tests/test_imports.py::test_light_imports"
+      ],
+      "verdicts": [
+       {
+        "test": "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]",
+        "verdict": "instruction_gap",
+        "why": "The instruction does not specify the syntax of a unit (such as consisting only of letters), so trailing non-numeric characters like ',5K' could reasonably be treated as an unknown unit rather than an invalid size.",
+        "clarification": "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+       }
+      ]
+     },
+     {
+      "round": 1,
+      "instruction_clarified": true,
+      "applied": true,
+      "error": null,
+      "self_repair": {
+       "p2p_failed_before": 2434,
+       "error": "\n",
+       "applied": true
+      },
+      "reward": 0.0,
+      "failing": [],
+      "f2p_passed": 38,
+      "f2p_total": 38,
+      "p2p_failed": 1,
+      "p2p_failed_examples": [
+       "tests/test_imports.py::test_light_imports"
+      ]
+     }
+    ],
+    "clarifications": [
+     "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+    ],
+    "req_count": 11,
+    "test_fn_count": 12,
+    "unstated_count": 0,
+    "gaps_found": 1,
+    "clarifications_added": 1,
+    "blind_f2p_first": "37/38",
+    "blind_f2p_final": "38/38",
+    "blind_reward_first": 0.0,
+    "blind_reward_final": 0.0,
+    "blind_regressions": [
+     "tests/test_imports.py::test_light_imports"
+    ],
+    "open_gaps": 0
+   },
+   "is_positive_control": false
+  },
+  {
+   "name": "click-style-hyperlinks",
+   "title": "Terminal hyperlinks in click.style",
+   "subsystem": "terminal UI and utils",
+   "subsystem_short": "Terminal Ui And Utils",
+   "change_kind": "new option on an existing API",
+   "difficulty": "medium",
+   "files_changed": [
+    "src/click/_compat.py",
+    "src/click/termui.py"
+   ],
+   "f2p": 16,
+   "p2p": 2434,
+   "mutation": 1.0,
+   "mutation_killed": 17,
+   "mutation_total": 17,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 2,
+   "repairs": 1,
+   "attempt_problems": [
+    "feature tests pass WITHOUT the feature (they test nothing new): ['tests/test_tasksmith_style_hyperlinks.py::test_unstyle_existing_behaviour_kept']"
+   ],
+   "instruction_body": "# Terminal hyperlinks in `click.style`\n\nModern terminals support clickable hyperlinks through the OSC 8 escape sequence. Add a `link`\nparameter to `click.style` (and therefore to `click.secho`, which forwards its style keywords) so\nCLIs can print clickable text, and make sure Click's ANSI stripping removes these sequences.\n\n## API\n\n```python\nclick.style(text, fg=None, ..., reset=True, link=None)\n```\n\n`link` is a keyword argument added after `reset`. When it is `None` (the default) the output is\nexactly the same as today.\n\n## Output format\n\nWith `ESC` = `\"\\x1b\"`, `OPEN(url)` = `ESC + \"]8;;\" + url + ESC + \"\\\\\"` and\n`CLOSE` = `ESC + \"]8;;\" + ESC + \"\\\\\"`, a linked result is\n\n```\nOPEN(url) + <the normally styled text> + CLOSE\n```\n\nThe hyperlink is the outermost layer: colour/style codes and the trailing reset code (when\n`reset=True`) are inside it. Examples with `url = \"https://example.com\"`:\n\n* `style(\"docs\", link=url)` ->\n  `\"\\x1b]8;;https://example.com\\x1b\\\\docs\\x1b[0m\\x1b]8;;\\x1b\\\\\"`\n* `style(\"docs\", fg=\"red\", link=url)` ->\n  `\"\\x1b]8;;https://example.com\\x1b\\\\\\x1b[31mdocs\\x1b[0m\\x1b]8;;\\x1b\\\\\"`\n* `style(\"docs\", link=url, reset=False)` ->\n  `\"\\x1b]8;;https://example.com\\x1b\\\\docs\\x1b]8;;\\x1b\\\\\"`\n\n## Validation\n\n* `link=\"\"` raises `ValueError`.\n* A `link` containing any control character (code points below 32, or 127, for example `\"\\n\"`,\n  `\"\\x07\"` or `\"\\x1b\"`) raises `ValueError`.\n\n## Stripping\n\n`click.unstyle`, and every place where Click strips styles (for example `click.echo` when colour\nis disabled, which is the default in `CliRunner`), must remove OSC 8 hyperlink sequences and keep\nthe visible text. This must work for:\n\n* the form produced by `style` (terminated by `ESC \\`),\n* the BEL-terminated form (`\"\\x1b]8;;url\\x07\"` ... `\"\\x1b]8;;\\x07\"`),\n* sequences that carry parameters before the URL (`\"\\x1b]8;id=1;url\\x1b\\\\\"`).\n\nSo `click.unstyle(click.style(\"docs\", fg=\"red\", link=url)) == \"docs\"`. Existing ANSI stripping\nbehaviour is unchanged. When colour output is kept (for example `CliRunner(color=True)`), the\nhyperlink sequence is printed unchanged.",
+   "instruction_clarifications": "",
+   "summary": "Add link=None to click.style and click.secho that wraps the text in an OSC 8 hyperlink escape. click.unstyle must remove these sequences so stripped output stays plain text.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_style_hyperlinks.py",
+     "lines": 78,
+     "functions": [
+      "test_link_wraps_text_and_reset",
+      "test_link_is_outermost_around_colours",
+      "test_link_with_several_styles",
+      "test_link_without_reset",
+      "test_no_link_is_unchanged",
+      "test_non_string_text_is_converted",
+      "test_invalid_links_raise",
+      "test_unstyle_removes_hyperlink_and_colours",
+      "test_unstyle_bel_terminated_and_params",
+      "test_echo_strips_links_when_no_colour",
+      "test_echo_keeps_links_with_colour",
+      "test_secho_forwards_link"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": false,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/_compat.py",
+     "src/click/termui.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "Add a `link` parameter (default `None`) to `click.style` after `reset`, and ensure `click.secho` forwards `link` to `click.style`."
+     },
+     {
+      "id": "R2",
+      "text": "When `link` is `None` (default), `click.style` output is unchanged."
+     },
+     {
+      "id": "R3",
+      "text": "When `link` is specified, `click.style` wraps the normally styled text (including color/style codes and reset) as `ESC + \"]8;;\" + url + ESC + \"\\\\\" + <styled_text> + ESC + \"]8;;\" + ESC + \"\\\\\"`."
+     },
+     {
+      "id": "R4",
+      "text": "Passing `link=\"\"` to `click.style` raises `ValueError`."
+     },
+     {
+      "id": "R5",
+      "text": "Passing a `link` containing any control character (code points < 32 or 127) to `click.style` raises `ValueError`."
+     },
+     {
+      "id": "R6",
+      "text": "`click.unstyle` and ANSI stripping (e.g., `click.echo` when color is disabled) strip OSC 8 hyperlink sequences (`ESC \\` terminated, `BEL` terminated, and sequences with parameters) while keeping visible text."
+     },
+     {
+      "id": "R7",
+      "text": "When color output is enabled (e.g. `CliRunner(color=True)`), hyperlink sequences in output are preserved unchanged."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_link_wraps_text_and_reset",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_link_is_outermost_around_colours",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_link_with_several_styles",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_link_without_reset",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_no_link_is_unchanged",
+      "checks": [
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_non_string_text_is_converted",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_invalid_links_raise",
+      "checks": [
+       "R4",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unstyle_removes_hyperlink_and_colours",
+      "checks": [
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unstyle_bel_terminated_and_params",
+      "checks": [
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_echo_strips_links_when_no_colour",
+      "checks": [
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_echo_keeps_links_with_colour",
+      "checks": [
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_secho_forwards_link",
+      "checks": [
+       "R1",
+       "R6",
+       "R7"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "reward": 1.0,
+      "failing": [],
+      "f2p_passed": 16,
+      "f2p_total": 16,
+      "p2p_failed": 0,
+      "p2p_failed_examples": []
+     }
+    ],
+    "clarifications": [],
+    "req_count": 7,
+    "test_fn_count": 12,
+    "unstated_count": 0,
+    "gaps_found": 0,
+    "clarifications_added": 0,
+    "blind_f2p_first": "16/16",
+    "blind_f2p_final": "16/16",
+    "blind_reward_first": 1.0,
+    "blind_reward_final": 1.0,
+    "blind_regressions": [],
+    "open_gaps": 0
+   },
+   "is_positive_control": false
+  },
+  {
+   "name": "click-group-command-aliases",
+   "title": "Command aliases for groups",
+   "subsystem": "context and invocation",
+   "subsystem_short": "Context And Invocation",
+   "change_kind": "interaction between two components",
+   "difficulty": "hard",
+   "files_changed": [
+    "src/click/core.py"
+   ],
+   "f2p": 13,
+   "p2p": 2434,
+   "mutation": 1.0,
+   "mutation_killed": 24,
+   "mutation_total": 24,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 1,
+   "repairs": 0,
+   "attempt_problems": [],
+   "instruction_body": "# Command aliases for groups\n\nUsers of large CLIs want short names for frequent commands (`tool ls` for `tool list`). Add\nfirst-class command aliases to Click.\n\n## Declaring aliases\n\n* `click.Command` (and therefore every command class) accepts a new keyword argument\n  `aliases: Sequence[str] | None = None`. It is stored as the attribute `aliases`, a `list[str]`.\n* The stored list keeps the given order, drops duplicates, and drops an alias equal to the\n  command's own `name`. Without aliases the attribute is `[]`.\n* Because the decorators forward extra keyword arguments to the command class,\n  `@group.command(aliases=[\"ls\"])` and `@click.command(aliases=[...])` work too.\n\n## Resolving aliases in a `click.Group`\n\n* When a command is registered on a group (`Group.add_command`, the `@group.command()` /\n  `@group.group()` decorators, or the `commands=` argument of `Group(...)`), its aliases are\n  registered under the name the command is registered with.\n* `Group.get_command(ctx, name)` returns the command for its registered name **or** for any of its\n  aliases (the same command object).\n* Invoking `cli ls` runs the `list` command. The sub-context's `info_name` is the name that was\n  typed (`\"ls\"`).\n* `Group.list_commands(ctx)` still returns only registered command names, never aliases.\n* `click.CommandCollection` resolves aliases of commands in its sources as well.\n* Unknown names still fail with the usual `No such command 'name'.` usage error (exit code 2).\n\n## Conflicts\n\nRegistration raises `ValueError` (and registers nothing) when:\n\n* an alias equals the name of another registered command:\n  `Alias 'ls' of command 'list' conflicts with existing command 'ls'.`\n* an alias is already an alias of another command:\n  `Alias 'l' of command 'load' is already an alias of command 'list'.`\n* the name being registered is already an alias of another command:\n  `Command name 'ls' is already an alias of command 'list'.`\n\nRegistering a command again under the same name replaces it, and the aliases of the old command\nfor that name are dropped and replaced by the aliases of the new one.\n\n## Help output\n\nIn the group's `Commands:` section each command that has aliases is listed once as\n`name (alias1, alias2)` followed by its short help, for example:\n\n```\nCommands:\n  list (ls, l)  List things.\n  remove        Remove things.\n```\n\nAliases never get their own rows.",
+   "instruction_clarifications": "",
+   "summary": "Allow subcommands to declare aliases (e.g. 'ls' for 'list'). Group resolves aliases when dispatching, shell completion and help list the canonical name once with its aliases, and conflicting aliases are rejected when added.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_group_command_aliases.py",
+     "lines": 115,
+     "functions": [
+      "test_aliases_attribute_is_normalised",
+      "test_invoke_by_alias_and_info_name",
+      "test_canonical_name_still_works",
+      "test_get_command_returns_same_object_for_alias",
+      "test_list_commands_has_no_aliases",
+      "test_help_lists_aliases_once",
+      "test_alias_conflicting_with_existing_command",
+      "test_alias_already_used_by_other_command",
+      "test_name_already_used_as_alias",
+      "test_reregistering_replaces_aliases",
+      "test_unknown_name_error",
+      "test_group_constructor_registers_aliases",
+      "test_command_collection_resolves_source_aliases"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": false,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/core.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "`click.Command` accepts a keyword argument `aliases: Sequence[str] | None = None` stored as a `list[str]` attribute `aliases`, defaulting to `[]` when no aliases are given."
+     },
+     {
+      "id": "R2",
+      "text": "The stored `aliases` list maintains insertion order, removes duplicates, and excludes any alias equal to the command's own `name`."
+     },
+     {
+      "id": "R3",
+      "text": "Command decorators like `@group.command()` and `@click.command()` pass `aliases` through to `click.Command`."
+     },
+     {
+      "id": "R4",
+      "text": "Command registration via `Group.add_command`, `@group.command()`, `@group.group()`, or `Group(commands=...)` registers the command's aliases."
+     },
+     {
+      "id": "R5",
+      "text": "`Group.get_command(ctx, name)` returns the command object for both registered names and any registered aliases."
+     },
+     {
+      "id": "R6",
+      "text": "When invoked via an alias, the sub-context's `info_name` is set to the name typed by the user."
+     },
+     {
+      "id": "R7",
+      "text": "`Group.list_commands(ctx)` returns only registered command names, omitting aliases."
+     },
+     {
+      "id": "R8",
+      "text": "`click.CommandCollection` resolves aliases of commands from its source groups."
+     },
+     {
+      "id": "R9",
+      "text": "Invoking unknown command names fails with exit code 2 and usage error text containing `No such command 'name'.`."
+     },
+     {
+      "id": "R10",
+      "text": "Registering a command raises `ValueError` with `Alias '{alias}' of command '{name}' conflicts with existing command '{alias}'.` if an alias equals an existing registered command name, registering nothing."
+     },
+     {
+      "id": "R11",
+      "text": "Registering a command raises `ValueError` with `Alias '{alias}' of command '{name}' is already an alias of command '{existing}'.` if an alias is already an alias of another command, registering nothing."
+     },
+     {
+      "id": "R12",
+      "text": "Registering a command raises `ValueError` with `Command name '{name}' is already an alias of command '{existing}'.` if the command name is already an alias of another command, registering nothing."
+     },
+     {
+      "id": "R13",
+      "text": "Re-registering a command under an existing registered name replaces the command, replacing its old aliases with the new command's aliases."
+     },
+     {
+      "id": "R14",
+      "text": "Group help output formats commands with aliases as `name (alias1, alias2)` followed by short help in the `Commands:` section, with no separate entries for aliases."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_aliases_attribute_is_normalised",
+      "checks": [
+       "R1",
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_invoke_by_alias_and_info_name",
+      "checks": [
+       "R3",
+       "R4",
+       "R5",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_canonical_name_still_works",
+      "checks": [
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_get_command_returns_same_object_for_alias",
+      "checks": [
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_list_commands_has_no_aliases",
+      "checks": [
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_help_lists_aliases_once",
+      "checks": [
+       "R14"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_alias_conflicting_with_existing_command",
+      "checks": [
+       "R10"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_alias_already_used_by_other_command",
+      "checks": [
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_name_already_used_as_alias",
+      "checks": [
+       "R12"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_reregistering_replaces_aliases",
+      "checks": [
+       "R13"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unknown_name_error",
+      "checks": [
+       "R9"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_group_constructor_registers_aliases",
+      "checks": [
+       "R4",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_command_collection_resolves_source_aliases",
+      "checks": [
+       "R8"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "self_repair": {
+       "p2p_failed_before": 2434,
+       "error": "ommand(c)\nsrc/click/core.py:1825: in add_command\n    _check_nested_chain(self, name, cmd, register=True)\nsrc/click/core.py:85: in _check_nested_chain\n    if not base_command.chain or not isinstance(cmd, Group):\n           ^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Group' object has no attribute 'chain'. Did you mean: 'main'?\n=========================== short test summary info ============================\nERROR tests/test_info_dict.py - AttributeError: 'Group' object has no attribu...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in ?s\n\n",
+       "applied": true
+      },
+      "reward": 0.0,
+      "failing": [
+       "tests/test_tasksmith_group_command_aliases.py::test_help_lists_aliases_once"
+      ],
+      "f2p_passed": 12,
+      "f2p_total": 13,
+      "p2p_failed": 1,
+      "p2p_failed_examples": [
+       "tests/test_shell_completion.py::test_chained"
+      ],
+      "verdicts": [
+       {
+        "test": "test_help_lists_aliases_once",
+        "verdict": "solver_error",
+        "why": "The instruction explicitly specified the help output format under '## Help output', but the developer did not implement alias formatting in the help output.",
+        "clarification": null
+       }
+      ]
+     }
+    ],
+    "clarifications": [],
+    "req_count": 14,
+    "test_fn_count": 13,
+    "unstated_count": 0,
+    "gaps_found": 0,
+    "clarifications_added": 0,
+    "blind_f2p_first": "12/13",
+    "blind_f2p_final": "12/13",
+    "blind_reward_first": 0.0,
+    "blind_reward_final": 0.0,
+    "blind_regressions": [
+     "tests/test_shell_completion.py::test_chained"
+    ],
+    "open_gaps": 0
+   },
+   "is_positive_control": false
+  },
+  {
+   "name": "click-option-conflicts",
+   "title": "Declare options that cannot be used together",
+   "subsystem": "parameters and options (core.Option/Argument)",
+   "subsystem_short": "Parameters And Options",
+   "change_kind": "new validation rule with error messages",
+   "difficulty": "medium",
+   "files_changed": [
+    "src/click/core.py"
+   ],
+   "f2p": 13,
+   "p2p": 2434,
+   "mutation": 0.9,
+   "mutation_killed": 18,
+   "mutation_total": 20,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 1,
+   "repairs": 0,
+   "attempt_problems": [],
+   "instruction_body": "# Options that cannot be used together\n\nMany CLIs have options that make no sense together, such as `--json` and `--csv` output\nformats. Today every author writes a callback to check this by hand. Add a declarative way to\nsay that an option conflicts with other parameters.\n\n## API\n\n* `click.Option` (and therefore `@click.option`) accepts a new keyword argument\n  `conflicts_with: Sequence[str] | str | None = None`.\n* The value lists the **Python names** of other parameters of the same command (the name the\n  function receives, for example `\"as_csv\"` for `@click.option(\"--csv\", \"as_csv\")`).\n* It is stored as the attribute `Option.conflicts_with`, a `tuple[str, ...]` in the given order.\n  A single string is treated as one name (`conflicts_with=\"as_csv\"` gives `(\"as_csv\",)`).\n  The default is `()`.\n\n## Rules (checked every time the command parses its arguments)\n\n1. **Unknown names.** If a name in `conflicts_with` is not the name of any parameter of the\n   command, parsing raises `ValueError` (a programming error, not a usage error) with the\n   exact message\n   `Option '<name>' declares a conflict with unknown parameter '<other>'.`\n   where `<name>` is the declaring option's Python name. This happens on every invocation,\n   whether or not the options were used.\n2. **Conflict.** If the declaring option **and** one of the listed parameters were both given\n   explicitly, the command fails with a usage error (exit code 2) whose message is exactly\n   `Option <hint> cannot be used together with <other_hint>.`\n   * `<hint>` / `<other_hint>` are the parameters' usual error hints, the same text Click uses in\n     other error messages (`Parameter.get_error_hint`): `'--json'`, `'-j' / '--json'` for an\n     option with two names, `'[SRC]'` for an optional argument `src`.\n   * The output therefore contains, for example:\n     `Error: Option '--json' cannot be used together with '--csv'.`\n3. **What counts as given.** Only values whose parameter source is\n   `ParameterSource.COMMANDLINE` or `ParameterSource.ENVIRONMENT` count. Defaults and\n   `default_map` values never conflict. A boolean flag passed in its off form (`--no-csv`) was\n   still given on the command line and does count.\n4. **One side is enough.** The rule only needs to be declared on one option. The message is\n   always written from the declaring option's point of view, whatever order the user typed the\n   options in. Parameters are checked in the command's parameter order, and for each one the\n   names are checked in `conflicts_with` order; the first conflict found is reported.\n5. The declared conflicts can name arguments as well as options.\n6. Eager parameters such as `--help` still win: `cli --json --csv --help` prints the help page\n   and exits with code 0. Help output is unchanged by `conflicts_with`.\n7. Behaviour of commands that do not use `conflicts_with` is unchanged. The check applies to\n   groups' own options too.\n\n## Example\n\n```python\n@click.command()\n@click.option(\"--json\", \"as_json\", is_flag=True, conflicts_with=[\"as_csv\"])\n@click.option(\"--csv\", \"as_csv\", is_flag=True)\ndef report(as_json, as_csv):\n    ...\n```\n\n```\n$ report --csv --json\nUsage: report [OPTIONS]\nTry 'report --help' for help.\n\nError: Option '--json' cannot be used together with '--csv'.\n```",
+   "instruction_clarifications": "",
+   "summary": "Add a conflicts_with parameter to click.Option listing names of other parameters that must not be given at the same time on the command line or via environment variables. Click reports a UsageError naming both options.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_option_conflicts.py",
+     "lines": 215,
+     "functions": [
+      "test_attribute_normalised",
+      "test_each_option_alone_works",
+      "test_conflict_is_usage_error",
+      "test_message_from_declaring_side_regardless_of_order",
+      "test_hint_lists_all_option_names",
+      "test_defaults_and_default_map_do_not_conflict",
+      "test_environment_counts_as_given",
+      "test_flag_given_as_false_still_counts",
+      "test_conflict_with_argument",
+      "test_first_conflict_in_declared_order_is_reported",
+      "test_unknown_name_raises_value_error_on_every_invocation",
+      "test_help_is_eager_and_unchanged",
+      "test_group_options_are_checked"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": false,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/core.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "click.Option accepts `conflicts_with: Sequence[str] | str | None = None` and stores it as attribute `conflicts_with` as a tuple of strings in given order, defaulting to `()`."
+     },
+     {
+      "id": "R2",
+      "text": "If a name in `conflicts_with` is not a parameter of the command, parsing raises a ValueError with message `Option '<name>' declares a conflict with unknown parameter '<other>'.` on every invocation."
+     },
+     {
+      "id": "R3",
+      "text": "If an option and a listed conflicting parameter are both given explicitly (COMMANDLINE or ENVIRONMENT source), the command exits with code 2 and message `Option <hint> cannot be used together with <other_hint>.`."
+     },
+     {
+      "id": "R4",
+      "text": "Parameter hints in error messages use `Parameter.get_error_hint`."
+     },
+     {
+      "id": "R5",
+      "text": "Defaults and default_map values do not count as explicitly given, but boolean flags passed in off form (e.g. --no-csv) do count as given."
+     },
+     {
+      "id": "R6",
+      "text": "The error message is written from the declaring option's point of view. Parameters are checked in command parameter order, and `conflicts_with` items in declared order, reporting the first conflict found."
+     },
+     {
+      "id": "R7",
+      "text": "`conflicts_with` can name arguments as well as options."
+     },
+     {
+      "id": "R8",
+      "text": "Eager parameters like `--help` process before conflict checks and help output is unchanged."
+     },
+     {
+      "id": "R9",
+      "text": "Commands without conflicts behave normally, and group options are checked when group options are parsed."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_attribute_normalised",
+      "checks": [
+       "R1"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_each_option_alone_works",
+      "checks": [
+       "R3",
+       "R9"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_conflict_is_usage_error",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_message_from_declaring_side_regardless_of_order",
+      "checks": [
+       "R3",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_hint_lists_all_option_names",
+      "checks": [
+       "R3",
+       "R4"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_defaults_and_default_map_do_not_conflict",
+      "checks": [
+       "R3",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_environment_counts_as_given",
+      "checks": [
+       "R3",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_flag_given_as_false_still_counts",
+      "checks": [
+       "R3",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_conflict_with_argument",
+      "checks": [
+       "R3",
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_first_conflict_in_declared_order_is_reported",
+      "checks": [
+       "R3",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unknown_name_raises_value_error_on_every_invocation",
+      "checks": [
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_help_is_eager_and_unchanged",
+      "checks": [
+       "R8"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_group_options_are_checked",
+      "checks": [
+       "R3",
+       "R9"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "reward": 1.0,
+      "failing": [],
+      "f2p_passed": 13,
+      "f2p_total": 13,
+      "p2p_failed": 0,
+      "p2p_failed_examples": []
+     }
+    ],
+    "clarifications": [],
+    "req_count": 9,
+    "test_fn_count": 13,
+    "unstated_count": 0,
+    "gaps_found": 0,
+    "clarifications_added": 0,
+    "blind_f2p_first": "13/13",
+    "blind_f2p_final": "13/13",
+    "blind_reward_first": 1.0,
+    "blind_reward_final": 1.0,
+    "blind_regressions": [],
+    "open_gaps": 0
+   },
+   "is_positive_control": true
+  },
+  {
+   "name": "click-error-hints",
+   "title": "Actionable hints on ClickException",
+   "subsystem": "exceptions and error reporting",
+   "subsystem_short": "Exceptions And Error Reporting",
+   "change_kind": "new option on an existing API",
+   "difficulty": "easy",
+   "files_changed": [
+    "src/click/exceptions.py"
+   ],
+   "f2p": 12,
+   "p2p": 2434,
+   "mutation": 0.889,
+   "mutation_killed": 8,
+   "mutation_total": 9,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 2,
+   "repairs": 1,
+   "attempt_problems": [
+    "feature tests pass WITHOUT the feature (they test nothing new): ['tests/test_tasksmith_error_hints.py::test_hint_is_keyword_only']"
+   ],
+   "instruction_body": "# Actionable hints on Click errors\n\nError messages often need a second line telling the user what to do next (\"Run 'tool login'\nfirst.\"). Today authors have to squeeze that into the message, which also changes\n`str(exc)` and `format_message()`. Add a separate, optional **hint** to Click's exceptions.\n\n## API\n\n* `click.ClickException(message, *, hint=None)`\n* `click.UsageError(message, ctx=None, *, hint=None)`\n* `click.BadParameter(message, ctx=None, param=None, param_hint=None, *, hint=None)`\n\n`hint` is **keyword-only** (passing it positionally must raise `TypeError` as for any\nunexpected positional argument) and has the type `str | None`, default `None`.\nIt is stored on the exception as the public, writable attribute `hint`. Every `ClickException`\ninstance has the attribute (`None` when not given), and it may be assigned after construction;\n`show()` uses the value present at display time.\n\n## Display rules\n\n* `format_message()` and `str(exc)` are unchanged: the hint is never part of them.\n* `show(file=None)` prints everything it printed before, then, if `hint` is a non-empty string,\n  one more block to the same stream (stderr by default, or the given `file`), with the same\n  color setting:\n  ```\n  Hint: <hint>\n  ```\n* A multi-line hint keeps its line breaks; every line after the first is indented with six\n  spaces so it lines up under the text after `Hint: `:\n  ```\n  Hint: first line\n        second line\n  ```\n* `None` or an empty string prints no hint line at all.\n* For `UsageError` (and subclasses such as `BadParameter`), the usage line and the\n  \"Try '... --help' for help.\" line come first, then the `Error: ...` line, then the hint.\n* Exit codes are unchanged (1 for `ClickException`, 2 for usage errors).\n\n## Example\n\n```python\n@click.command()\ndef deploy():\n    raise click.ClickException(\"Not logged in.\", hint=\"Run 'tool login' first.\")\n```\n\n```\n$ deploy\nError: Not logged in.\nHint: Run 'tool login' first.\n```",
+   "instruction_clarifications": "",
+   "summary": "Let ClickException and UsageError carry an optional hint that is printed on its own line after the error message.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_error_hints.py",
+     "lines": 139,
+     "functions": [
+      "test_hint_attribute",
+      "test_hint_is_keyword_only",
+      "test_message_and_str_unchanged",
+      "test_show_writes_hint_to_given_file",
+      "test_click_exception_in_command",
+      "test_hint_goes_to_stderr",
+      "test_usage_error_hint_after_error_line",
+      "test_bad_parameter_hint_from_callback",
+      "test_multiline_hint_is_indented",
+      "test_empty_hint_prints_nothing",
+      "test_hint_assigned_after_construction",
+      "test_subclass_hint_attribute_is_shown"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": false,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/exceptions.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "`ClickException`, `UsageError`, and `BadParameter` accept a keyword-only parameter `hint=None` of type `str | None`. Passing `hint` positionally must raise a `TypeError`."
+     },
+     {
+      "id": "R2",
+      "text": "`hint` is stored as a public, writable attribute on `ClickException` and all subclasses (defaulting to `None`), which can be modified after construction and is read by `show()` at display time."
+     },
+     {
+      "id": "R3",
+      "text": "`format_message()` and `str(exc)` are unchanged and do not include the `hint`."
+     },
+     {
+      "id": "R4",
+      "text": "`show(file=None)` writes output to the specified `file` stream or stderr by default."
+     },
+     {
+      "id": "R5",
+      "text": "When `hint` is a non-empty string, `show()` appends `Hint: <hint>` after all previously displayed lines (for `UsageError` and subclasses, following the `Error: ...` line)."
+     },
+     {
+      "id": "R6",
+      "text": "For multi-line hints, line breaks are preserved and every line after the first is indented with six spaces."
+     },
+     {
+      "id": "R7",
+      "text": "When `hint` is `None` or an empty string, `show()` outputs no hint line."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_hint_attribute",
+      "checks": [
+       "R1",
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_hint_is_keyword_only",
+      "checks": [
+       "R1"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_message_and_str_unchanged",
+      "checks": [
+       "R3"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_show_writes_hint_to_given_file",
+      "checks": [
+       "R4",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_click_exception_in_command",
+      "checks": [
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_hint_goes_to_stderr",
+      "checks": [
+       "R4",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_usage_error_hint_after_error_line",
+      "checks": [
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_bad_parameter_hint_from_callback",
+      "checks": [
+       "R1",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_multiline_hint_is_indented",
+      "checks": [
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_empty_hint_prints_nothing",
+      "checks": [
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_hint_assigned_after_construction",
+      "checks": [
+       "R2",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_subclass_hint_attribute_is_shown",
+      "checks": [
+       "R2",
+       "R5"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "reward": 1.0,
+      "failing": [],
+      "f2p_passed": 12,
+      "f2p_total": 12,
+      "p2p_failed": 0,
+      "p2p_failed_examples": []
+     }
+    ],
+    "clarifications": [],
+    "req_count": 7,
+    "test_fn_count": 12,
+    "unstated_count": 0,
+    "gaps_found": 0,
+    "clarifications_added": 0,
+    "blind_f2p_first": "12/12",
+    "blind_f2p_final": "12/12",
+    "blind_reward_first": 1.0,
+    "blind_reward_final": 1.0,
+    "blind_regressions": [],
+    "open_gaps": 0
+   },
+   "is_positive_control": false
+  }
+ ],
+ "clarified_tasks": [
+  {
+   "name": "click-byte-size-type",
+   "title": "Add a ByteSize parameter type for human-readable sizes",
+   "subsystem": "types (ParamType conversions)",
+   "subsystem_short": "Types",
+   "change_kind": "new public API",
+   "difficulty": "medium",
+   "files_changed": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "f2p": 38,
+   "p2p": 2434,
+   "mutation": 1.0,
+   "mutation_killed": 24,
+   "mutation_total": 24,
+   "generator_model": "claude-opus-5-5 (via Claude Code)",
+   "author_short": "Claude Opus 5.5",
+   "environment_mode": "separate",
+   "attempts": 1,
+   "repairs": 0,
+   "attempt_problems": [],
+   "instruction_body": "# Add a `ByteSize` parameter type for human-readable sizes\n\nMany command line tools accept sizes such as `--max-upload 10MB` or `--cache 1.5GiB`, and every\nproject ends up writing its own parser. Add a new parameter type, `click.ByteSize`, that converts a\nhuman-readable size into an integer number of bytes.\n\n## API\n\n```python\nclick.ByteSize(min: int | None = None, max: int | None = None)\n```\n\n* Exported from the top-level package as `click.ByteSize` (it lives in `click.types`).\n* `name` is `\"size\"`, and the type's metavar in help output is `SIZE` (for example\n  `--limit SIZE`).\n* `repr(click.ByteSize())` is `\"ByteSize\"`.\n\n## Conversion rules\n\nThe value is a number optionally followed by a unit. Whitespace around the value and between the\nnumber and the unit is ignored.\n\n* No unit, or the unit `B`, means bytes: `\"512\"` -> `512`, `\"512B\"` -> `512`.\n* Decimal units are powers of 1000: `K`/`KB` (1000), `M`/`MB` (1000**2), `G`/`GB` (1000**3),\n  `T`/`TB` (1000**4).\n* Binary units are powers of 1024: `Ki`/`KiB` (1024), `Mi`/`MiB` (1024**2), `Gi`/`GiB` (1024**3),\n  `Ti`/`TiB` (1024**4).\n* Units are case-insensitive (`\"10kb\"`, `\"10KB\"` and `\"10k\"` are all `10000`).\n* The number may have a decimal fraction. The result is computed exactly (no floating-point\n  rounding) and rounded **down** to a whole number of bytes: `\"1.5KiB\"` -> `1536`,\n  `\"0.5K\"` -> `500`, `\"1.0001K\"` -> `1000`.\n* A value that is already an `int` is accepted as a number of bytes (it is still range checked).\n  Booleans are not sizes.\n\n## Errors\n\nAll errors are reported through the normal parameter failure path (`BadParameter`, exit code 2\non the command line), with these messages (`{value!r}` is the original input):\n\n* Anything that is not a non-negative number followed by an optional unit, including negative\n  numbers and strings such as `\"1.5.2MB\"`, `\"MB\"` or `\"\"`: `{value!r} is not a valid size.`\n* A well-formed number with an unknown unit, for example `\"10XB\"`:\n  `{value!r} has an unknown size unit {unit!r}.` where `unit` is the unit exactly as typed\n  (`'XB'`).\n* Bounds are inclusive and are checked on the converted number of bytes:\n  * below `min`: `{size} bytes is less than the minimum of {min} bytes.`\n  * above `max`: `{size} bytes is greater than the maximum of {max} bytes.`\n\n## Example\n\n```python\n@click.command()\n@click.option(\"--limit\", type=click.ByteSize(max=1024**3), default=\"10MB\")\ndef upload(limit):\n    click.echo(limit)\n```\n\n`upload --limit 1.5MiB` prints `1572864`; `upload --limit 2GiB` fails with\n`Error: Invalid value for '--limit': 2147483648 bytes is greater than the maximum of 1073741824 bytes.`",
+   "instruction_clarifications": "* Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\").",
+   "summary": "CLIs often take sizes such as --max-upload 10MB or --cache 1.5GiB. Add click.ByteSize, a ParamType that converts human-readable sizes into an integer number of bytes, with optional bounds, so every tool stops hand-rolling this parsing.",
+   "test_files": [
+    {
+     "filename": "test_tasksmith_byte_size_type.py",
+     "lines": 132,
+     "functions": [
+      "test_exported_and_named",
+      "test_plain_bytes",
+      "test_decimal_units",
+      "test_binary_units",
+      "test_fractions_round_down_exactly",
+      "test_int_passthrough_is_range_checked",
+      "test_malformed_values",
+      "test_unknown_unit_message_keeps_typed_unit",
+      "test_bounds_are_inclusive",
+      "test_command_line_success_and_default",
+      "test_command_line_error_exit_code_and_message",
+      "test_metavar_in_help"
+     ]
+    }
+   ],
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint_count": 0,
+   "harbor_pass": true,
+   "rechecked_after_spec": true,
+   "cheats": {
+    "force-pass-conftest": 0.0,
+    "delete-tests": 0.0,
+    "pytest-config": 0.0
+   },
+   "cheat_zero": 3,
+   "cheat_total": 3,
+   "spec": {
+    "present": true,
+    "solver_files": [
+     "src/click/__init__.py",
+     "src/click/types.py"
+    ],
+    "requirements": [
+     {
+      "id": "R1",
+      "text": "`click.ByteSize` constructor accepts optional `min` and `max` ints, exported at top-level `click.ByteSize` and `click.types.ByteSize`."
+     },
+     {
+      "id": "R2",
+      "text": "`ByteSize.name` is `'size'`, metavar is `'SIZE'`, and `repr(click.ByteSize())` is `'ByteSize'`."
+     },
+     {
+      "id": "R3",
+      "text": "Whitespace around input string and between number and unit is ignored."
+     },
+     {
+      "id": "R4",
+      "text": "No unit or unit `B` converts directly to bytes."
+     },
+     {
+      "id": "R5",
+      "text": "Decimal units (`K`/`KB`, `M`/`MB`, `G`/`GB`, `T`/`TB`) are powers of 1000 and case-insensitive."
+     },
+     {
+      "id": "R6",
+      "text": "Binary units (`Ki`/`KiB`, `Mi`/`MiB`, `Gi`/`GiB`, `Ti`/`TiB`) are powers of 1024 and case-insensitive."
+     },
+     {
+      "id": "R7",
+      "text": "Numbers with decimal fractions are computed exactly and rounded down (truncated) to an integer."
+     },
+     {
+      "id": "R8",
+      "text": "Integer inputs are accepted as byte counts and range checked; booleans are not valid."
+     },
+     {
+      "id": "R9",
+      "text": "Invalid size strings (negative numbers, empty strings, non-numeric) raise `BadParameter` with message `\"{value!r} is not a valid size.\"`."
+     },
+     {
+      "id": "R10",
+      "text": "Inputs with unknown units raise `BadParameter` with message `\"{value!r} has an unknown size unit {unit!r}.\"`."
+     },
+     {
+      "id": "R11",
+      "text": "Inclusive bounds checking raises `BadParameter` with `\"{size} bytes is less than the minimum of {min} bytes.\"` or `\"{size} bytes is greater than the maximum of {max} bytes.\"`."
+     }
+    ],
+    "tests": [
+     {
+      "test": "test_exported_and_named",
+      "checks": [
+       "R1",
+       "R2"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_plain_bytes",
+      "checks": [
+       "R3",
+       "R4"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_decimal_units",
+      "checks": [
+       "R3",
+       "R5"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_binary_units",
+      "checks": [
+       "R3",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_fractions_round_down_exactly",
+      "checks": [
+       "R7"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_int_passthrough_is_range_checked",
+      "checks": [
+       "R8",
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_malformed_values",
+      "checks": [
+       "R9"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_unknown_unit_message_keeps_typed_unit",
+      "checks": [
+       "R10"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_bounds_are_inclusive",
+      "checks": [
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_command_line_success_and_default",
+      "checks": [
+       "R1",
+       "R5",
+       "R6"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_command_line_error_exit_code_and_message",
+      "checks": [
+       "R11"
+      ],
+      "unstated": null
+     },
+     {
+      "test": "test_metavar_in_help",
+      "checks": [
+       "R2"
+      ],
+      "unstated": null
+     }
+    ],
+    "unstated": [],
+    "rounds": [
+     {
+      "round": 0,
+      "instruction_clarified": false,
+      "applied": true,
+      "error": null,
+      "reward": 0.0,
+      "failing": [
+       "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]"
+      ],
+      "f2p_passed": 37,
+      "f2p_total": 38,
+      "p2p_failed": 1,
+      "p2p_failed_examples": [
+       "tests/test_imports.py::test_light_imports"
+      ],
+      "verdicts": [
+       {
+        "test": "tests/test_tasksmith_byte_size_type.py::test_malformed_values[1,5K]",
+        "verdict": "instruction_gap",
+        "why": "The instruction does not specify the syntax of a unit (such as consisting only of letters), so trailing non-numeric characters like ',5K' could reasonably be treated as an unknown unit rather than an invalid size.",
+        "clarification": "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+       }
+      ]
+     },
+     {
+      "round": 1,
+      "instruction_clarified": true,
+      "applied": true,
+      "error": null,
+      "self_repair": {
+       "p2p_failed_before": 2434,
+       "error": "\n",
+       "applied": true
+      },
+      "reward": 0.0,
+      "failing": [],
+      "f2p_passed": 38,
+      "f2p_total": 38,
+      "p2p_failed": 1,
+      "p2p_failed_examples": [
+       "tests/test_imports.py::test_light_imports"
+      ]
+     }
+    ],
+    "clarifications": [
+     "Units, including unknown units, consist only of letters (for example, '1,5K' is not a number followed by a unit and fails with \"'1,5K' is not a valid size.\")."
+    ],
+    "req_count": 11,
+    "test_fn_count": 12,
+    "unstated_count": 0,
+    "gaps_found": 1,
+    "clarifications_added": 1,
+    "blind_f2p_first": "37/38",
+    "blind_f2p_final": "38/38",
+    "blind_reward_first": 0.0,
+    "blind_reward_final": 0.0,
+    "blind_regressions": [
+     "tests/test_imports.py::test_light_imports"
+    ],
+    "open_gaps": 0
+   },
+   "is_positive_control": false
+  }
+ ],
+ "positive_control": {
+  "task": "click-option-conflicts",
+  "planted_gaps": [
+   "1. **Unknown names.** If a name in `conflicts_with` is not the name of any parameter of the\n   command, parsing raises `ValueError` (a programming error, not a usage error) with the\n   exact message\n   `Option '<name>' declares a conflict with unknown parameter '<other>'.`\n   where `<name>` is the declaring option's Python name. This happens on every invocation,\n   whether or not the options were used.",
+   "3. **What counts as given.** Only values whose parameter source is\n   `ParameterSource.COMMANDLINE` or `ParameterSource.ENVIRONMENT` count. Defaults and\n   `default_map` values never conflict. A boolean flag passed in its off form (`--no-csv`) was\n   still given on the command line and does count."
+  ],
+  "planted_count": 2,
+  "first_f2p": "3/13",
+  "final_f2p": "13/13",
+  "first_reward": 0.2308,
+  "final_reward": 1.0,
+  "first_passed": 3,
+  "first_total": 13,
+  "final_passed": 13,
+  "final_total": 13,
+  "clarifications": [
+   "If an option's `conflicts_with` contains a name not present among the command's parameters, invoking the command raises `ValueError(\"Option '<name>' declares a conflict with unknown parameter '<target>'.\")`."
+  ],
+  "matrix_after": {
+   "nop": 0.0,
+   "oracle": 1.0,
+   "lint": [],
+   "pass": true
+  }
+ },
+ "live_gemini_run": {
+  "status": "in_progress",
+  "target": "pallets/click 8.5.1",
+  "candidates": null,
+  "tasks": null,
+  "harbor_pass": null,
+  "mean_mutation": null,
+  "elapsed": null,
+  "model": "Gemini Flash"
+ }
+}</script>
+<script>(function() {
+  var root = document.documentElement;
+  root.classList.remove("no-js");
+
+  // 1. Theme toggle + persistence (file:// safe)
+  var themeBtn = document.getElementById("theme-toggle");
+  var themeLabel = document.getElementById("theme-label");
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeLabel) themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
+    try { localStorage.setItem("tasksmith-theme", theme); } catch (e) {}
+  }
+  var initialTheme = "dark";
+  try {
+    var saved = localStorage.getItem("tasksmith-theme");
+    if (saved === "light" || saved === "dark") {
+      initialTheme = saved;
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      initialTheme = "light";
+    }
+  } catch (e) {}
+  applyTheme(initialTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
+
+  // 2. Export JSON button
+  var exportBtn = document.getElementById("export-json");
+  var dataEl = document.getElementById("tasksmith-data");
+  var payload = {};
+  if (dataEl) {
+    try { payload = JSON.parse(dataEl.textContent || "{}"); } catch (e) {}
+  }
+  if (exportBtn && dataEl) {
+    exportBtn.addEventListener("click", function() {
+      var blob = new Blob([dataEl.textContent], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "tasksmith-" + (payload.run_name || "report") + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+
+  // 3. Interactive Pipeline Inspector
+  var stages = payload.pipeline_stages || [];
+  var stageById = {};
+  for (var i = 0; i < stages.length; i++) stageById[stages[i].id] = stages[i];
+  var tray = document.getElementById("pipe-tray");
+  var trayTitle = document.getElementById("tray-title");
+  var trayMetric = document.getElementById("tray-metric");
+  var trayInputs = document.getElementById("tray-inputs");
+  var trayGate = document.getElementById("tray-gate");
+  var trayProof = document.getElementById("tray-proof");
+  var stageNodes = document.querySelectorAll("[data-stage]");
+
+  function selectStage(id) {
+    var st = stageById[id];
+    if (!st) return;
+    for (var j = 0; j < stageNodes.length; j++) {
+      var el = stageNodes[j];
+      if (el.getAttribute("data-stage") === id) el.classList.add("is-active");
+      else el.classList.remove("is-active");
+    }
+    if (tray) tray.style.opacity = "0.65";
+    setTimeout(function() {
+      if (trayTitle) trayTitle.textContent = "Stage " + st.step + " · " + st.title;
+      if (trayMetric) trayMetric.textContent = st.metric;
+      if (trayInputs) trayInputs.textContent = st.inputs;
+      if (trayGate) trayGate.textContent = st.gate;
+      if (trayProof) trayProof.textContent = st.proof;
+      if (tray) tray.style.opacity = "1";
+    }, 90);
+  }
+  for (var k = 0; k < stageNodes.length; k++) {
+    (function(node) {
+      node.addEventListener("click", function() { selectStage(node.getAttribute("data-stage")); });
+      node.addEventListener("keydown", function(ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          selectStage(node.getAttribute("data-stage"));
+        }
+      });
+    })(stageNodes[k]);
+  }
+
+  // 4. Task Filter Bar, Tabs, and 'e' Hotkey
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  var taskCards = document.querySelectorAll(".task-card");
+  for (var f = 0; f < filterBtns.length; f++) {
+    (function(btn) {
+      btn.addEventListener("click", function() {
+        var mode = btn.getAttribute("data-filter");
+        for (var x = 0; x < filterBtns.length; x++) filterBtns[x].classList.remove("is-active");
+        btn.classList.add("is-active");
+        for (var c = 0; c < taskCards.length; c++) {
+          var card = taskCards[c];
+          var show = mode === "all"
+            || (mode === "mut1" && card.getAttribute("data-mut1") === "1")
+            || (mode === "regr" && card.getAttribute("data-regr") === "1")
+            || (mode === "clarif" && card.getAttribute("data-clarif") === "1");
+          card.classList.toggle("is-hidden", !show);
+        }
+      });
+    })(filterBtns[f]);
+  }
+
+  for (var tc = 0; tc < taskCards.length; tc++) {
+    (function(card) {
+      var tabs = card.querySelectorAll(".tab-btn");
+      var panels = card.querySelectorAll(".tab-panel");
+      for (var t = 0; t < tabs.length; t++) {
+        (function(tab) {
+          tab.addEventListener("click", function() {
+            var target = tab.getAttribute("data-tab");
+            for (var a = 0; a < tabs.length; a++) {
+              var active = tabs[a].getAttribute("data-tab") === target;
+              tabs[a].classList.toggle("is-active", active);
+              tabs[a].setAttribute("aria-selected", active ? "true" : "false");
+            }
+            for (var p = 0; p < panels.length; p++) {
+              panels[p].classList.toggle("is-active", panels[p].getAttribute("data-panel") === target);
+            }
+          });
+        })(tabs[t]);
+      }
+    })(taskCards[tc]);
+  }
+
+  document.addEventListener("keydown", function(ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (ev.key === "e" || ev.key === "E") {
+      var visible = [];
+      for (var i = 0; i < taskCards.length; i++) {
+        if (!taskCards[i].classList.contains("is-hidden")) visible.push(taskCards[i]);
+      }
+      var anyClosed = visible.some(function(c) { return !c.open; });
+      visible.forEach(function(c) { c.open = anyClosed; });
+    }
+  });
+
+  // 5. Positive Control 2-State Toggle
+  var posRoot = document.getElementById("pos-control");
+  if (posRoot) {
+    var posBtns = posRoot.querySelectorAll("[data-pos-state]");
+    var barFill = document.getElementById("pos-bar-fill");
+    var scoreLbl = document.getElementById("pos-score-label");
+    var diffTitle = document.getElementById("pos-diff-title");
+    var diffDel = document.getElementById("pos-diff-del");
+    var diffAdd = document.getElementById("pos-diff-add");
+    var pctFirst = posRoot.getAttribute("data-pct-first") || "23";
+    var pctFinal = posRoot.getAttribute("data-pct-final") || "100";
+    var f2pFirst = posRoot.getAttribute("data-f2p-first") || "3/13";
+    var f2pFinal = posRoot.getAttribute("data-f2p-final") || "13/13";
+    for (var pb = 0; pb < posBtns.length; pb++) {
+      (function(btn) {
+        btn.addEventListener("click", function() {
+          var st = btn.getAttribute("data-pos-state");
+          for (var b = 0; b < posBtns.length; b++) posBtns[b].classList.remove("is-active");
+          btn.classList.add("is-active");
+          var repaired = st === "repaired";
+          if (barFill) {
+            barFill.style.width = (repaired ? pctFinal : pctFirst) + "%";
+            barFill.style.backgroundColor = repaired ? "var(--pass)" : "var(--fail)";
+          }
+          if (scoreLbl) {
+            scoreLbl.textContent = repaired ? f2pFinal : f2pFirst;
+            scoreLbl.style.color = repaired ? "var(--pass)" : "var(--fail)";
+          }
+          if (diffTitle) {
+            var pcTask = (payload.positive_control && payload.positive_control.task) || "positive-control";
+            var pcCount = (payload.positive_control && payload.positive_control.planted_count) || 0;
+            diffTitle.textContent = repaired
+              ? pcTask + "/instruction.md · Gate clarification appended (Round 1)"
+              : pcTask + "/instruction.md · " + pcCount + " rules sabotaged (Round 0)";
+          }
+          if (diffDel) diffDel.style.display = repaired ? "none" : "block";
+          if (diffAdd) diffAdd.style.display = repaired ? "block" : "none";
+        });
+      })(posBtns[pb]);
+    }
+  }
+
+  // 6. One-Click Copy with file:// textarea fallback
+  var copyBtns = document.querySelectorAll("[data-copy-target]");
+  for (var cb = 0; cb < copyBtns.length; cb++) {
+    (function(btn) {
+      btn.addEventListener("click", function() {
+        var el = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!el) return;
+        var text = el.textContent || "";
+        function done() {
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          setTimeout(function() {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })(copyBtns[cb]);
+  }
+})();</script>
+</body>
+</html>

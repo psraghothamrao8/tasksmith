@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+out/stills/
+out/*.mp4
+out/*.log
+out/contact*.png
+public/audio/

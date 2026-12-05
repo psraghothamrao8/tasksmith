@@ -138,6 +138,15 @@ author (Claude Opus 5.5). Source: `runs/sample/spec/*.json`, `runs/sample/spec/s
 * The judge/solver model fell back automatically from `gemini-3.5-flash` to
   `gemini-flash-latest` when the former stopped answering mid-run; every answer is cached either way.
 
+Are the two regression losses fair? Yes: both are existing click tests that any agent running the
+suite sees. For `click-byte-size-type` the blind patch added `from decimal import Decimal` at
+module level in `src/click/types.py`, and click's own `tests/test_imports.py::test_light_imports`
+asserts that `import click` loads only an approved set of modules
+(`AssertionError: assert 'decimal' in {'__future__', 'abc', 'codecs', ...}`); the reference
+solution imports `decimal` inside the conversion function. For `click-group-command-aliases` the
+blind patch changed how a group resolves subcommands and broke completion of chained groups
+(`tests/test_shell_completion.py::test_chained`). Neither depends on anything hidden.
+
 ### Positive control: does the gate find gaps?
 
 `python scripts/make_spec_control.py runs/sample click-option-conflicts runs/spec-control 1 3`

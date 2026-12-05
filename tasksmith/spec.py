@@ -73,6 +73,22 @@ def _json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def ask_json(llm, step: str, system: str, prompt: str, tries: int = 2) -> dict:
+    """Judge call with JSON repair: a malformed answer goes back with its parse error."""
+    raw = llm.ask(step, system, prompt)
+    for n in range(tries + 1):
+        try:
+            return _json(raw)
+        except (ValueError, json.JSONDecodeError) as e:
+            if n == tries:
+                raise
+            print(f"[spec] answer for {step} is not valid JSON ({e}); asking for a corrected answer", flush=True)
+            raw = llm.ask(f"{step}-jsonfix{n + 1}", system,
+                          f"Your previous answer could not be parsed as JSON:\n\n{e}\n\n<previous>\n{raw[:60000]}\n"
+                          f"</previous>\n\nReturn the same content as ONE valid JSON object and nothing else.")
+    raise RuntimeError("unreachable")
+
+
 def base_instruction(text: str) -> str:
     """instruction.md without a previously appended clarification section."""
     return text.split("\n" + CLARIFY_HEADING + "\n")[0].rstrip() + "\n"
@@ -264,7 +280,7 @@ def check_task(llm, task_dir: Path, run_dir: Path, repo: Path, base: str) -> dic
     original = base_instruction((task_dir / "instruction.md").read_text())
     rec: dict = {"task": slug, "solver_files": files, "rounds": []}
 
-    tr = _json(llm.ask(f"spec-trace:{slug}", JUDGE_SYSTEM, trace_prompt(original, tests_src)))
+    tr = ask_json(llm, f"spec-trace:{slug}", JUDGE_SYSTEM, trace_prompt(original, tests_src))
     reqs = tr.get("requirements", [])
     mapped = tr.get("tests", [])
     all_tests = test_functions(tests_src)
@@ -303,8 +319,8 @@ def check_task(llm, task_dir: Path, run_dir: Path, repo: Path, base: str) -> dic
                                             "p2p_failed", "p2p_failed_examples")})
             (run_dir / "spec" / f"{slug}.blind{rnd}.patch").write_text(sol["diff"])
             if g["failing"] and g["p2p_failed"] < 0.5 * (g["p2p_total"] or 1):
-                d = _json(llm.ask(f"spec-diagnose{rnd}:{slug}", JUDGE_SYSTEM,
-                                  diagnose_prompt(instruction, tests_src, sol["diff"], g["failure_text"])))
+                d = ask_json(llm, f"spec-diagnose{rnd}:{slug}", JUDGE_SYSTEM,
+                             diagnose_prompt(instruction, tests_src, sol["diff"], g["failure_text"]))
                 entry["verdicts"] = d.get("verdicts", [])
         else:
             entry.update({"reward": 0.0, "failing": None})

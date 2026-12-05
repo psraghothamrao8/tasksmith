@@ -118,6 +118,19 @@ measures guessing, not engineering, and is the most common flaw in SWE-style tas
    game. The blind solve re-runs on the clarified text and the Harbor nop/oracle matrix and
    lint are re-run for every changed task.
 
+What each model sees (the reference solution never reaches the spec stage's prompts):
+
+| Call | Sees | Never sees |
+| :--- | :--- | :--- |
+| Trace (judge) | `instruction.md` (without earlier clarifications), hidden test source | reference solution |
+| Blind solve | `instruction.md` (+ clarifications), current source of the files the change touches | hidden tests, reference solution |
+| Self-repair | the same, plus its own previous answer and the first error of the existing suite | hidden tests, reference solution |
+| Diagnose (judge) | `instruction.md`, hidden test source, the blind patch, its failing tests' output | reference solution |
+
+The only thing taken from the reference solution is the list of files it touches (so the blind
+solver is told where to work, the way an issue usually names the module). Prompt templates:
+`trace_prompt`, `solver_prompt`, `diagnose_prompt` in `tasksmith/spec.py`.
+
 Output: `<run>/spec/<task>.json` (requirements, test-to-requirement map, every blind-solve
 round with its reward and failing tests, every verdict with its reason, the clarifications)
 and `<run>/spec/summary.json`. The blind solver's reward doubles as a difficulty signal: a
